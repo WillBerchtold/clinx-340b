@@ -2,7 +2,9 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## Unreleased
+## 0.9.0 (not tagged yet)
+
+Adds Virginia's budget act and updates three state laws (below), and corrects how the methods describe Maine's law and its first report. No filing, line item or entity value, row or order changes.
 
 ### Added (state laws)
 
