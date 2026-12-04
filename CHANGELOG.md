@@ -8,6 +8,10 @@ This project follows [semantic versioning](https://semver.org/). A corrected fig
 
 - Virginia's 2026 budget act, HB 30, Item 291, paragraph UUUUU (`va-2026-hb30`): covered entities report Medicaid 340B claim data quarterly to the Department of Medical Assistance Services, which reports the aggregate value of 340B discounts by December 1 each year. The table then has 77 laws in 41 states.
 
+### Changed (methods)
+
+- `METHODS.md`, Maine: Title 22, § 1728 has each hospital report to MHDO, has MHDO post each hospital's report, and has MHDO post a summary report as well; the section said only that MHDO publishes a report. The description of the 2024 report now says its tables name no hospital beside a dollar total, and that the hospitals' own descriptions (pages 10 to 25) state some figures about each hospital, dollar amounts among them; it said the report gives no figure for any single hospital. No row, value or file changes.
+
 ### Changed (state laws)
 
 - Illinois HB 2371 (`il-2026-hb2371`): the summary and limits now describe Section 25, the one Medicaid report by January 1, 2028, and give the date set for the first yearly report of Section 20.
