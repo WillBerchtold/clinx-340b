@@ -2,7 +2,21 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.0 (not tagged yet)
+## 0.9.1 (not tagged yet)
+
+Corrects five sentences in the methods and the data dictionary. No filing, line item, entity or law row, value or order changes.
+
+### Changed (methods)
+
+- `METHODS.md`, Maine attachments: the sentence said the report's tables give no figure for any single hospital. The tables name no hospital, but where a drug row's hospital count is 1 (62 of the 91 drug rows: 21 of the most costly, 41 of the most frequently dispensed), its acquisition cost and estimated savings are one hospital's figures for that drug. The sentence now says so.
+- `METHODS.md`, Maine source: the paragraph said that what is public is MHDO's first report. The statute also has MHDO post each hospital's report; the paragraph now says this dataset holds the summary report and not the hospitals' own reports. It also adds two parts of Title 22, § 1728 it had left out: the second yearly hospital report beginning July 1, 2026, and the three bodies MHDO submits its summary report to.
+- `METHODS.md`, section 10: the section said each row's `quote` gives the words of the saved text the row rests on. A quote is one passage that names the program; a row's words can also rest on other passages, the row's second saved page, or another law's saved text, and the section now says so.
+
+### Changed (data dictionary)
+
+- `DATA_DICTIONARY.md`, Maine: the record was described as statewide totals. Its drug-table figures are totals across the hospitals that named each drug, and a row's hospital count can be 1.
+
+## 0.9.0 (tagged `v0.9.0`, 4 December 2026)
 
 Adds Virginia's budget act and updates three state laws (below), and corrects how the methods describe Maine's law and its first report. No filing, line item or entity value, row or order changes.
 
