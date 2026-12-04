@@ -12,6 +12,7 @@ Adds Virginia's budget act and updates three state laws (below), and corrects ho
 
 ### Changed (methods)
 
+- `METHODS.md`, section 10: the words of a law's row were written with Claude from the saved text, and each row's `quote` gives the words they rest on. The section had also said a second reader checked every row, with a quote for each fact; no record of that check is kept, so the sentence is removed.
 - `METHODS.md`, Maine: Title 22, § 1728 has each hospital report to MHDO, has MHDO post each hospital's report, and has MHDO post a summary report as well; the section said only that MHDO publishes a report. The description of the 2024 report now says its tables name no hospital beside a dollar total, and that the hospitals' own descriptions (pages 10 to 25) state some figures about each hospital, dollar amounts among them; it said the report gives no figure for any single hospital. No row, value or file changes.
 
 ### Changed (state laws)
