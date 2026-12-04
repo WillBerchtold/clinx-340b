@@ -2,11 +2,18 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## Unreleased
+## 0.9.0 (not tagged yet)
+
+Adds Virginia's budget act and updates three state laws (below), and corrects how the methods describe Maine's law and its first report. No filing, line item or entity value, row or order changes.
 
 ### Added (state laws)
 
 - Virginia's 2026 budget act, HB 30, Item 291, paragraph UUUUU (`va-2026-hb30`): covered entities report Medicaid 340B claim data quarterly to the Department of Medical Assistance Services, which reports the aggregate value of 340B discounts by December 1 each year. The table then has 77 laws in 41 states.
+
+### Changed (methods)
+
+- `METHODS.md`, section 10: the words of a law's row were written with Claude from the saved text, and each row's `quote` gives the words they rest on. The section had also said a second reader checked every row, with a quote for each fact; no record of that check is kept, so the sentence is removed.
+- `METHODS.md`, Maine: Title 22, § 1728 has each hospital report to MHDO, has MHDO post each hospital's report, and has MHDO post a summary report as well; the section said only that MHDO publishes a report. The description of the 2024 report now says its tables name no hospital beside a dollar total, and that the hospitals' own descriptions (pages 10 to 25) state some figures about each hospital, dollar amounts among them; it said the report gives no figure for any single hospital. No row, value or file changes.
 
 ### Changed (state laws)
 
