@@ -39,19 +39,18 @@ Sheet1,U12,NPI19
 Sheet1,V12,NPI20
 Sheet1,A13,2
 Sheet1,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
-Sheet1,C13,-
-Sheet1,D13,-
-Sheet1,E13,-
-Sheet1,F13,-
-Sheet1,G13,-
-Sheet1,H13,-
-Sheet1,I13,-
-Sheet1,J13,-
-Sheet1,K13,-
-Sheet1,L13,-
-Sheet1,M13,-
-Sheet1,N13,-
-Sheet1,O13,-
+Sheet1,C13,1255970513
+Sheet1,D13,1841071552
+Sheet1,E13,1326403023
+Sheet1,F13,1376172866
+Sheet1,G13,1902655681
+Sheet1,H13,1972968675
+Sheet1,I13,1477150308
+Sheet1,J13,1780465484
+Sheet1,K13,1487226189
+Sheet1,L13,1639211444
+Sheet1,M13,1891718375
+Sheet1,N13,1609231307
 Sheet1,P13,-
 Sheet1,Q13,-
 Sheet1,R13,-
@@ -68,44 +67,44 @@ Sheet1,G16,Uninsured/Self-Pay:
 Sheet1,H16,TOTAL:
 Sheet1,A17,3
 Sheet1,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
-Sheet1,C17,0
-Sheet1,D17,0
+Sheet1,C17,2431537.84
+Sheet1,D17,3188497.7899999996
 Sheet1,E17,0
-Sheet1,F17,0
+Sheet1,F17,100957.1
 Sheet1,G17,0
-Sheet1,H17,0
+Sheet1,H17,5720992.7299999986
 Sheet1,A18,4
 Sheet1,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
-Sheet1,C18,0
-Sheet1,D18,0
+Sheet1,C18,5031303.79
+Sheet1,D18,8375445.0700000003
 Sheet1,E18,0
-Sheet1,F18,0
+Sheet1,F18,273756.02
 Sheet1,G18,0
-Sheet1,H18,0
+Sheet1,H18,13680504.879999999
 Sheet1,A19,5
 Sheet1,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
-Sheet1,C19,0
-Sheet1,D19,0
-Sheet1,E19,0
-Sheet1,F19,0
+Sheet1,C19,87903
+Sheet1,D19,44010
+Sheet1,E19,10133
+Sheet1,F19,15702
 Sheet1,G19,0
-Sheet1,H19,0
+Sheet1,H19,157748
 Sheet1,A20,6
 Sheet1,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
-Sheet1,C20,0
-Sheet1,D20,0
+Sheet1,C20,13610
+Sheet1,D20,17366
 Sheet1,E20,0
-Sheet1,F20,0
+Sheet1,F20,3934
 Sheet1,G20,0
-Sheet1,H20,0
+Sheet1,H20,34910
 Sheet1,A21,7
 Sheet1,B21,Percentage of total prescriptions that were 340B
-Sheet1,C21,#DIV/0!
-Sheet1,D21,#DIV/0!
-Sheet1,E21,#DIV/0!
-Sheet1,F21,#DIV/0!
+Sheet1,C21,15.48297555259775
+Sheet1,D21,39.459213815042041
+Sheet1,E21,0
+Sheet1,F21,25.05413323143549
 Sheet1,G21,#DIV/0!
-Sheet1,H21,#DIV/0!
+Sheet1,H21,22.130233029895781
 Sheet1,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
 Sheet1,A25,8
 Sheet1,C25,Commercial Insurance/Private Insurance:
@@ -116,45 +115,45 @@ Sheet1,G25,Uninsured/Self-Pay:
 Sheet1,H25,Indeterminate (Explain)
 Sheet1,I25,TOTAL:
 Sheet1,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
-Sheet1,C26,0
-Sheet1,D26,0
+Sheet1,C26,47080.37
+Sheet1,D26,39513.99
 Sheet1,E26,0
-Sheet1,F26,0
-Sheet1,G26,0
+Sheet1,F26,2665.79
+Sheet1,G26,152.72999999999999
 Sheet1,H26,0
-Sheet1,I26,0
+Sheet1,I26,89412.87999999999
 Sheet1,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
-Sheet1,C27,0
-Sheet1,D27,0
+Sheet1,C27,111656.3
+Sheet1,D27,145884.03999999998
 Sheet1,E27,0
-Sheet1,F27,0
-Sheet1,G27,0
+Sheet1,F27,9735.68
+Sheet1,G27,-221.76
 Sheet1,H27,0
-Sheet1,I27,0
+Sheet1,I27,267054.25999999995
 Sheet1,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
-Sheet1,C28,0
-Sheet1,D28,0
-Sheet1,E28,0
-Sheet1,F28,0
-Sheet1,G28,0
+Sheet1,C28,61832
+Sheet1,D28,65040
+Sheet1,E28,4529
+Sheet1,F28,2994
+Sheet1,G28,1228
 Sheet1,H28,0
-Sheet1,I28,0
+Sheet1,I28,135623
 Sheet1,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
-Sheet1,C29,0
-Sheet1,D29,0
+Sheet1,C29,1400
+Sheet1,D29,1478
 Sheet1,E29,0
-Sheet1,F29,0
-Sheet1,G29,0
+Sheet1,F29,97
+Sheet1,G29,14
 Sheet1,H29,0
-Sheet1,I29,0
+Sheet1,I29,2989
 Sheet1,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
-Sheet1,C30,#DIV/0!
-Sheet1,D30,#DIV/0!
-Sheet1,E30,#DIV/0!
-Sheet1,F30,#DIV/0!
-Sheet1,G30,#DIV/0!
+Sheet1,C30,2.2641997671108811
+Sheet1,D30,2.272447724477245
+Sheet1,E30,0
+Sheet1,F30,3.2398129592518372
+Sheet1,G30,1.1400651465798046
 Sheet1,H30,#DIV/0!
-Sheet1,I30,#DIV/0!
+Sheet1,I30,2.2039034677009064
 Sheet1,H32,"(Required if ""Indeterminate"" used above) Explanation:"
 Sheet1,I32,-
 Sheet1,B33,Section 3: Administered Drugs
@@ -166,12 +165,12 @@ Sheet1,H34,Uninsured/Self-Pay:
 Sheet1,I34,TOTAL:
 Sheet1,A35,9
 Sheet1,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
-Sheet1,D35,0
-Sheet1,E35,0
+Sheet1,D35,37109.69
+Sheet1,E35,192021.24
 Sheet1,F35,0
-Sheet1,G35,0
-Sheet1,H35,0
-Sheet1,I35,0
+Sheet1,G35,866.94
+Sheet1,H35,2304.09
+Sheet1,I35,232301.96
 Sheet1,A36,10
 Sheet1,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
 Sheet1,C36,Actual Payments
@@ -189,57 +188,57 @@ Sheet1,G37,0
 Sheet1,H37,0
 Sheet1,I37,0
 Sheet1,C38,TOTAL
-Sheet1,D38,0
-Sheet1,E38,0
-Sheet1,F38,0
-Sheet1,G38,0
-Sheet1,H38,0
+Sheet1,D38,drug specific pmts are not available
+Sheet1,E38,drug specific pmts are not available
+Sheet1,F38,drug specific pmts are not available
+Sheet1,G38,drug specific pmts are not available
+Sheet1,H38,drug specific pmts are not available
 Sheet1,I38,0
 Sheet1,A39,11
 Sheet1,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
-Sheet1,D39,0
-Sheet1,E39,0
+Sheet1,D39,9819
+Sheet1,E39,10278
 Sheet1,F39,0
-Sheet1,G39,0
-Sheet1,H39,0
-Sheet1,I39,0
+Sheet1,G39,346
+Sheet1,H39,1282
+Sheet1,I39,21725
 Sheet1,A40,12
 Sheet1,B40,Total number of Prescriptions administered by the Covered Entity (340B)
-Sheet1,D40,0
-Sheet1,E40,0
+Sheet1,D40,2098
+Sheet1,E40,2213
 Sheet1,F40,0
-Sheet1,G40,0
-Sheet1,H40,0
-Sheet1,I40,0
+Sheet1,G40,68
+Sheet1,H40,210
+Sheet1,I40,4589
 Sheet1,A41,13
 Sheet1,B41,Percentage of total prescriptions that were 340B
-Sheet1,D41,#DIV/0!
-Sheet1,E41,#DIV/0!
+Sheet1,D41,21.366737957022099
+Sheet1,E41,21.531426347538432
 Sheet1,F41,#DIV/0!
-Sheet1,G41,#DIV/0!
-Sheet1,H41,#DIV/0!
-Sheet1,I41,#DIV/0!
+Sheet1,G41,19.653179190751445
+Sheet1,H41,16.380655226209047
+Sheet1,I41,21.12313003452244
 Sheet1,B43,Section 4: Administrative Costs of the 340B Program
 Sheet1,B45,Payments to External Entities:
 Sheet1,A46,14
 Sheet1,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
-Sheet1,C46,-
+Sheet1,C46,97791.18
 Sheet1,A47,15
 Sheet1,B47,Total Payments to 340B Third Party Administrators:
-Sheet1,C47,-
+Sheet1,C47,184173.37
 Sheet1,A48,16
 Sheet1,B48,Total Payments to 340B Consulting Entities (including audit support):
-Sheet1,C48,-
+Sheet1,C48,9092
 Sheet1,A49,17
 Sheet1,B49,340B Software and Information Technology Costs:
-Sheet1,C49,-
+Sheet1,C49,16200
 Sheet1,A50,18
 Sheet1,B50,Other Payments to External Entities:
-Sheet1,C50,-
+Sheet1,C50,8902908
 Sheet1,B52,Internal Costs to Administer the 340B Program
 Sheet1,A53,19
 Sheet1,B53,Staffing Costs (340B dedicated):
-Sheet1,C53,-
+Sheet1,C53,114736
 Sheet1,A54,20
 Sheet1,B54,Information Technology Costs:
 Sheet1,C54,-
@@ -249,7 +248,7 @@ Sheet1,C55,-
 Sheet1,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
 Sheet1,A59,22
 Sheet1,B59,Covered Entity's total number of Contract Pharmacies:
-Sheet1,C59,-
+Sheet1,C59,44
 Sheet1,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
 Sheet1,C63,Detailed Description of Item:
 Sheet1,D63,Expenditures from 340B funds:
@@ -293,4 +292,4 @@ Sheet1,B80,(Narrative) Provide additional detail/context as necessary:
 Sheet1,C80,-
 Sheet1,A82,24
 Sheet1,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
-Sheet1,C82,-
+Sheet1,C82,"With the help of 340B savings, Aultman Orrville was able to continue critical services needed in our community.  This includes our OB services and expansion of ancillary services, such as weight management programs and pain management.  340B savings contributed to Aultman Orrville financial turnaround and provided financial relief for the charity care that we provide.  "

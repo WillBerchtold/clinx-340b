@@ -48,12 +48,12 @@ page,schedule,line,amount,claims,answer
 1,contract_rx_pct,uninsured,#DIV/0!,,
 1,contract_rx_pct,indeterminate,#DIV/0!,,
 1,contract_rx_pct,total,100,,
-1,administered_acquisition_cost,commercial,999999999,,
+1,administered_acquisition_cost,commercial,0,,
 1,administered_acquisition_cost,medicare,0,,
 1,administered_acquisition_cost,medicaid,0,,
 1,administered_acquisition_cost,other_third_party,0,,
 1,administered_acquisition_cost,uninsured,0,,
-1,administered_acquisition_cost,total,999999999,,
+1,administered_acquisition_cost,total,0,,
 1,administered_payments_actual,commercial,0,,
 1,administered_payments_actual,medicare,0,,
 1,administered_payments_actual,medicaid,0,,
@@ -106,7 +106,7 @@ page,schedule,line,amount,claims,answer
 1,identity,hrsa_id,,,CHC25682-00
 1,identity,id_prefix,,,CHC
 1,identity,id_number,,,2568200
-1,identity,npi_1,,,List all NPIs including clinics and entity-owned pharmacies.  NOT contract pharmacies.
+1,identity,npi_1,,,1326886847
 1,identity,npi_2,,,-
 1,identity,npi_3,,,-
 1,identity,npi_4,,,-
