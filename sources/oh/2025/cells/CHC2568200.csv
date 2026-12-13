@@ -39,7 +39,7 @@ Sheet1,U12,NPI19
 Sheet1,V12,NPI20
 Sheet1,A13,2
 Sheet1,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
-Sheet1,C13,List all NPIs including clinics and entity-owned pharmacies.  NOT contract pharmacies.
+Sheet1,C13,1326886847
 Sheet1,D13,-
 Sheet1,E13,-
 Sheet1,F13,-
@@ -150,12 +150,12 @@ Sheet1,H34,Uninsured/Self-Pay:
 Sheet1,I34,TOTAL:
 Sheet1,A35,9
 Sheet1,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
-Sheet1,D35,999999999
+Sheet1,D35,0
 Sheet1,E35,0
 Sheet1,F35,0
 Sheet1,G35,0
 Sheet1,H35,0
-Sheet1,I35,999999999
+Sheet1,I35,0
 Sheet1,A36,10
 Sheet1,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
 Sheet1,C36,Actual Payments

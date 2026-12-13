@@ -48,12 +48,12 @@ contract_rx_pct,other_third_party,detail,Percentage of total Covered-Entity asso
 contract_rx_pct,uninsured,detail,Percentage of total Covered-Entity associated prescriptions that were 340B:,,Uninsured/Self-Pay:,,#DIV/0!,,,1,two_file_reads,,G30
 contract_rx_pct,indeterminate,detail,Percentage of total Covered-Entity associated prescriptions that were 340B:,,Indeterminate (Explain),,#DIV/0!,,,1,two_file_reads,,H30
 contract_rx_pct,total,total,Percentage of total Covered-Entity associated prescriptions that were 340B:,,TOTAL:,,100,,,1,two_file_reads,,I30
-administered_acquisition_cost,commercial,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Commercial Insurance/Private Insurance:,,999999999,,,1,two_file_reads,,D35
+administered_acquisition_cost,commercial,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Commercial Insurance/Private Insurance:,,0,,,1,two_file_reads,,D35
 administered_acquisition_cost,medicare,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Medicare:,,0,,,1,two_file_reads,,E35
 administered_acquisition_cost,medicaid,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Medicaid (all states):,,0,,,1,two_file_reads,,F35
 administered_acquisition_cost,other_third_party,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Other Third-Party Payor:,,0,,,1,two_file_reads,,G35
 administered_acquisition_cost,uninsured,detail,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,Uninsured/Self-Pay:,,0,,,1,two_file_reads,,H35
-administered_acquisition_cost,total,total,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,TOTAL:,,999999999,,,1,two_file_reads,,I35
+administered_acquisition_cost,total,total,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity,,TOTAL:,,0,,,1,two_file_reads,,I35
 administered_payments_actual,commercial,detail,Aggregate Payments Received for all 340B drugs administered by the Covered Entity - Actual Payments,,Commercial Insurance/Private Insurance:,,0,,,1,two_file_reads,,D36
 administered_payments_actual,medicare,detail,Aggregate Payments Received for all 340B drugs administered by the Covered Entity - Actual Payments,,Medicare:,,0,,,1,two_file_reads,,E36
 administered_payments_actual,medicaid,detail,Aggregate Payments Received for all 340B drugs administered by the Covered Entity - Actual Payments,,Medicaid (all states):,,0,,,1,two_file_reads,,F36
@@ -106,7 +106,7 @@ identity,reporting_period,detail,Reporting Period:,,,,,,"January 1, 2025 - Decem
 identity,hrsa_id,detail,HRSA 340B ID:,,,,,,CHC25682-00,1,two_file_reads,,C8
 identity,id_prefix,detail,HRSA 340B ID:,,Lettered Prefix:,,,,CHC,1,two_file_reads,,D10
 identity,id_number,detail,HRSA 340B ID:,,Number:,,,,2568200,1,two_file_reads,,E10
-identity,npi_1,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI1,,,,List all NPIs including clinics and entity-owned pharmacies.  NOT contract pharmacies.,1,two_file_reads,,C13
+identity,npi_1,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI1,,,,1326886847,1,two_file_reads,,C13
 identity,npi_2,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI2,,,,-,1,two_file_reads,,D13
 identity,npi_3,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI3,,,,-,1,two_file_reads,,E13
 identity,npi_4,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI4,,,,-,1,two_file_reads,,F13
