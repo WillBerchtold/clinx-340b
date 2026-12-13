@@ -2,7 +2,30 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.1 (not tagged yet)
+## 0.9.2 (not tagged yet)
+
+Corrects three Ohio 2025 filings whose workbooks the Ohio Department of Health replaced after they were first read on 16 November 2026: `oh-2025-cah361323` (CAH361323), `oh-2025-chc2568200` (CHC2568200) and `oh-2025-rrc360084` (RRC360084). 151 figures change, and 37 text or ID cells. No other filing, entity, discrepancy or law row, value or order changes.
+
+### Corrected (Ohio 2025)
+
+- `oh-2025-cah361323` and `oh-2025-rrc360084` were blank templates when first read: every figure was 0 or `-`, and every percentage was `#DIV/0!`. Both are now filled in. In each, these schedules now hold the filer's figures and words, in their payer lines and total: `in_house_acquisition_cost`, `in_house_payments_received`, `in_house_rx_all`, `in_house_rx_340b` and `in_house_rx_pct` (workbook rows 17 to 21); `contract_acquisition_cost`, `contract_payments_received`, `contract_rx_all`, `contract_rx_340b` and `contract_rx_pct` (rows 26 to 30); `administered_acquisition_cost`, `administered_payments_total`, `administered_rx_all`, `administered_rx_340b` and `administered_rx_pct` (rows 35 and 38 to 41); `costs`, six lines (rows 46 to 50 and 53); `contract_pharmacies` / `count` (row 59); `identity`, the NPI lines (row 13); and `uses` / `alternative_narrative` (row 82). `oh-2025-cah361323`: 76 figures. `oh-2025-rrc360084`: 73 figures, including its Indeterminate column (H26, H28 to H30); its `contract_pharmacy_notes` / `indeterminate_explanation` (I32) and `contract_payments_received` / `indeterminate` (H27, the word "TBD") are new.
+- `oh-2025-chc2568200`: `administered_acquisition_cost`, lines `commercial` (D35) and `total` (I35), held a placeholder of 999,999,999 and are now 0 (2 figures). `identity` / `npi_1` (C13) now holds a number in place of words.
+- `oh-2025-cah361323`, `identity` (row 13): the thirteenth NPI cell held `-` and is now empty, so its row (`identity` / `npi_13`) is no longer published. `line_items.csv` has 40,877 Ohio rows, one fewer.
+- `sources/oh/2025/manifest.csv` records each new file's address, retrieval time, size and SHA-256. The two reads agree on every row of the three: 40,874 Ohio rows are `two_file_reads` (40,875 before) and 3 are `adjudicated`.
+
+### Notes for readers
+
+- In the contract pharmacy table the template's TOTAL cells for acquisition cost, all prescriptions and 340B prescriptions (I26, I28 and I29) add columns C to G and leave out column H, "Indeterminate (Explain)". The published totals follow the workbook. `oh-2025-rrc360084` fills column H, so its totals on those lines are less than all six columns added.
+- `oh-2025-cah361323` reports contract pharmacy payments received from the uninsured (G27) as -221.76. It is published as typed.
+- In `oh-2025-cah361323` and `oh-2025-rrc360084`, `administered_payments_total` (row 38): the payer cells hold the words "drug specific pmts are not available", and the TOTAL cell (I38), a template sum of those cells, reads 0. Both are published as filed; the 0 is the template's sum of cells that hold words, not an amount the filer reported.
+
+### Changed (0.9.2)
+
+- `README.md`: the count of Ohio rows the two reads agreed on (40,874 of 40,877).
+- `METHODS.md` is unchanged in this release. A later release will carry the three notes above into its section 4 and correct its two Ohio counts: the two reads compared 71,559 cells and 40,877 rows, where section 3 still says 71,560 and 40,878.
+- `dataset_version` in both JSON files is 0.9.2.
+
+## 0.9.1 (tagged `v0.9.1`, 4 December 2026)
 
 Corrects five sentences in the methods and the data dictionary. No filing, line item, entity or law row, value or order changes.
 
