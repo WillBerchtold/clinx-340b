@@ -2,7 +2,27 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.2 (not tagged yet)
+## 0.9.3 (not tagged yet)
+
+Corrects six sentences in five state law rows whose dates have passed, moves one address, and adds a monthly check of every law's text. No law's text changed: every law was compared with its saved text on 17 December 2026 (65 by a program and found word for word the same, 3 whose page changed around the same law text, 1 at its new address, and 8 by a person in a browser). No filing, entity, line item or discrepancy changes.
+
+### Corrected (state laws, dates now past)
+
+- `md-2024-hb1056`, `summary`: "The Prescription Drug Affordability Board studies the 340B program in Maryland and reports by July 1, 2026." now reads "The act had the Prescription Drug Affordability Board study the 340B program in Maryland and report by July 1, 2026."
+- `va-2026-ch887`, `summary`: "The Secretary of Health and Human Resources convenes a work group ... and reports ... by November 1, 2026." now reads "The act had the Secretary of Health and Human Resources convene a work group ... and report ... by November 1, 2026."
+- `oh-2025-hb96`, `limits`: "The first report is due by July 1, 2026" now reads "The first report was due by July 1, 2026".
+- `co-2025-sb25-071`, `limits`: "The final fiscal note says the act takes effect on August 6, 2025, assuming no referendum petition is filed." now reads "The final fiscal note gave August 6, 2025, as the effective date, if no referendum petition was filed." The act prints no calendar date; the date is the fiscal note's.
+- `or-2025-hb2385` and `or-2025-hb3409`, `limits`: "Takes effect on the 91st day after the 2025 regular session adjourns." now reads "Took effect on the 91st day after the 2025 regular session adjourned."
+- Whether Maryland's and Virginia's reports were delivered was not checked; the sentences say only what the acts required.
+
+### Changed (state laws)
+
+- `nm-2025-hb78`: the address `https://nmlegis.gov/...` now redirects to the same path on `www.nmlegis.gov`. `source_url` names the new address. The page was saved again from there with `tools/save_law_text.py` on 17 December 2026 and its text is byte for byte the saved text (same SHA-256); `retrieved` is 2026-12-17. `laws/hosts.csv` no longer lists `nmlegis.gov`, which no row links to now.
+- New: `laws/checked.csv`, the day each law's text was last compared with its saved text and found the same, and whether a program or a person compared it. `laws/text-bounds.csv` gives, for four pages that carry a site's menus or dates (`id-2025-hb136`, `va-2026-ch887`, `va-2026-hb30`, `wv-2024-sb325`), where the law's words start and end. The build checks both files.
+- New: `tools/check_laws.py`, run once a month by `.github/workflows/watch.yml`. METHODS.md, section 10, says what it does.
+- `dataset_version` in both JSON files is 0.9.3.
+
+## 0.9.2 (tagged `v0.9.2`, 13 December 2026)
 
 Corrects three Ohio 2025 filings whose workbooks the Ohio Department of Health replaced after they were first read on 16 November 2026: `oh-2025-cah361323` (CAH361323), `oh-2025-chc2568200` (CHC2568200) and `oh-2025-rrc360084` (RRC360084). 151 figures change, and 37 text or ID cells. No other filing, entity, discrepancy or law row, value or order changes.
 

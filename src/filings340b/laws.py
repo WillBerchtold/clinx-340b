@@ -36,6 +36,8 @@ LAWS_FILE = Path("laws") / "laws.csv"
 KINDS_FILE = Path("laws") / "kinds.csv"
 HOSTS_FILE = Path("laws") / "hosts.csv"
 NOT_LISTED_FILE = Path("laws") / "not-listed.csv"
+CHECKED_FILE = Path("laws") / "checked.csv"
+BOUNDS_FILE = Path("laws") / "text-bounds.csv"
 TEXT_FOLDER = Path("sources") / "laws"
 
 # The columns of laws/laws.csv, in order. The published CSV has the same columns.
@@ -68,6 +70,22 @@ COLUMNS = [
 KIND_COLUMNS = ["kind", "label", "description"]
 HOST_COLUMNS = ["host", "state", "owner"]
 NOT_LISTED_COLUMNS = ["state", "name", "reason", "source_url"]
+CHECKED_COLUMNS = ["law_id", "checked", "how", "last_tried", "last_result"]
+BOUNDS_COLUMNS = ["law_id", "starts", "ends"]
+
+# How a law's text was last compared with its saved text: by the monthly check, or by a
+# person who opened the page in a browser (for a site that bars automated reads).
+CHECKED_HOW = frozenset({"machine", "by hand"})
+# What the last try found, in plain words.
+RESULTS = (
+    "unchanged",
+    "page changed, law text the same",
+    "law text changed",
+    "page gone",
+    "page moved",
+    "could not be read",
+    "needs a person",
+)
 
 _MONTH_LIST = (
     "january february march april may june july august september october november december"
@@ -289,6 +307,71 @@ def _check_source(root: Path, row: dict[str, str]) -> None:
             raise DataError(f"{law}: {column} {row[column]} is not printed in the saved text")
 
 
+def law_part(text: str, starts: str, ends: str) -> str | None:
+    """Return the law's own words from a page's text, single-spaced, or None if not found.
+
+    ``starts`` is where the law begins (kept); ``ends`` is the first words after it (left
+    out). A page whose bounds are not listed is the law from start to end.
+    """
+    words = _one_space(text)
+    if not starts:
+        return words
+    begin = words.find(starts)
+    if begin < 0:
+        return None
+    finish = words.find(ends, begin + len(starts)) if ends else len(words)
+    if finish < 0:
+        return None
+    return words[begin:finish].strip()
+
+
+def load_bounds(root: Path, laws: Table) -> dict[str, tuple[str, str]]:
+    """Return, for a law whose page carries a site's menus or dates, where its words are."""
+    if not (root / BOUNDS_FILE).is_file():
+        return {}
+    known = {row["law_id"]: row for row in laws}
+    bounds: dict[str, tuple[str, str]] = {}
+    for row in _read(root / BOUNDS_FILE, BOUNDS_COLUMNS):
+        law = row["law_id"]
+        if law not in known or law in bounds:
+            raise DataError(f"{BOUNDS_FILE}: {law} is not a law of the table, or is listed twice")
+        if not row["starts"] or _one_space(row["starts"]) != row["starts"]:
+            raise DataError(f"{BOUNDS_FILE}: {law} needs single-spaced words where the law starts")
+        saved = (root / known[law]["source_text"]).read_text(encoding="utf-8")
+        part = law_part(saved, row["starts"], row["ends"])
+        if part is None or not NAMES_PROGRAM.search(part):
+            raise DataError(
+                f"{BOUNDS_FILE}: {law}: the bounds do not hold the law in its saved text"
+            )
+        bounds[law] = (row["starts"], row["ends"])
+    return bounds
+
+
+def load_checked(root: Path, laws: Table) -> Table:
+    """Return the record of when each law's text was last compared with its saved text."""
+    if not (root / CHECKED_FILE).is_file():
+        return []
+    rows = _read(root / CHECKED_FILE, CHECKED_COLUMNS)
+    if [r["law_id"] for r in rows] != [r["law_id"] for r in laws]:
+        raise DataError(f"{CHECKED_FILE}: one row for each law, in the order of {LAWS_FILE}")
+    retrieved = {r["law_id"]: r["retrieved"] for r in laws}
+    for row in rows:
+        law = row["law_id"]
+        checked = _a_date(row["checked"], f"{CHECKED_FILE} {law} checked")
+        tried = _a_date(row["last_tried"], f"{CHECKED_FILE} {law} last_tried")
+        if checked is None or tried is None or tried < checked:
+            raise DataError(f"{CHECKED_FILE}: {law} needs a date checked and a later or same try")
+        if row["checked"] < retrieved[law]:
+            raise DataError(
+                f"{CHECKED_FILE}: {law} was read on {retrieved[law]}, after it was checked"
+            )
+        if row["how"] not in CHECKED_HOW:
+            raise DataError(f"{CHECKED_FILE}: {law} how is one of {', '.join(sorted(CHECKED_HOW))}")
+        if row["last_result"] not in RESULTS:
+            raise DataError(f"{CHECKED_FILE}: {law} last_result is one of {', '.join(RESULTS)}")
+    return rows
+
+
 def load_laws(root: Path) -> tuple[Table, Table]:
     """Return (laws, kinds) after every check. Both are empty where no laws table is kept."""
     if not (root / LAWS_FILE).is_file():
@@ -317,6 +400,8 @@ def load_laws(root: Path) -> tuple[Table, Table]:
     extra = sorted(kept - named)
     if extra:
         raise DataError(f"{TEXT_FOLDER}: no row names {', '.join(extra)}")
+    load_bounds(root, laws)
+    load_checked(root, laws)
     return laws, kinds
 
 

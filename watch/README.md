@@ -23,3 +23,13 @@ page that explains how ClinX reads public files, and asks for one page at a time
 
 Not every state can be watched this way. Colorado's health care department turns programs away,
 so its page is read in a browser from time to time.
+
+## The monthly law check
+
+The same workflow runs `tools/check_laws.py` on the 3rd of each month. It compares each state
+law's text with its saved text under `sources/laws/`, records the day each law was checked in
+`laws/checked.csv`, and keeps one issue, "Law check: sentences to look at", open while a law's
+text changed, a page is gone or moved, a date in a summary passes within 45 days, or a law was
+not confirmed for 45 days. A later clean run closes it. It never edits the laws table. It obeys
+each site's robots.txt; laws on sites that bar or refuse automated reads are listed with the
+day a person last checked them. METHODS.md, section 10, says more.
