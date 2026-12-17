@@ -1,12 +1,24 @@
 # Looks every day at the states' source pages (the list is watch/sources.csv) and says when a
 # list of reports changed. It saves what it saw under watch/seen/ and opens an issue. It never
 # changes the dataset itself. Claude reads anything new: law pages and report pages.
+#
+# Once a month (the 3rd) it also checks each state law's text against its saved text
+# (tools/check_laws.py). It records the day each law was checked in laws/checked.csv and keeps
+# one issue open while there are sentences to look at; it closes that issue after a clean run.
+# It never edits a summary.
 name: watch
 
 on:
   schedule:
     - cron: "17 9 * * *"
+    - cron: "41 10 3 * *"
   workflow_dispatch:
+    inputs:
+      what:
+        description: "sources (the daily watch) or laws (the monthly law check)"
+        default: sources
+        type: choice
+        options: [sources, laws]
 
 permissions:
   contents: write
@@ -18,6 +30,7 @@ concurrency:
 
 jobs:
   watch:
+    if: github.event.schedule == '17 9 * * *' || inputs.what == 'sources'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -57,4 +70,55 @@ jobs:
             jq -r '.unreadable_issue.body' "$RUNNER_TEMP/summary.json" > "$RUNNER_TEMP/body.md"
             gh issue create --title "$(jq -r '.unreadable_issue.title' "$RUNNER_TEMP/summary.json")" \
               --body-file "$RUNNER_TEMP/body.md" "${label_args[@]}"
+          fi
+
+  laws:
+    if: github.event.schedule == '41 10 3 * *' || inputs.what == 'laws'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+      - name: Install pdftotext
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Install the locked dependencies
+        run: uv sync --locked
+      - name: Check each law's text
+        run: |
+          uv run python tools/check_laws.py --summary "$RUNNER_TEMP/laws.json" | tee "$RUNNER_TEMP/laws.txt"
+          { echo '```'; cat "$RUNNER_TEMP/laws.txt"; echo '```'; jq -r '.by_hand[]' "$RUNNER_TEMP/laws.json"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the dates checked
+        run: |
+          git config user.name "clinx-watch"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laws/checked.csv
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Law check: dates checked"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Open, update or close the one issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(jq -r '.issue.title // "Law check: sentences to look at"' "$RUNNER_TEMP/laws.json")
+          number=$(gh issue list --state open --limit 100 --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$(jq '.issue != null' "$RUNNER_TEMP/laws.json")" = "true" ]; then
+            jq -r '.issue.body' "$RUNNER_TEMP/laws.json" > "$RUNNER_TEMP/body.md"
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "The law check of $(date -u +%Y-%m-%d) found nothing to look at."
           fi

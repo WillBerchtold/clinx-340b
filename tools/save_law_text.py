@@ -9,6 +9,8 @@ Usage: python tools/save_law_text.py ri-2025-h5634 https://webserver.rilegislatu
 The page is fetched with ``curl``. A PDF is turned into text with ``pdftotext`` (Poppler);
 a web page has its markup taken off. The build does not need any of these tools: it reads
 the saved text. This script exists so anyone can make a saved text again and compare.
+``tools/check_laws.py`` uses the same rules once a month to compare each law's page with
+its saved text, and records the day in ``laws/checked.csv``.
 
 The tool gives its own name on every request, ``ClinX Open Data Reader``, with the address
 of the page that explains how ClinX reads public files. A site that refuses a plain fetch
