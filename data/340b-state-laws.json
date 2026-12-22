@@ -12,7 +12,7 @@
       "label": "Payer and PBM non-discrimination"
     },
     {
-      "description": "Requires covered entities, or others, to report 340B figures to the state, or a state office to publish them.",
+      "description": "Requires covered entities, or others, to report 340B figures to the state or to a body the law names, or has such figures published.",
       "kind": "reporting",
       "label": "Reporting"
     },
