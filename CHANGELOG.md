@@ -9,6 +9,7 @@ Changes words in the state laws table. No figure, filing, entity, line item or d
 ### Changed (state laws)
 
 - `or-2025-hb2385`, `summary`: "a pharmacy in Oregon under contract with a covered entity" now gives the act's own words, "a pharmacy 'that has contracted with a covered entity to receive and dispense 340B drugs on behalf of the covered entity in this state'". In the act, "in this state" can go with the pharmacy, the covered entity or the dispensing.
+- `ca-2024-prop34` (`summary` and `enforcement`), `mi-2022-hb4351` and `wv-2022-hb4112` (`enforcement`): "licence" and "licences" are now spelled "license" and "licenses".
 - `dataset_version` in both JSON files is 0.10.1.
 
 ## 0.10.0 (tagged `v0.10.0`, December 2026)
