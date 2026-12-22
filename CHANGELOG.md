@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.5 (not tagged yet)
+## 0.9.5 (tagged `v0.9.5`, December 2026)
 
 Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a check that no filled cell of a workbook's template sheet is left out again. No published figure has a new value. No other state's rows change.
 
@@ -34,7 +34,7 @@ Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a ch
 - `METHODS.md`: section 3 (the new check, the earlier layout), section 4, section 6 (the 14 other sheets, in 11 workbooks, that the dataset does not hold, by name) and section 9. `DATA_DICTIONARY.md`: `name_as_filed` and Ohio's keys. `README.md`: the number of Ohio rows compared.
 - `dataset_version` in both JSON files is 0.9.5.
 
-## 0.9.4 (not tagged yet)
+## 0.9.4 (21 December 2026, not tagged on its own; its changes are part of `v0.9.5`)
 
 Corrects the words of 27 Ohio 2025 differences, and withholds six cells of one Ohio 2025 filing under the small-count rule. No other filing, line item, entity, measure, note or law row changes, and no published figure has a new value.
 
