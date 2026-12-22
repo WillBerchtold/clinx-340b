@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.10.0 (not tagged yet)
+## 0.10.0 (tagged `v0.10.0`, December 2026)
 
 Adds Indiana: the first statewide 340B report of the Indiana Department of Health, dated November 15, 2026, for calendar year 2025. No other state's value, row or order changes, and no column is added. Every row was read against the page images by a second reader, and the two reads agreed on all of them.
 
