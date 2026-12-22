@@ -12,8 +12,9 @@ Usage:
 
 The saved list is a JSON file with the keys ``entities``, ``taken_on``, ``source_bytes`` and
 ``source_sha256`` (the day the list was saved, and the size and SHA-256 of the export it was
-made from). Only entities whose street address is in Ohio are read, one at a time, so the
-whole file is never held in memory.
+made from). An ID is looked for among the entities whose street address is in Ohio, and then
+among all the others: an entity that files in Ohio can have its address in another state. The
+entities are read one at a time and only the fields used here are kept.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import sys
 from pathlib import Path
 
 from filings340b.ohio_transcribe import (
+    HrsaIndex,
     HrsaMatch,
     entity_id_of,
     hrsa_index,
@@ -50,12 +52,18 @@ COLUMNS = (
 )
 
 
-def ohio_entities(path: Path) -> tuple[list[dict[str, object]], dict[str, object]]:
-    """Read the Ohio entities of a saved HRSA list, and the facts the file states about itself."""
+KEPT = ("id_340b", "name", "subdivision_name", "entity_type", "street", "participating")
+
+
+def read_list(
+    path: Path,
+) -> tuple[list[dict[str, object]], list[dict[str, object]], dict[str, object]]:
+    """Read a saved HRSA list: its Ohio entities, all the others, and the facts about the file."""
     text = path.read_text(encoding="utf-8")
     start = text.index("[", text.index('"entities"')) + 1
     decoder = json.JSONDecoder()
-    found: list[dict[str, object]] = []
+    ohio: list[dict[str, object]] = []
+    elsewhere: list[dict[str, object]] = []
     position = start
     while True:
         while text[position] in " \n\r\t,":
@@ -63,10 +71,10 @@ def ohio_entities(path: Path) -> tuple[list[dict[str, object]], dict[str, object
         if text[position] == "]":
             break
         entity, position = decoder.raw_decode(text, position)
-        if (entity.get("street") or {}).get("state") == "OH":
-            found.append(entity)
+        in_ohio = (entity.get("street") or {}).get("state") == "OH"
+        (ohio if in_ohio else elsewhere).append({k: entity[k] for k in KEPT if k in entity})
     tail = json.loads("{" + text[position + 1 :].lstrip(" \n\r\t,"))
-    return found, tail
+    return ohio, elsewhere, tail
 
 
 def _typed_ids(typed: str) -> list[str]:
@@ -74,13 +82,13 @@ def _typed_ids(typed: str) -> list[str]:
 
 
 def lookup(
-    file_ids: tuple[str, ...], typed: str, index: dict[str, list[dict[str, object]]]
+    file_ids: tuple[str, ...], typed: str, ohio: HrsaIndex, elsewhere: HrsaIndex
 ) -> list[HrsaMatch]:
     """Look up every ID of a file name, falling back on the typed ID for a one-ID file."""
-    matches = [match_hrsa(one, index) for one in file_ids]
+    matches = [match_hrsa(one, ohio, elsewhere) for one in file_ids]
     if len(matches) == 1 and matches[0].entity is None:
         for guess in _typed_ids(typed):
-            second = match_hrsa(re.sub(r"\s+", "", guess), index)
+            second = match_hrsa(re.sub(r"\s+", "", guess), ohio, elsewhere)
             if second.entity is not None:
                 return [
                     HrsaMatch(
@@ -118,13 +126,13 @@ def main() -> int:
     parser.add_argument("originals", type=Path)
     parser.add_argument("--out", type=Path, default=Path("reference"))
     args = parser.parse_args()
-    entities, facts = ohio_entities(args.hrsa_list)
-    index = hrsa_index(entities)
+    in_ohio, others, facts = read_list(args.hrsa_list)
+    ohio, elsewhere = hrsa_index(in_ohio), hrsa_index(others)
     records: list[dict[str, str]] = []
     for path in sorted(args.originals.glob("*.xlsx")):
         done = transcribe_file(path)
         file_ids = ids_in_file_name(path.stem)
-        matches = lookup(file_ids, done.typed_id, index)
+        matches = lookup(file_ids, done.typed_id, ohio, elsewhere)
         records.extend(
             _record(
                 entity_id_of(found, (found.id_as_given,)), path.name, number, found, done.typed_id
@@ -143,7 +151,8 @@ def main() -> int:
         f'list_date = "{facts["taken_on"]}"\n'
         f"export_bytes = {facts['source_bytes']}\n"
         f'export_sha256 = "{facts["source_sha256"]}"\n'
-        f"ohio_entities_in_list = {len(entities)}\n"
+        f"entities_in_list = {len(in_ohio) + len(others)}\n"
+        f"ohio_entities_in_list = {len(in_ohio)}\n"
     )
     (args.out / "hrsa-oh-extract.source.toml").write_text(source, encoding="utf-8")
     missing = sum(1 for r in records if not r["hrsa_name"])

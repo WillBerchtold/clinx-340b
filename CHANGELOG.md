@@ -2,7 +2,43 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.4 (not tagged yet)
+## 0.9.5 (tagged `v0.9.5`, December 2026)
+
+Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a check that no filled cell of a workbook's template sheet is left out again. No published figure has a new value. No other state's rows change.
+
+### Corrected (Ohio 2025, rows left out)
+
+- `oh-2025-dsh360003` (University of Cincinnati Medical Center) uses an earlier layout of the template, and the dataset held only 75 of its rows. It now holds 432. Its contract pharmacy figures were in the workbook and in `sources/oh/2025/cells/DSH360003.csv`, and were missing from `line_items.csv`; the filing did not leave them blank. These rows were missing from 0.8.0 (16 November 2026) through 0.9.4. Added:
+  - `contract_acquisition_cost`, `contract_payments_received`, `contract_rx_all`, `contract_rx_340b` and `contract_rx_pct`: 66 rows each, for ten named pharmacies and "All Other Contract Pharmacies", six cells each (lines `pharmacy_<n>_<payer>` and `pharmacy_<n>_total`, cells D24 to I78). The eleven totals add to 30,083,080.88 dollars of acquisition cost and 57,522,575.33 dollars of payments received.
+  - `contract_pharmacies`: `count`, which is 134 (C108), and the eleven names (`pharmacy_<n>_name`).
+  - `in_house_rx_pct` and `administered_rx_pct`: 6 rows each.
+  - `uses`, `alternative_narrative` (B130).
+  - `identity`: `id_prefix` (C7) and `id_number` (D7) in place of `hrsa_id`, which held only the letters. `opais_ids_as_filed` in `entities.csv` said `DSH` and is now empty, as it is for the five other workbooks that give the ID only in two parts.
+  - `other_cells`, `cell_B98`: a label the filer changed.
+- To add up Ohio's contract pharmacy totals, add the rows whose `row_kind` is `total`. A sum over the line named `total` leaves this filing out.
+- `oh-2025-dsh360059-and-fqhcla415`: `identity` / `id_number` (D7), which was missing, is added.
+- `oh-2025-fp43040`: `contract_pharmacy_notes` / `indeterminate_explanation` held the template's own label (I32). It now holds the filer's cell, a dash (J32).
+
+### Corrected (Ohio 2025, HRSA's name for one entity)
+
+- `oh-chc0823800` in `entities.csv`: `hrsa_match` said "not in HRSA's list", and HRSA's list of 11 November 2026 does hold the ID, with an address in Weirton, West Virginia. Only the list's Ohio addresses had been searched. `hrsa_match` now says "in HRSA's list, outside Ohio", `hrsa_name` is "CHANGE, INC (Family Medical Care Community Health Center - Hancock County)" and `hrsa_id_spelling` is `CHC08238-00`. The row was wrong from 0.8.0 (16 November 2026) through 0.9.4. The other three IDs without a name were looked for in the whole list and are not in it.
+
+### Added (Ohio 2025, differences)
+
+- `oh-2025-dsh360003`, `contract_payments_received.pharmacy_10_rows=total`: the five payer cells add to 468,205.15 and the Total cell holds 468,324.15, a difference of 119.00. Both are kept as filed.
+
+### Changed (small counts)
+
+- In a workbook that lists its contract pharmacies one by one, a prescription count above 0 and below 6 withholds every prescription count and percentage of that pharmacy. This applies to one pharmacy of `oh-2025-dsh360003`: 18 cells (2 `fewer_than_6`, 10 `beside_small`, 6 `reveals_small`). The same 18 cells were already withheld in the cells file; eight of them now give a more exact reason.
+
+### Changed (0.9.5)
+
+- `filings340b textcheck` now also asks whether every filled cell of an Ohio template sheet is carried by a row, and stops when one is not. A test asks it of all 241 cells files.
+- All 241 workbooks were read again by both programs. Only the three filings above changed.
+- `METHODS.md`: section 3 (the new check, the earlier layout), section 4, section 6 (the 14 other sheets, in 11 workbooks, that the dataset does not hold, by name) and section 9. `DATA_DICTIONARY.md`: `name_as_filed`, `hrsa_match` and Ohio's keys. `README.md`: the number of Ohio rows compared.
+- `dataset_version` in both JSON files is 0.9.5.
+
+## 0.9.4 (21 December 2026, not tagged on its own; its changes are part of `v0.9.5`)
 
 Corrects the words of 27 Ohio 2025 differences, and withholds six cells of one Ohio 2025 filing under the small-count rule. No other filing, line item, entity, measure, note or law row changes, and no published figure has a new value.
 

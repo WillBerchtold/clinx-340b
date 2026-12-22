@@ -4,11 +4,13 @@ The Department of Health's template puts every figure at a fixed cell. Most work
 that layout exactly. A few filers inserted rows, so a table sits one or more rows lower, and
 two workbooks use an earlier layout that lists contract pharmacies one by one. Nothing here
 assumes a fixed address: each row of the template is found by the label the workbook prints
-beside it, and a cell is read only where its row was found. A row that cannot be found is
-left out and the workbook's cells file still holds the cell.
+beside it, and a cell is read only where its row was found. A filled cell that belongs to no
+row of the template becomes a line of the schedule ``other_cells``.
 
 The function ``map_sheet`` returns one ``OhioLine`` for every cell of the sheet that holds a
-figure or an answer. ``source_cell`` of a row is the address the line was read from.
+figure or an answer. ``source_cell`` of a row is the address the line was read from. The function
+``unread_cells`` lists the filled cells that no line, label or heading accounts for; a test runs
+it over every cells file, so that a filled cell cannot be lost without anyone seeing it.
 """
 
 from __future__ import annotations
@@ -17,10 +19,12 @@ import difflib
 import re
 from dataclasses import dataclass
 
+from filings340b.errors import DataError
 from filings340b.forms import (
     COUNT,
     NO_FIGURE,
     OH_ADMINISTERED_ROWS,
+    OH_BLOCK_NAME,
     OH_CONTRACT_ROWS,
     OH_COSTS,
     OH_COSTS_SCHEDULE,
@@ -32,7 +36,6 @@ from filings340b.forms import (
     OH_INDETERMINATE,
     OH_OTHER_SCHEDULE,
     OH_PAYERS,
-    OH_PERCENT_SCHEDULES,
     OH_PHARMACY_COUNT,
     OH_PHARMACY_SCHEDULE,
     OH_TOTAL,
@@ -125,9 +128,24 @@ _EQUIPMENT = "equipment purchased"
 _OTHER_USES = "other uses of 340b"
 _NARRATIVE = "(narrative)"
 _ALTERNATIVE = "if covered entity cannot provide"
+_EXPLANATION = '(Required if "Indeterminate" used above) Explanation:'
 
+_DIGITS = "0123456789"
 _PAYER_COLUMNS_CF = ("C", "D", "E", "F", "G")
 _PAYER_COLUMNS_ADMIN = ("D", "E", "F", "G", "H")
+
+# The labels (column C) of the five rows of a pharmacy's block in the earlier layout.
+_BLOCK_LABELS = (
+    "Aggregate Acquisition Cost for all 340B drugs dispensed by the Contract Pharmacy on behalf "
+    "of the Covered Entity above",
+    "Aggregate Payments Received for all 340B drugs dispensed by the Contract Pharmacy on "
+    "behalf of the Covered Entity above",
+    "Total number of Prescriptions filled by the Contract Pharmacy on behalf of the Covered "
+    "Entity (340B and non-340B)",
+    "Total number of 340B Prescriptions filled by the Contract Pharmacy on behalf of the "
+    "Covered Entity",
+    "Percentage of total Covered-Entity associated prescriptions that were 340B",
+)
 
 
 def squash(text: str) -> str:
@@ -158,6 +176,8 @@ class OhioLine:
     # The row's label and the column's heading as the workbook prints them.
     label: str
     heading: str
+    # The contract pharmacy the row is about, where the workbook lists them one by one.
+    name: str = ""
 
     @property
     def ref(self) -> str:
@@ -284,7 +304,7 @@ def _columns(
             continue
         key = _classify(cells[ref].value)
         if key is not None and key not in found.values():
-            found[ref.rstrip("0123456789")] = key
+            found[ref.rstrip(_DIGITS)] = key
     if not found:
         keys = [k for k, _ in OH_PAYERS]
         found = dict(zip(default, keys, strict=True))
@@ -334,7 +354,7 @@ def _table(  # noqa: PLR0913, PLR0917
         # Anything else a filer typed on the row (a note, an extra column) is read under the
         # row's own schedule, so a small count there is withheld like the others.
         for ref in sorted(cells, key=column_number):
-            column = ref.rstrip("0123456789")
+            column = ref.rstrip(_DIGITS)
             if row_number(ref) != row or column_number(ref) < 3 or column in named:
                 continue
             blank = cells[ref].value.strip() in ("", "-") and not cells[ref].formula
@@ -375,27 +395,82 @@ def map_sheet(sheet: Sheet) -> Layout:
     ):
         if header == 25 and earlier:
             missing.extend(row for _, row, _ in rows)
+            lines.extend(_pharmacies(cells, found))
             continue
         table, gone = _table(
             cells, found, rows, header, letters, total_column, indeterminate, contacts
         )
         lines.extend(table)
         missing.extend(gone)
-    if earlier:
-        # The earlier layout stores each percentage as a fraction of one, not as a percentage.
-        lines = [ln for ln in lines if ln.schedule not in OH_PERCENT_SCHEDULES]
-
-    lines.extend(_costs(cells, found, missing))
-    lines.extend(_identity(cells, found))
+    lines.extend(_costs(cells, found, missing, earlier=earlier))
+    lines.extend(_identity(cells, found, earlier=earlier))
     lines.extend(_explanation(cells, found))
-    uses, anchor_row = _uses(cells, found)
-    lines.extend(uses)
-    if not earlier:
-        lines.extend(_others(cells, found, lines, contacts, sheet, anchor_row))
+    lines.extend(_uses(cells, found, earlier=earlier))
+    lines.extend(_others(cells, lines, contacts, sheet))
     return Layout(tuple(lines), earlier, contacts, tuple(sorted(set(missing))))
 
 
-def _costs(cells: dict[str, Cell], found: dict[int, int], missing: list[int]) -> list[OhioLine]:
+def _pharmacies(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
+    """Read Section 2 of the earlier layout: a block of five rows for each contract pharmacy.
+
+    Column B of a block's first row names the pharmacy, column C labels the five rows, and one
+    row of headings above the first block names the columns. The reader stops when a block is
+    not laid out that way, or holds something beside the columns: a person must then look.
+    """
+    if 23 not in found or 33 not in found:
+        raise DataError("the earlier layout: Section 2 or Section 3 was not found")
+    section = range(23 + found[23] + 1, 33 + found[33])
+    kinds = {
+        row: position
+        for row in section
+        for position, text in enumerate(_BLOCK_LABELS)
+        if _same_label(_text(cells, f"C{row}"), text)
+    }
+    size = len(_BLOCK_LABELS)
+    starts = [row for row, position in kinds.items() if position == 0]
+    wanted = {row + position: position for row in starts for position in range(size)}
+    if not starts or kinds != wanted:
+        raise DataError("the earlier layout: a pharmacy's block does not have its five rows")
+    heading_row = starts[0] - 1
+    spec = _columns(cells, heading_row, _PAYER_COLUMNS_ADMIN, "I", indeterminate=False)
+    named = {"A", "B", "C"} | {column for column, _, _ in spec}
+    template = _structural({ref: cell.value for ref, cell in cells.items()})
+    lines: list[OhioLine] = []
+    for number, start in enumerate(starts, start=1):
+        block = f"pharmacy_{number}_"
+        own = cells.get(f"B{start}")
+        name = _text(cells, f"B{start}")
+        if own is not None and own.ref not in template:
+            lines.append(
+                OhioLine(
+                    OH_PHARMACY_SCHEDULE,
+                    block + OH_BLOCK_NAME,
+                    RowKind.DETAIL,
+                    NO_FIGURE,
+                    own,
+                    _text(cells, f"B{heading_row - 1}"),
+                    "",
+                )
+            )
+        for position, (schedule, _, unit) in enumerate(OH_CONTRACT_ROWS):
+            row = start + position
+            beside = [r for r in cells if row_number(r) == row and r.rstrip(_DIGITS) not in named]
+            if beside:
+                raise DataError(f"the earlier layout: cell {beside[0]} is beside a block's columns")
+            label = _text(cells, f"C{row}")
+            for column, key, kind in spec:
+                cell = cells.get(f"{column}{row}")
+                if cell is not None:
+                    heading = _text(cells, f"{column}{heading_row}")
+                    lines.append(
+                        OhioLine(schedule, block + key, kind, unit, cell, label, heading, name)
+                    )
+    return lines
+
+
+def _costs(
+    cells: dict[str, Cell], found: dict[int, int], missing: list[int], *, earlier: bool
+) -> list[OhioLine]:
     lines: list[OhioLine] = []
     for template_row, key in OH_COSTS:
         offset = _row_offset(found, template_row)
@@ -411,6 +486,9 @@ def _costs(cells: dict[str, Cell], found: dict[int, int], missing: list[int]) ->
         missing.append(59)
     else:
         cell = cells.get(f"C{59 + offset}")
+        if cell is None and earlier:
+            # The earlier layout has the answer one row below its label.
+            cell = cells.get(f"C{60 + offset}")
         if cell is not None:
             lines.append(
                 OhioLine(
@@ -426,7 +504,7 @@ def _costs(cells: dict[str, Cell], found: dict[int, int], missing: list[int]) ->
     return lines
 
 
-def _identity(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
+def _identity(cells: dict[str, Cell], found: dict[int, int], *, earlier: bool) -> list[OhioLine]:
     lines: list[OhioLine] = []
     offset = _row_offset(found, 4)
     if offset is not None:
@@ -449,16 +527,23 @@ def _identity(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
         id_row = 8 + offset
         label = _text(cells, f"B{id_row}")
         cell = cells.get(f"C{id_row}")
+        # The template splits the ID into a lettered prefix (D) and a number (E) two rows below.
+        # The earlier layout has the two parts (C and D) on the ID's own row, with their headings
+        # one row above; a filer who typed a whole ID as the prefix is read as giving the ID.
+        parts, below = [("D", "id_prefix"), ("E", "id_number")], 2
+        if earlier:
+            parts, below = [("D", "id_number")], 0
+            if cell is not None and not any(ch.isdigit() for ch in cell.value):
+                parts, cell = [("C", "id_prefix"), *parts], None
         if cell is not None:
             lines.append(
                 OhioLine(
                     OH_IDENTITY_SCHEDULE, "hrsa_id", RowKind.DETAIL, NO_FIGURE, cell, label, ""
                 )
             )
-        # The template splits the ID into a lettered prefix (D) and a number (E) two rows below.
-        for column, key in (("D", "id_prefix"), ("E", "id_number")):
-            heading = _text(cells, f"{column}{id_row + 1}")
-            cell = cells.get(f"{column}{id_row + 2}")
+        for column, key in parts:
+            heading = _text(cells, f"{column}{id_row + below - 1}")
+            cell = cells.get(f"{column}{id_row + below}")
             if cell is not None and heading.rstrip(":").casefold() in ("lettered prefix", "number"):
                 lines.append(
                     OhioLine(
@@ -472,7 +557,7 @@ def _identity(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
             if row_number(ref) != row or column_number(ref) < 3:
                 continue
             number = column_number(ref) - 2
-            heading = _text(cells, f"{ref.rstrip('0123456789')}{row - 1}")
+            heading = _text(cells, f"{ref.rstrip(_DIGITS)}{row - 1}")
             lines.append(
                 OhioLine(
                     OH_IDENTITY_SCHEDULE,
@@ -490,9 +575,11 @@ def _identity(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
 def _explanation(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]:
     if 26 not in found:
         return []
-    offset = found[26]
-    row = 32 + offset
-    cell = cells.get(f"I{row}")
+    row = 32 + found[26]
+    # The template prints the label in column H and has the answer in I. Where a filer moved the
+    # columns one to the right, the label is in I and the answer in J.
+    beside, column = ("I", "J") if _text(cells, f"I{row}") == _EXPLANATION else ("H", "I")
+    cell = cells.get(f"{column}{row}")
     if cell is None:
         return []
     return [
@@ -502,39 +589,35 @@ def _explanation(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine
             RowKind.DETAIL,
             NO_FIGURE,
             cell,
-            _text(cells, f"H{row}"),
+            _text(cells, f"{beside}{row}"),
             "",
         )
     ]
 
 
 def _uses(  # noqa: PLR0912
-    cells: dict[str, Cell], found: dict[int, int]
-) -> tuple[list[OhioLine], int]:
-    """Read Section 6: the programs, the equipment, other uses and the narratives, in order.
-
-    Returns the lines and the row where the section ends (used to find stray cells).
-    """
+    cells: dict[str, Cell], found: dict[int, int], *, earlier: bool
+) -> list[OhioLine]:
+    """Read Section 6: the programs, the equipment, other uses and the narratives, in order."""
     if 64 not in found:
-        return [], 0
+        return []
     start = found[64] + 64
     last = max(row_number(ref) for ref in cells)
     lines: list[OhioLine] = []
     mode = "programs"
     counts = {"programs": 0, "equipment": 0}
-    end = start
     for row in range(start + 1, last + 1):
         label = _text(cells, f"B{row}")
         key = _norm(label)
         if key.startswith(_EQUIPMENT):
-            mode, end = "equipment", row
+            mode = "equipment"
             continue
         if key.startswith(_OTHER_USES):
-            mode, end = "other", row
+            mode = "other"
         elif key.startswith(_NARRATIVE):
-            mode, end = "narrative", row
+            mode = "narrative"
         elif key.startswith(_ALTERNATIVE):
-            mode, end = "alternative", row
+            mode = "alternative"
         c, d = cells.get(f"C{row}"), cells.get(f"D{row}")
         if mode in ("programs", "equipment"):
             if c is None and d is None:
@@ -560,7 +643,6 @@ def _uses(  # noqa: PLR0912
                         OH_USES_SCHEDULE, f"{prefix}_{n}_amount", RowKind.DETAIL, USD, d, label, ""
                     )
                 )
-            end = row
         elif mode == "other":
             if c is not None:
                 lines.append(
@@ -583,20 +665,23 @@ def _uses(  # noqa: PLR0912
             mode = "after_other"
         elif mode in ("narrative", "alternative"):
             line = "narrative" if mode == "narrative" else "alternative_narrative"
+            if c is None and earlier:
+                # The earlier layout has the answer one row below its label, in the same column.
+                c = cells.get(f"B{row + 1}")
             if c is not None:
                 lines.append(
                     OhioLine(OH_USES_SCHEDULE, line, RowKind.DETAIL, NO_FIGURE, c, label, "")
                 )
             mode = "after_" + mode
-    return lines, end
+    return lines
 
 
-def _structural(cells: dict[str, Cell]) -> frozenset[str]:
+def _structural(cells: dict[str, str]) -> frozenset[str]:
     """Addresses of cells that only repeat the template (its labels, headings and row numbers)."""
     out: set[str] = set()
-    for ref, cell in cells.items():
-        text = _norm(cell.value)
-        column = ref.rstrip("0123456789")
+    for ref, value in cells.items():
+        text = _norm(value)
+        column = ref.rstrip(_DIGITS)
         numbering = column == "A" and re.fullmatch(r"\d{1,2}(\.0+)?|n/a", text) is not None
         numbered = re.fullmatch(r"npi\d{1,3}|program/service \d{1,3}:?|item \d{1,3}:?", text)
         if numbering or text in _TEMPLATE_TEXTS or numbered:
@@ -604,16 +689,31 @@ def _structural(cells: dict[str, Cell]) -> frozenset[str]:
     return frozenset(out)
 
 
-def _others(  # noqa: PLR0913, PLR0917
-    cells: dict[str, Cell],
-    found: dict[int, int],
-    lines: list[OhioLine],
-    contacts: frozenset[str],
-    sheet: Sheet,
-    anchor_row: int,
+def unread_cells(cells: dict[str, str], cited: set[str]) -> list[str]:
+    """List the filled cells that no row cites and that are not the template's own text.
+
+    ``cells`` is a template sheet as its cells file holds it, and ``cited`` the cells the
+    filing's rows name. Contact cells, the title rows, the template's labels and headings, its
+    row numbers and a cell that holds only a blank or a dash are accounted for.
+    """
+    template = _structural(cells)
+    return [
+        ref
+        for ref, value in cells.items()
+        if ref not in cited
+        and ref not in template
+        and row_number(ref) > 3
+        and value != CONTACT_MARKER
+        and value.strip() not in ("", "-")
+    ]
+
+
+def _others(
+    cells: dict[str, Cell], lines: list[OhioLine], contacts: frozenset[str], sheet: Sheet
 ) -> list[OhioLine]:
     """Give every other cell that holds something a line of the schedule ``other_cells``."""
-    taken = {ln.ref for ln in lines} | contacts | _structural(cells)
+    template = _structural({ref: cell.value for ref, cell in cells.items()})
+    taken = {ln.ref for ln in lines} | contacts | template
     out: list[OhioLine] = []
     for cell in sheet.cells:
         if cell.ref in taken:
@@ -651,7 +751,7 @@ _TEMPLATE_TEXTS = frozenset(
         "TOTAL:",
         "TOTAL",
         "Indeterminate (Explain)",
-        '(Required if "Indeterminate" used above) Explanation:',
+        _EXPLANATION,
         "Actual Payments",
         "Estimated Payments*",
         "Detailed Description of Item:",
@@ -663,5 +763,17 @@ _TEMPLATE_TEXTS = frozenset(
         "(Narrative) Provide additional detail/context as necessary:",
         "If Covered Entity cannot provide a detailed accounting as requested above, provide a "
         "detailed narrative regarding how 340B funds/profits are used.",
+        # Texts of the earlier layout only.
+        "NPI of Contract Pharmacy",
+        *_BLOCK_LABELS,
+        "NOTE: Repeat for top 10 Contract Pharmacy NPIs, by aggregate acquisition cost of 340B "
+        'drugs. After the top 10 NPIs, list 1 "all others" field to capture all remaining '
+        "contract pharmacies. If provider has less than 10 contract pharmacies, they should "
+        "report for as many as applicable.",
+        "Commerical Insurance/ Private Insurance",
+        "Total number of Prescriptions adminsitered by the Covered Entity (340B and non-340B)",
+        "Other Payments to External Entities (note general category and amount):",
+        "Other internal costs (note category and amount)",
+        "Other internal costs (note cateogry and amount)",
     )
 )

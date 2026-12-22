@@ -36,10 +36,8 @@ from filings340b.forms import (
 )
 from filings340b.masking import mask
 from filings340b.model import Verification
-from filings340b.money import parse_workbook_amount
 from filings340b.ohio_template import CONTACT_MARKER, Layout, OhioLine, map_sheet, template_sheet
-from filings340b.smallcounts import is_small
-from filings340b.workbook import Workbook, read_workbook, row_number
+from filings340b.workbook import Workbook, read_workbook
 
 FORM_REVISION = (
     "Ohio Department of Health, ORC 3701.88 340B Covered Entity Reporting Template, "
@@ -111,41 +109,59 @@ def _spellings(key: str) -> list[str]:
     return spelled
 
 
+NOT_LISTED = "not in HRSA's list"
+OUTSIDE_OHIO = "in HRSA's list, outside Ohio"
+
+
 @dataclass(frozen=True, slots=True)
 class HrsaMatch:
     """What HRSA's list holds for one ID taken from a file name or a cell."""
 
     id_as_given: str
     entity: dict[str, object] | None
-    # "exact", "with or without the 00 ending" or "not in HRSA's list".
+    # "exact", "with or without the 00 ending", OUTSIDE_OHIO or NOT_LISTED. NOT_LISTED is said
+    # only of an ID looked for in the whole list, not in the entities with an Ohio address alone.
     how: str
 
 
-def match_hrsa(id_as_given: str, index: dict[str, list[dict[str, object]]]) -> HrsaMatch:
-    """Find an ID in HRSA's list, trying the spellings that differ only by a 00 ending."""
-    key = normal_id(id_as_given)
-    for position, spelled in enumerate(_spellings(key)):
-        hits = index.get(spelled, [])
-        if hits:
+HrsaIndex = dict[str, list[dict[str, object]]]
+
+
+def match_hrsa(id_as_given: str, ohio: HrsaIndex, elsewhere: HrsaIndex) -> HrsaMatch:
+    """Find an ID in HRSA's list, trying the spellings that differ only by a 00 ending.
+
+    ``ohio`` holds the entities whose street address is in Ohio and ``elsewhere`` all the others.
+    An entity that files in Ohio can have its address in another state, so an ID the Ohio part
+    does not hold is looked for in the rest of the list.
+    """
+    spellings = _spellings(normal_id(id_as_given))
+    for index in (ohio, elsewhere):
+        for position, spelled in enumerate(spellings):
+            hits = index.get(spelled, [])
+            if not hits:
+                continue
             # A parent record has no subdivision name; prefer it over a child site of the same ID.
-            hits = sorted(hits, key=lambda e: bool(e.get("subdivision_name")))
-            return HrsaMatch(
-                id_as_given, hits[0], "exact" if position == 0 else "with or without the 00 ending"
-            )
-    return HrsaMatch(id_as_given, None, "not in HRSA's list")
+            first = min(hits, key=lambda e: bool(e.get("subdivision_name")))
+            how = "exact" if position == 0 else "with or without the 00 ending"
+            return HrsaMatch(id_as_given, first, how if index is ohio else OUTSIDE_OHIO)
+    return HrsaMatch(id_as_given, None, NOT_LISTED)
 
 
-def hrsa_index(entities: Iterable[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
+def hrsa_index(entities: Iterable[dict[str, object]]) -> HrsaIndex:
     """Index HRSA's entities by the spelling of their ID without marks."""
-    out: dict[str, list[dict[str, object]]] = {}
+    out: HrsaIndex = {}
     for entity in entities:
         out.setdefault(normal_id(str(entity["id_340b"])), []).append(entity)
     return out
 
 
 def entity_id_of(first: HrsaMatch, file_ids: tuple[str, ...]) -> str:
-    """Return the entity id: the first ID's HRSA spelling when HRSA lists it, else the file's."""
-    if first.entity is not None:
+    """Return the entity id: the HRSA spelling of an entity listed in Ohio, else the file's.
+
+    An entity listed in another state keeps the file name's spelling, the id it was published
+    with before it was found.
+    """
+    if first.entity is not None and first.how != OUTSIDE_OHIO:
         return "oh-" + slug(str(first.entity["id_340b"]))
     return "oh-" + slug(file_ids[0])
 
@@ -170,59 +186,9 @@ class Transcribed:
     contacts: tuple[str, ...]
 
 
-WITHHELD_UNLISTED = "[withheld: beside_small]"
 # Cells outside the contact rows that name a member of staff, by workbook. Their text is
 # withheld like a contact cell's. The list names the cell and never the person.
 STAFF_NAME_CELLS: dict[str, frozenset[str]] = {"CH053086": frozenset({"D59"})}
-
-
-def _small_blocks(cells: dict[str, str], mapped: set[str]) -> set[str]:
-    """Find cells outside the form's lines that a small prescription count would give away.
-
-    The earlier layout of the template lists each contract pharmacy in a block of rows (a name,
-    then acquisition cost, payments, prescriptions, 340B prescriptions and a percentage). Those
-    cells are not lines of the form. When a block holds a prescription count above 0 and below 6,
-    every count and percentage cell of the block is returned so the cells file can withhold them.
-    """
-    blocks: dict[int, list[int]] = {}
-    current = 0
-    labels: dict[int, str] = {}
-    for ref, value in cells.items():
-        row = row_number(ref)
-        if ref.startswith("B") and ref[1:].isdigit() and value.strip():
-            current = row
-            blocks.setdefault(current, [])
-        if ref.startswith("C") and ref[1:].isdigit():
-            labels[row] = " ".join(value.lower().split())
-    rows_of: dict[int, list[int]] = {}
-    for row, label in labels.items():
-        if label.startswith(("total number of", "percentage of total")):
-            owner = max((b for b in blocks if b <= row), default=0)
-            rows_of.setdefault(owner, []).append(row)
-    out: set[str] = set()
-    for rows in rows_of.values():
-        found = [
-            ref
-            for ref in cells
-            if ref not in mapped
-            and row_number(ref) in rows
-            and not ref.startswith(("A", "B", "C"))
-            and _is_number(cells[ref])
-        ]
-        counts = [
-            cells[ref] for ref in found if labels[row_number(ref)].startswith("total number of")
-        ]
-        if any(_shows_small(value) for value in counts):
-            out.update(found)
-    return out
-
-
-def _is_number(text: str) -> bool:
-    return re.fullmatch(r"-?\d+(\.\d+)?(E-?\d+)?", text.strip()) is not None
-
-
-def _shows_small(text: str) -> bool:
-    return is_small(parse_workbook_amount(text))
 
 
 def _contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:
@@ -269,6 +235,7 @@ def _row(line: OhioLine, contacts: list[str]) -> dict[str, str]:
         line=line.line,
         row_kind=line.row_kind.value,
         label_as_filed=scrub(line.label, contacts),
+        name_as_filed=scrub(line.name, contacts),
         description_as_filed=scrub(line.heading, contacts),
         page=str(PAGE),
         verification=Verification.UNVERIFIED.value,
@@ -290,16 +257,11 @@ def transcribe(stem: str, workbook: Workbook) -> Transcribed:
     named = STAFF_NAME_CELLS.get(stem, frozenset())
     contacts = _contact_values(by_ref, layout.contact_refs | named)
     rows = tuple(_row(line, contacts) for line in layout.lines)
-    unlisted = _small_blocks(by_ref, {line.ref for line in layout.lines})
     cells = tuple(
         (
             sheet.name,
             cell.ref,
-            CONTACT_MARKER
-            if cell.ref in layout.contact_refs
-            else WITHHELD_UNLISTED
-            if cell.ref in unlisted
-            else scrub(cell.value, contacts),
+            CONTACT_MARKER if cell.ref in layout.contact_refs else scrub(cell.value, contacts),
         )
         for cell in sheet.cells
     )

@@ -9,6 +9,9 @@ The template does its own arithmetic, and each rule here is one of those sums or
   plus the estimated payments row;
 * a percentage row equals the 340B prescriptions over all prescriptions, times 100.
 
+One workbook uses an earlier layout that lists the contract pharmacies one by one. The sum and
+the percentage are then checked for each pharmacy; the form prints no total of the pharmacies.
+
 A filer may type over a formula, so any of these can differ in a filing. A difference is
 recorded and shown; the filed figures are never changed.
 
@@ -23,6 +26,7 @@ filer typed with fewer decimal places is compared at the places its cell holds: 
 
 from __future__ import annotations
 
+import itertools
 from decimal import Decimal
 
 from filings340b.forms import (
@@ -37,6 +41,7 @@ from filings340b.forms import (
     OH_TOTAL,
     PERCENT,
     USD,
+    oh_block,
 )
 from filings340b.model import Basis, Check, Filing, Row
 
@@ -111,12 +116,13 @@ def checks(filing: Filing) -> tuple[Check, ...]:
     index = {(r.schedule, r.line): r for r in filing.rows}
     out: list[Check] = []
 
-    for schedule, unit, _ in _tables():
-        total = index.get((schedule, OH_TOTAL))
+    blocks = sorted({oh_block(r.line)[0] for r in filing.rows}, key=lambda b: (len(b), b))
+    for (schedule, unit, _), block in itertools.product(_tables(), blocks):
+        total = index.get((schedule, block + OH_TOTAL))
         if total is None:
             continue
         place, measure = _place(schedule)
-        parts = [index.get((schedule, key)) for key in PAYERS]
+        parts = [index.get((schedule, block + key)) for key in PAYERS]
         where = {
             "in_house": "dispensed in house",
             "contract": "dispensed through contract pharmacies",
@@ -124,13 +130,15 @@ def checks(filing: Filing) -> tuple[Check, ...]:
         }[place]
         note = (
             " (the template's Total leaves out the Indeterminate column)"
-            if place == "contract"
+            if place == "contract" and not block
             else ""
         )
+        if block:
+            where += f", {_pharmacy_words(block)},"
         out.append(
             Check(
                 fid,
-                f"{schedule}.rows=total",
+                f"{schedule}.{block}rows=total",
                 Basis.FORM,
                 f"The five payer cells of {_MEASURES[measure]} {where} add up to "
                 f"the Total cell{note}",
@@ -161,8 +169,9 @@ def checks(filing: Filing) -> tuple[Check, ...]:
             )
         )
 
+    columns = [block + key for block in blocks for key in (*PAYERS, OH_INDETERMINATE, OH_TOTAL)]
     for schedule, (numerator, denominator) in OH_PERCENT_OF.items():
-        for key in (*PAYERS, OH_INDETERMINATE, OH_TOTAL):
+        for key in columns:
             row = index.get((schedule, key))
             if row is None:
                 continue
@@ -177,7 +186,7 @@ def checks(filing: Filing) -> tuple[Check, ...]:
                     fid,
                     f"{schedule}.{key}=340b/all",
                     Basis.FORM,
-                    f"{_place(schedule)[0].replace('_', '-')} {key.replace('_', ' ')} column: "
+                    f"{_place(schedule)[0].replace('_', '-')} {_column_words(key)}: "
                     "the percentage equals the 340B prescriptions over all "
                     "prescriptions, times 100",
                     expected,
@@ -187,6 +196,18 @@ def checks(filing: Filing) -> tuple[Check, ...]:
                 )
             )
     return tuple(out)
+
+
+def _pharmacy_words(block: str) -> str:
+    """Name a contract pharmacy by its place in the workbook's list: ``pharmacy 3 of its list``."""
+    return f"{block.strip('_').replace('_', ' ')} of its list"
+
+
+def _column_words(line: str) -> str:
+    """Name the column of a line key, with its contract pharmacy where the key has one."""
+    block, column = oh_block(line)
+    words = f"{column.replace('_', ' ')} column"
+    return f"{_pharmacy_words(block)}, {words}" if block else words
 
 
 def _figure(value: Decimal, unit: str) -> str:
@@ -228,25 +249,31 @@ def note_text(check: Check, filing: Filing) -> str:
         raise ValueError("a rule that does not apply has no note")
     schedule, _, rest = check.rule.partition(".")
     key = rest.split("=")[0]
-    column = key.replace("_", " ")
+    block, _ = oh_block(key)
+    column = _column_words(key)
     expected = _figure(check.expected, check.unit)
     filed = _figure(check.filed, check.unit)
     if rest.endswith("=total"):
         place, measure = _place(schedule)
         where = f"{_MEASURES[measure].capitalize()}, {_PLACES.get(place, 'administered drugs')}"
-        beside = _indeterminate_text(check, filing, schedule) if place == "contract" else ""
+        if block:
+            name = next(r.name_as_filed for r in filing.rows if r.line == block + OH_TOTAL)
+            where += f", {_pharmacy_words(block)} ({name})"
+            beside = ""
+        else:
+            beside = _indeterminate_text(check, filing, schedule) if place == "contract" else ""
         return (
             f"{where}. The total cell holds {filed}. The five payer cells add to "
             f"{expected}.{beside}"
         )
     if rest.endswith("=actual+estimated"):
         return (
-            f"Administered drugs, {column} column. The total payments cell holds {filed}. "
+            f"Administered drugs, {column}. The total payments cell holds {filed}. "
             f"The actual payments cell and the estimated payments cell add to {expected}."
         )
     place = _place(schedule)[0].replace("_", "-")
     return (
-        f"The {place} percentage cell, {column} column, holds {filed}. "
+        f"The {place} percentage cell, {column}, holds {filed}. "
         f"The 340B prescriptions divided by all prescriptions in the same column give {expected}"
         " when the percentage is written the way the cell is."
     )

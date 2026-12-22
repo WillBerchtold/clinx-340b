@@ -11,7 +11,7 @@ form_revision = "Ohio Department of Health, ORC 3701.88 340B Covered Entity Repo
 [cover]
 name_as_filed = ""
 corporate_address_as_filed = ""
-opais_ids_as_filed = "DSH"
+opais_ids_as_filed = ""
 recertification_date_as_filed = ""
 reporting_basis_as_filed = ""
 

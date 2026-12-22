@@ -141,7 +141,7 @@ page,schedule,line,amount,claims,answer
 1,identity,npi_19,,,-
 1,identity,npi_20,,,-
 1,identity,npi_21,,,-
-1,contract_pharmacy_notes,indeterminate_explanation,,,"(Required if ""Indeterminate"" used above) Explanation:"
+1,contract_pharmacy_notes,indeterminate_explanation,,,-
 1,uses,program_1_description,,,-
 1,uses,program_1_amount,-,,
 1,uses,program_2_description,,,-
