@@ -1,5 +1,5 @@
 {
-  "dataset_version": "0.10.0",
+  "dataset_version": "0.10.1",
   "kinds": [
     {
       "description": "Limits what a drug maker may do to hold back 340B drugs from a pharmacy that works under contract with a covered entity, or to put conditions on sending them.",
@@ -1542,7 +1542,7 @@
       "source_text": "sources/laws/or/or-2025-hb2385.txt",
       "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2385/Enrolled",
       "state": "OR",
-      "summary": "A manufacturer, or a third party acting for one, may not deny, restrict or otherwise interfere with a 340B drug reaching, or being dispensed by, a pharmacy in Oregon under contract with a covered entity, and may not require claim or utilization data as a condition.",
+      "summary": "A manufacturer, or a third party acting for one, may not deny, restrict or otherwise interfere with a 340B drug reaching, or being dispensed by, a pharmacy 'that has contracted with a covered entity to receive and dispense 340B drugs on behalf of the covered entity in this state' and may not require claim or utilization data as a condition.",
       "title": ""
     },
     {

@@ -2,6 +2,15 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.10.1 (not tagged yet)
+
+Changes words in the state laws table. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.
+
+### Changed (state laws)
+
+- `or-2025-hb2385`, `summary`: "a pharmacy in Oregon under contract with a covered entity" now gives the act's own words, "a pharmacy 'that has contracted with a covered entity to receive and dispense 340B drugs on behalf of the covered entity in this state'". In the act, "in this state" can go with the pharmacy, the covered entity or the dispensing.
+- `dataset_version` in both JSON files is 0.10.1.
+
 ## 0.10.0 (tagged `v0.10.0`, December 2026)
 
 Adds Indiana: the first statewide 340B report of the Indiana Department of Health, dated November 15, 2026, for calendar year 2025. No other state's value, row or order changes, and no column is added. Every row was read against the page images by a second reader, and the two reads agreed on all of them.
