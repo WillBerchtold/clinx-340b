@@ -12,6 +12,7 @@ Changes words in the state laws table. No figure, filing, entity, line item or d
 - `or-2025-hb2385`, `limits`: adds the act's second exception. Claim or utilization review data that the U.S. Department of Health and Human Services requires is allowed.
 - `ca-2024-prop34` (`summary` and `enforcement`), `mi-2022-hb4351` and `wv-2022-hb4112` (`enforcement`): "licence" and "licences" are now spelled "license" and "licenses".
 - `laws/kinds.csv` and `kinds` in `340b-state-laws.json`, the description of `reporting`: "report 340B figures to the state, or a state office to publish them" now reads "report 340B figures to the state or to a body the law names, or has such figures published". Hawaii's law has covered entities report to the hospital trade association in the state, which publishes the combined report.
+- `laws/kinds.csv` and `kinds` in `340b-state-laws.json`, the label of `other`: "Other" now reads "Other 340B provisions". The kind's id does not change.
 - `dataset_version` in both JSON files is 0.10.1.
 
 ## 0.10.0 (tagged `v0.10.0`, December 2026)
