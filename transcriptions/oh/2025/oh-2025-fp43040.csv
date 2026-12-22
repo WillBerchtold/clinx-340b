@@ -141,7 +141,7 @@ identity,npi_18,detail,National Provider Identifier(s) associated with this Cove
 identity,npi_19,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI18,,,,-,1,two_file_reads,,U13
 identity,npi_20,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI19,,,,-,1,two_file_reads,,V13
 identity,npi_21,detail,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies),,NPI20,,,,-,1,two_file_reads,,W13
-contract_pharmacy_notes,indeterminate_explanation,detail,,,,,,,"(Required if ""Indeterminate"" used above) Explanation:",1,two_file_reads,,I32
+contract_pharmacy_notes,indeterminate_explanation,detail,"(Required if ""Indeterminate"" used above) Explanation:",,,,,,-,1,two_file_reads,,J32
 uses,program_1_description,detail,Program/Service 1:,,,,,,-,1,two_file_reads,,C65
 uses,program_1_amount,detail,Program/Service 1:,,,,-,,,1,two_file_reads,,D65
 uses,program_2_description,detail,Program/Service 2:,,,,,,-,1,two_file_reads,,C66

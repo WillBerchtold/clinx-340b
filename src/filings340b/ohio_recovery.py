@@ -3,7 +3,8 @@
 The small-number rule uses this to decide what else to withhold, and ``tests/test_ohio.py``
 uses it to check the published files. It plays a reader who has the published line items of
 one filing and the template's own arithmetic (a total is the sum of the payer cells, a
-percentage is the 340B prescriptions over all prescriptions). For each withheld count it
+percentage is the 340B prescriptions over all prescriptions). A workbook that lists its
+contract pharmacies one by one has those sums for each pharmacy. For each withheld count it
 keeps the set of whole numbers the published figures still allow, and narrows the sets by
 each rule until nothing changes. A count whose set has shrunk to one number, or to one of the
 small numbers 1 to 5 alone, has been recovered.
@@ -21,7 +22,7 @@ import itertools
 from collections.abc import Iterable
 from decimal import Decimal
 
-from filings340b.forms import OH_FRACTION_NOTE, OH_PAYERS, OH_TOTAL
+from filings340b.forms import OH_FRACTION_NOTE, OH_PAYERS, OH_TOTAL, oh_block
 from filings340b.model import Row
 from filings340b.money import parse_workbook_amount
 
@@ -79,14 +80,17 @@ def _sum_equations(
     domains: dict[Cell, Domain],
 ) -> list[tuple[list[Cell], Cell]]:
     out = []
-    for place in ("in_house", "contract", "administered"):
-        for measure in ("rx_all", "rx_340b"):
-            schedule = f"{place}_{measure}"
-            parts = [(schedule, key) for key in PAYERS]
-            total = (schedule, OH_TOTAL)
-            if total in domains and all(p in domains for p in parts):
-                out.append((parts, total))
+    for schedule, block in _sums(domains):
+        parts = [(schedule, block + key) for key in PAYERS]
+        total = (schedule, block + OH_TOTAL)
+        if total in domains and all(p in domains for p in parts):
+            out.append((parts, total))
     return out
+
+
+def _sums(cells: Iterable[Cell]) -> list[tuple[str, str]]:
+    """Name every sum of a set of cells: its schedule, and its pharmacy's block when it has one."""
+    return sorted({(schedule, oh_block(line)[0]) for schedule, line in cells})
 
 
 def _combinations(domains: list[Domain]) -> list[tuple[int, ...]] | None:
@@ -197,11 +201,13 @@ def _found_beside_fractions(rows: list[dict[str, str]]) -> dict[Cell, Finding]:
     """
     cells = {(row["schedule"], row["line"]): row for row in rows}
     out: dict[Cell, Finding] = {}
-    for schedule in sorted(_with_fractions(rows)):
-        out.update({cell: None for cell, row in cells.items() if cell[0] == schedule and row[MARK]})
-        lines = [key for key in (*PAYERS, OH_TOTAL) if (schedule, key) in cells]
+    apart = _with_fractions(rows)
+    out.update({cell: None for cell, row in cells.items() if cell[0] in apart and row[MARK]})
+    for schedule, block in _sums(cell for cell in cells if cell[0] in apart):
+        grand = block + OH_TOTAL
+        lines = [line for key in (*PAYERS, OH_TOTAL) if (schedule, line := block + key) in cells]
         hidden = [key for key in lines if cells[(schedule, key)][MARK]]
-        if len(hidden) != 1 or OH_TOTAL not in lines:
+        if len(hidden) != 1 or grand not in lines:
             continue
         payers, total = Decimal(0), Decimal(0)
         for key in lines:
@@ -209,12 +215,12 @@ def _found_beside_fractions(rows: list[dict[str, str]]) -> dict[Cell, Finding]:
             if value is None and key not in hidden:
                 # A cell in words breaks the sum.
                 break
-            if key == OH_TOTAL:
+            if key == grand:
                 total = value or total
             else:
                 payers += value or 0
         else:
-            found = payers if hidden == [OH_TOTAL] else total - payers
+            found = payers if hidden == [grand] else total - payers
             out[(schedule, hidden[0])] = frozenset({found})
     return out
 

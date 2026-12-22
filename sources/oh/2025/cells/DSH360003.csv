@@ -170,23 +170,23 @@ Sheet1,C36,Total number of Prescriptions filled by the Contract Pharmacy on beha
 Sheet1,D36,[withheld: beside_small]
 Sheet1,E36,[withheld: beside_small]
 Sheet1,F36,[withheld: beside_small]
-Sheet1,G36,[withheld: beside_small]
+Sheet1,G36,[withheld: fewer_than_6]
 Sheet1,H36,[withheld: beside_small]
 Sheet1,I36,[withheld: beside_small]
 Sheet1,C37,Total number of 340B Prescriptions filled by the Contract Pharmacy on behalf of the Covered Entity
 Sheet1,D37,[withheld: beside_small]
 Sheet1,E37,[withheld: beside_small]
 Sheet1,F37,[withheld: beside_small]
-Sheet1,G37,[withheld: beside_small]
+Sheet1,G37,[withheld: fewer_than_6]
 Sheet1,H37,[withheld: beside_small]
 Sheet1,I37,[withheld: beside_small]
 Sheet1,C38,Percentage of total Covered-Entity associated prescriptions that were 340B
-Sheet1,D38,[withheld: beside_small]
-Sheet1,E38,[withheld: beside_small]
-Sheet1,F38,[withheld: beside_small]
-Sheet1,G38,[withheld: beside_small]
-Sheet1,H38,[withheld: beside_small]
-Sheet1,I38,[withheld: beside_small]
+Sheet1,D38,[withheld: reveals_small]
+Sheet1,E38,[withheld: reveals_small]
+Sheet1,F38,[withheld: reveals_small]
+Sheet1,G38,[withheld: reveals_small]
+Sheet1,H38,[withheld: reveals_small]
+Sheet1,I38,[withheld: reveals_small]
 Sheet1,B39,"CAREMARK ILLINOIS
 1134100134"
 Sheet1,C39,Aggregate Acquisition Cost for all 340B drugs dispensed by the Contract Pharmacy on behalf of the Covered Entity above

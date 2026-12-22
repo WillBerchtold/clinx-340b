@@ -22,7 +22,15 @@ from decimal import Decimal
 from pathlib import Path
 
 from filings340b.errors import DataError
-from filings340b.forms import OH_EXTRA_PREFIX, OH_INDETERMINATE, OH_PERCENT_OF, OH_TOTAL, form_of
+from filings340b.forms import (
+    OH_COUNT_SCHEDULES,
+    OH_EXTRA_PREFIX,
+    OH_INDETERMINATE,
+    OH_PERCENT_OF,
+    OH_TOTAL,
+    form_of,
+    oh_block,
+)
 from filings340b.model import Filing, Row, RowKind
 from filings340b.money import parse_count, parse_workbook_amount, parse_workbook_count
 from filings340b.ohio_recovery import published_view, too_few
@@ -152,7 +160,7 @@ def _held_count(filing_id: str, row: Row, held: Held, *, workbook: bool = False)
             f"{where}: the private count is not above 0 and below {SMALL_LIMIT} "
             f"on a {FEWER_THAN} row"
         )
-    if row.claims_withheld == BESIDE_SMALL and count < SMALL_LIMIT:
+    if row.claims_withheld == BESIDE_SMALL and is_small(count):
         raise DataError(f"{where}: the private count is small on a {BESIDE_SMALL} row")
     return whole
 
@@ -285,6 +293,28 @@ def _apart(line: str) -> bool:
     return line == OH_INDETERMINATE or line.startswith(OH_EXTRA_PREFIX)
 
 
+def _pharmacy(line: str) -> str:
+    """Name the contract pharmacy's block an Ohio line is in; empty outside a block."""
+    return oh_block(line)[0]
+
+
+def _whole_blocks(rows: Iterable[Row], computed: Mapping[RowKey, str]) -> dict[RowKey, str]:
+    """Return the other counts of each contract pharmacy that has a small count.
+
+    One pharmacy is a narrower group than a whole entity, so where a workbook lists its
+    pharmacies one by one, a small count withholds every count of that pharmacy.
+    """
+    small = {_pharmacy(line) for (_, _, line), why in computed.items() if why == FEWER_THAN}
+    return {
+        (row.filing_id, row.schedule, row.line): BESIDE_SMALL
+        for row in rows
+        if row.schedule in OH_COUNT_SCHEDULES
+        and _pharmacy(row.line) in small - {""}
+        and count_of(row) is not None
+        and computed.get((row.filing_id, row.schedule, row.line)) != FEWER_THAN
+    }
+
+
 def derived_percentages(rows: Iterable[Row], counts: dict[RowKey, str]) -> dict[RowKey, str]:
     """Return the percentage rows that a withheld count would be worked out from.
 
@@ -315,7 +345,8 @@ def _workbook_withheld(rows: tuple[Row, ...]) -> dict[RowKey, str]:
     beside it, or failing that its smallest visible neighbour, until no count can be narrowed
     to a single number.
     """
-    computed = withheld_rows(rows, lenient=True, apart=_apart)
+    computed = withheld_rows(rows, lenient=True, apart=_apart, block=_pharmacy)
+    computed.update(_whole_blocks(rows, computed))
     computed.update(derived_percentages(rows, computed))
     if not rows:
         return computed
@@ -324,16 +355,17 @@ def _workbook_withheld(rows: tuple[Row, ...]) -> dict[RowKey, str]:
         pinned = too_few(published_view(rows, computed))
         if not pinned:
             break
-        for schedule, _line in pinned:
+        for schedule, line in pinned:
             options = [
                 r
                 for r in rows
                 if r.schedule == schedule
+                and _pharmacy(r.line) == _pharmacy(line)
                 and (count_of(r) or 0) >= SMALL_LIMIT
                 and (filing_id, schedule, r.line) not in computed
                 and not _apart(r.line)
             ]
-            totals = [r for r in options if r.line == OH_TOTAL]
+            totals = [r for r in options if oh_block(r.line)[1] == OH_TOTAL]
             details = sorted(options, key=lambda r: (count_of(r) or 0, r.line))
             for row in (*totals, *details)[:1]:
                 computed[(filing_id, schedule, row.line)] = BESIDE_SMALL

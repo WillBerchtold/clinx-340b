@@ -2,7 +2,8 @@
 
 Ohio's covered entities file Excel workbooks. These tests cover the reader, the small pieces
 (file-name IDs, masking, comparing two reads), and the committed files: no contact detail, no
-small count that can be worked out, two reads for every row, and names kept apart from HRSA's.
+small count that can be worked out, two reads for every row, no filled cell that no row carries,
+and names kept apart from HRSA's.
 """
 
 from __future__ import annotations
@@ -19,26 +20,26 @@ from pathlib import Path
 import pytest
 
 from filings340b.build import _json_bytes, _json_rows_bytes
-from filings340b.forms import OH_FORM, form_of, oh_unit
+from filings340b.errors import DataError
+from filings340b.forms import OH_CONTRACT_ROWS, OH_FORM, OH_FRACTION_NOTE, form_of, oh_unit
 from filings340b.imageread import same_cell
 from filings340b.load import ORIGINALS, load_filings
 from filings340b.masking import EMAIL, PHONE, mask
-from filings340b.model import Filing, Verification
+from filings340b.model import Filing, Row, RowKind, Verification
 from filings340b.money import parse_workbook_amount, parse_workbook_count
 from filings340b.ohio import PERCENT_TOLERANCE, _percent_tolerance, checks, note_text
 from filings340b.ohio_recovery import recover, too_few
-from filings340b.ohio_template import map_sheet, template_sheet
+from filings340b.ohio_template import map_sheet, template_sheet, unread_cells
 from filings340b.ohio_transcribe import (
-    _small_blocks,
     column_of,
     filing_id_of,
     hrsa_index,
     ids_in_file_name,
     match_hrsa,
 )
-from filings340b.sealing import read_private
-from filings340b.smallcounts import is_small
-from filings340b.workbook import read_workbook
+from filings340b.sealing import _workbook_withheld, read_private
+from filings340b.textcheck import check_filing, text_file_for
+from filings340b.workbook import Cell, Sheet, read_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OHIO = ROOT / "sources" / "oh" / "2025"
@@ -172,6 +173,10 @@ def test_the_pharmacy_count_is_not_a_claim_count() -> None:
     assert oh_unit("in_house_rx_all", "total") == "count"
     assert oh_unit("in_house_rx_all", "cell_J") == "count"
     assert oh_unit("in_house_rx_all", "nonsense") is None
+    assert oh_unit("contract_rx_all", "pharmacy_3_medicare") == "count"
+    assert oh_unit("contract_pharmacies", "pharmacy_3_name") == "none"
+    assert oh_unit("contract_rx_all", "pharmacy_3_indeterminate") is None
+    assert oh_unit("in_house_rx_all", "pharmacy_3_medicare") is None
 
 
 def test_masking_uses_the_patterns_of_the_text_extractor() -> None:
@@ -308,21 +313,127 @@ def test_a_withheld_cell_is_a_marker_in_the_cells_file() -> None:
     assert checked > 100
 
 
-def test_a_prescription_count_outside_the_form_is_never_a_small_number() -> None:
-    """The earlier layout lists contract pharmacies in blocks that are not lines of the form."""
-    for filing_id, rows in _ohio_line_items().items():
-        stem = next(
-            r["source_file"] for r in _rows("filings.csv") if r["filing_id"] == filing_id
-        ).removesuffix(".xlsx")
-        known = {r["source_cell"] for r in rows}
-        with (OHIO / "cells" / f"{stem}.csv").open(newline="", encoding="utf-8") as handle:
-            cells = {r["cell"]: r["value"] for r in csv.DictReader(handle)}
-        for cell, value in cells.items():
-            row = cell.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
-            label = cells.get(f"C{row}", "").lower()
-            small = is_small(parse_workbook_amount(value))
-            if small and cell not in known and label.startswith("total number of"):
-                pytest.fail(f"{filing_id} {cell} is a small prescription count outside the form")
+def _cells(source_file: str) -> dict[str, str]:
+    path = OHIO / "cells" / f"{source_file.removesuffix('.xlsx')}.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        return {r["cell"]: r["value"] for r in csv.DictReader(handle)}
+
+
+def test_no_filled_cell_is_lost(ohio: tuple[Filing, ...]) -> None:
+    """Every filled cell is carried by a row, or is a contact cell or the template's own text."""
+    for filing in ohio:
+        cited = {r.source_cell for r in filing.rows}
+        lost = unread_cells(_cells(filing.source.file_name), cited)
+        assert lost == [], f"{filing.source.file_name}: no row carries {lost}"
+
+
+def test_the_lost_cell_check_sees_a_row_that_is_missing(ohio: tuple[Filing, ...]) -> None:
+    """Take rows away from a filing: the check names their cells, and the text check fails."""
+    (filing,) = [f for f in ohio if f.meta.filing_id == "oh-2025-dsh360003"]
+    cells = _cells(filing.source.file_name)
+    for gone in ("C108", "B130", "I24", "D7", "B24", "C18", "G36"):
+        rows = tuple(r for r in filing.rows if r.source_cell != gone)
+        assert unread_cells(cells, {r.source_cell for r in rows}) == [gone]
+    fewer = dataclasses.replace(
+        filing, rows=tuple(r for r in filing.rows if not r.schedule.startswith("contract_"))
+    )
+    problems = check_filing(fewer, text_file_for(ROOT, filing))
+    assert len(problems) == 11 * 30 + 12
+    assert all(p.fatal and "no row carries it" in p.detail for p in problems)
+
+
+def test_a_blank_a_dash_and_the_template_are_not_lost_cells() -> None:
+    cells = {
+        "B2": "ORC 3701.88 340B Covered Entity Reporting Template",
+        "A8": "1",
+        "B8": "HRSA 340B ID:",
+        "C5": "[contact detail withheld]",
+        "C80": " ",
+        "J32": "-",
+        "D12": "NPI2",
+        "D59": "2",
+        "B90": "One more thing",
+    }
+    assert unread_cells(cells, set()) == ["D59", "B90"]
+    assert unread_cells(cells, {"D59"}) == ["B90"]
+
+
+def test_other_sheets_that_hold_something_are_the_ones_the_methods_name() -> None:
+    """A workbook's other sheets are not copied, so each filled one is named in METHODS.md."""
+    with (OHIO / "workbook-contents.csv").open(newline="", encoding="utf-8") as handle:
+        sheets = [
+            (r["file_name"].removesuffix(".xlsx"), r["sheet_name"])
+            for r in csv.DictReader(handle)
+            if r["template_sheet"] == "false" and int(r["filled_cells"]) > 0
+        ]
+    methods = (ROOT / "METHODS.md").read_text(encoding="utf-8")
+    assert len(sheets) == 14
+    for stem, sheet in sheets:
+        assert re.search(rf"`{stem}` \([^)]*\"{re.escape(sheet)}\"", methods), (stem, sheet)
+
+
+def test_the_parser_gives_every_cells_file_the_lines_of_its_transcription(
+    ohio: tuple[Filing, ...],
+) -> None:
+    for filing in ohio:
+        cells = _cells(filing.source.file_name)
+        sheet = Sheet(
+            "S", "visible", tuple(Cell(k, v, "text", False, False) for k, v in cells.items())
+        )
+        given = {(ln.schedule, ln.line, ln.ref) for ln in map_sheet(sheet).lines}
+        kept = {(r.schedule, r.line, r.source_cell) for r in filing.rows}
+        assert given <= kept
+        # A cells file does not say which cells are formulas; one that gives a blank has a row.
+        assert all(cells[ref].strip() in {"", "-"} for _, _, ref in kept - given)
+
+
+def test_a_workbook_that_lists_its_pharmacies_is_loaded_in_full(ohio: tuple[Filing, ...]) -> None:
+    (filing,) = [f for f in ohio if f.meta.filing_id == "oh-2025-dsh360003"]
+    index = {(r.schedule, r.line): r for r in filing.rows}
+    for schedule, _, _ in OH_CONTRACT_ROWS:
+        rows = filing.schedule(schedule)
+        assert len(rows) == 66
+        assert sum(1 for r in rows if r.row_kind is RowKind.TOTAL) == 11
+        assert all(r.name_as_filed for r in rows)
+    totals = {
+        schedule: sum(r.amount or 0 for r in filing.schedule(schedule) if r.line.endswith("_total"))
+        for schedule in ("contract_acquisition_cost", "contract_payments_received")
+    }
+    assert {k: round(v, 2) for k, v in totals.items()} == {
+        "contract_acquisition_cost": Decimal("30083080.88"),
+        "contract_payments_received": Decimal("57522575.33"),
+    }
+    names = [r for r in filing.schedule("contract_pharmacies") if r.line != "count"]
+    assert len(names) == 11
+    assert names[-1].answer_as_filed == "All Other Contract Pharmacies"
+    assert all(re.search(r"\b\d{10}\b", r.answer_as_filed) for r in names[:-1])
+    assert index[("contract_pharmacies", "count")].amount == 134
+    assert index[("uses", "alternative_narrative")].answer_as_filed
+    assert index[("identity", "id_number")].answer_as_filed == "360003"
+    percentages = [r for r in filing.rows if r.schedule.endswith("_rx_pct")]
+    assert len(percentages) == 78
+    assert all(OH_FRACTION_NOTE in r.note for r in percentages)
+
+
+def _sheet_with(change: dict[str, str]) -> Sheet:
+    """Return the sheet that lists its pharmacies, with some cells changed (blank: taken out)."""
+    cells = _cells("DSH360003.xlsx") | change
+    return Sheet(
+        "S", "visible", tuple(Cell(k, v, "text", False, False) for k, v in cells.items() if v)
+    )
+
+
+@pytest.mark.parametrize("change", [{"C31": "A new label"}, {"C31": ""}, {"J31": "12"}])
+def test_the_parser_stops_at_a_pharmacy_block_it_does_not_know(change: dict[str, str]) -> None:
+    assert map_sheet(_sheet_with({})).earlier
+    with pytest.raises(DataError, match="the earlier layout"):
+        map_sheet(_sheet_with(change))
+
+
+def test_an_explanation_is_never_the_label_that_asks_for_it(ohio: tuple[Filing, ...]) -> None:
+    rows = [r for f in ohio for r in f.schedule("contract_pharmacy_notes")]
+    assert rows
+    assert not [r.filing_id for r in rows if "used above) Explanation" in r.answer_as_filed]
 
 
 def _view(schedule: str, cells: dict[str, str]) -> list[dict[str, str]]:
@@ -368,20 +479,82 @@ def test_a_reader_works_out_the_one_withheld_cell_of_a_sum_with_fractions() -> N
     assert recover(_view(schedule, cells)) == {(schedule, "total"): frozenset({Decimal("71.25")})}
 
 
-@pytest.mark.parametrize(
-    ("count", "found"), [("3", True), ("2.5", True), ("0", False), ("7.5", False)]
-)
-def test_a_pharmacy_block_with_a_small_count_is_withheld_whole(count: str, found: bool) -> None:
-    cells = {
-        "B70": "A pharmacy",
-        "C72": "Total number of prescriptions",
-        "D72": "40",
-        "C73": "Total number of 340B prescriptions",
-        "D73": count,
-        "C74": "Percentage of total prescriptions",
-        "D74": "10",
+def test_a_reader_adds_up_each_pharmacy_of_a_list() -> None:
+    schedule = "contract_rx_all"
+    first = {"commercial": "40", "medicare": "30", "medicaid": "0", "other_third_party": "0"}
+    first |= {"uninsured": "?fewer_than_6", "total": "73"}
+    second = dict.fromkeys(first, "7") | {"total": "35"}
+    cells = {f"pharmacy_1_{k}": v for k, v in first.items()}
+    cells |= {f"pharmacy_2_{k}": v for k, v in second.items()}
+    assert too_few(_view(schedule, cells)) == [(schedule, "pharmacy_1_uninsured")]
+    # A pharmacy whose counts print a fraction: the one withheld cell is still worked out.
+    cells |= {"pharmacy_1_medicare": "30.5", "pharmacy_1_total": "73"}
+    assert recover(_view(schedule, cells)) == {
+        (schedule, "pharmacy_1_uninsured"): frozenset({Decimal("2.5")})
     }
-    assert _small_blocks(cells, set()) == ({"D72", "D73", "D74"} if found else set())
+
+
+def _workbook_row(schedule: str, line: str, text: str) -> Row:
+    number = parse_workbook_amount(text)
+    counted = column_of(schedule, oh_unit(schedule, line) or "") == "claims"
+    return Row(
+        filing_id="oh-zz",
+        schedule=schedule,
+        line=line,
+        row_kind=RowKind.TOTAL if line.endswith("total") else RowKind.DETAIL,
+        label_as_filed="",
+        name_as_filed="",
+        description_as_filed="",
+        ndc_as_filed="",
+        amount_as_filed="" if counted else text,
+        amount=None if counted else number,
+        claims_as_filed=text if counted else "",
+        claims=parse_workbook_count(text) if counted else None,
+        answer_as_filed="",
+        page=1,
+        verification=Verification.TWO_FILE_READS,
+        note="",
+    )
+
+
+@pytest.mark.parametrize(
+    ("count", "small"), [("3", True), ("2.5", True), ("0", False), ("7.5", False)]
+)
+def test_a_pharmacy_with_a_small_count_has_all_its_counts_withheld(count: str, small: bool) -> None:
+    rows = []
+    for pharmacy, medicare in ((1, count), (2, "90")):
+        for column, value in (("commercial", "40"), ("medicare", medicare), ("medicaid", "0")):
+            line = f"pharmacy_{pharmacy}_{column}"
+            rows.append(_workbook_row("contract_rx_all", line, "100"))
+            rows.append(_workbook_row("contract_rx_340b", line, value))
+            rows.append(_workbook_row("contract_rx_pct", line, value))
+            rows.append(_workbook_row("contract_acquisition_cost", line, "5"))
+    found = _workbook_withheld(tuple(rows))
+    if not small:
+        assert found == {}
+        return
+    assert found == {
+        ("oh-zz", schedule, f"pharmacy_1_{column}"): (
+            "reveals_small"
+            if schedule == "contract_rx_pct"
+            else "fewer_than_6"
+            if (schedule, column) == ("contract_rx_340b", "medicare")
+            else "beside_small"
+        )
+        for schedule in ("contract_rx_all", "contract_rx_340b", "contract_rx_pct")
+        for column in ("commercial", "medicare", "medicaid")
+    }
+
+
+def test_the_sums_of_a_list_of_pharmacies_are_checked_one_by_one(ohio: tuple[Filing, ...]) -> None:
+    (filing,) = [f for f in ohio if f.meta.filing_id == "oh-2025-dsh360003"]
+    listed = [c for c in checks(filing) if ".pharmacy_" in c.rule]
+    assert len(listed) == 11 * (4 + 6)
+    (open_one,) = [c for c in listed if c.applicable and not c.passed]
+    assert open_one.rule == "contract_payments_received.pharmacy_10_rows=total"
+    assert open_one.difference is not None
+    assert round(open_one.difference, 2) == Decimal("119.00")
+    assert "Indeterminate" not in open_one.description + note_text(open_one, filing)
 
 
 def test_every_ohio_note_is_the_one_its_cells_give(ohio: tuple[Filing, ...]) -> None:

@@ -20,7 +20,7 @@ from pathlib import Path
 
 from filings340b.forms import form_of
 from filings340b.model import Filing, Row
-from filings340b.ohio_template import CONTACT_MARKER
+from filings340b.ohio_template import CONTACT_MARKER, unread_cells
 
 # A printed figure that reads as money: grouped thousands, or two decimals.
 MONEY = re.compile(r"(?<![\d,.])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{2})(?!\d|[,.]\d)")
@@ -169,7 +169,11 @@ def cells_file(root: Path, filing: Filing) -> Path:
 
 
 def _check_cells(filing: Filing, path: Path) -> list[Problem]:
-    """Compare a workbook filing's rows with the cells file that stands in for its text."""
+    """Compare a workbook filing's rows with the cells file that stands in for its text.
+
+    Both questions are asked: every row must hold what its cell holds, and every filled cell
+    must be carried by a row or be the template's own text.
+    """
     fid = filing.meta.filing_id
     if not path.exists():
         return [Problem(fid, 0, True, f"no cells file at {path.name}")]
@@ -190,6 +194,10 @@ def _check_cells(filing: Filing, path: Path) -> list[Problem]:
             detail = f"cell {row.source_cell} holds a different value"
         if detail:
             problems.append(Problem(fid, row.page, True, f"{where}: {detail}"))
+    problems.extend(
+        Problem(fid, 1, True, f"cell {ref} is filled in but no row carries it")
+        for ref in unread_cells(cells, {row.source_cell for row in filing.rows})
+    )
     return problems
 
 

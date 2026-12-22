@@ -59,7 +59,11 @@ def _line_order(line: str) -> tuple[int, int, str]:
 
 
 def withheld_rows(  # noqa: PLR0912
-    rows: Iterable[Row], *, lenient: bool = False, apart: Callable[[str], bool] | None = None
+    rows: Iterable[Row],
+    *,
+    lenient: bool = False,
+    apart: Callable[[str], bool] | None = None,
+    block: Callable[[str], str] | None = None,
 ) -> dict[RowKey, str]:
     """Return (filing, schedule, line) -> reason for every row whose count is not published.
 
@@ -72,14 +76,17 @@ def withheld_rows(  # noqa: PLR0912
     neighbouring row to withhold the printed total is withheld in its place. Nothing stops.
     ``apart`` says which lines are not part of the schedule's total (Ohio's "indeterminate"
     column, and a cell a filer typed beside the template's columns): a small count there is
-    withheld by itself and takes no part in the guard.
+    withheld by itself and takes no part in the guard. ``block`` names the part of the schedule
+    a line belongs to, when a schedule has several parts with a total each (the contract
+    pharmacies one Ohio workbook lists one by one); the rule then works on each part.
     """
     outside = apart or (lambda _line: False)
-    groups: dict[tuple[str, str], list[Row]] = {}
+    part_of = block or (lambda _line: "")
+    groups: dict[tuple[str, str, str], list[Row]] = {}
     for row in rows:
-        groups.setdefault((row.filing_id, row.schedule), []).append(row)
+        groups.setdefault((row.filing_id, row.schedule, part_of(row.line)), []).append(row)
     out: dict[RowKey, str] = {}
-    for (filing_id, schedule), group in groups.items():
+    for (filing_id, schedule, _), group in groups.items():
         where = f"{filing_id} schedule {schedule}"
         for row in group:
             if row.row_kind is not RowKind.DETAIL and is_small(count_of(row)):

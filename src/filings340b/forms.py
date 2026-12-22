@@ -374,6 +374,12 @@ OH_COSTS: tuple[tuple[int, str], ...] = (
 )
 OH_PHARMACY_SCHEDULE = "contract_pharmacies"
 OH_PHARMACY_COUNT = "count"
+# An earlier layout of the template has a block of the five contract pharmacy rows for each
+# pharmacy, in place of one table for all of them. A block's cells are lines of the same
+# schedules, ``pharmacy_<n>_<column>`` with n in printed order, and the pharmacy's own cell is
+# the line ``pharmacy_<n>_name`` of the schedule ``contract_pharmacies``.
+_OH_BLOCK = re.compile(r"^(pharmacy_[1-9][0-9]{0,2}_)(.+)$")
+OH_BLOCK_NAME = "name"
 OH_IDENTITY_SCHEDULE = "identity"
 OH_EXPLANATION_SCHEDULE = "contract_pharmacy_notes"
 OH_EXPLANATION_LINE = "indeterminate_explanation"
@@ -429,18 +435,32 @@ _OH_EXTRA = re.compile(r"^cell_[A-Z]{1,3}$")
 _OH_OTHER_CELL = re.compile(r"^cell_[A-Z]{1,3}[1-9][0-9]*$")
 _OH_NPI = re.compile(r"^npi_[1-9][0-9]{0,2}$")
 _OH_LISTED_USE = re.compile(r"^(program|equipment)_[1-9][0-9]{0,2}_(description|amount)$")
+# What a pharmacy's block may hold: (schedule, column) -> unit.
+_OH_BLOCK_LINES: dict[tuple[str, str], str] = {
+    (schedule, column): unit
+    for schedule, _, unit in OH_CONTRACT_ROWS
+    for column in (*(key for key, _ in OH_PAYERS), OH_TOTAL)
+} | {(OH_PHARMACY_SCHEDULE, OH_BLOCK_NAME): NO_FIGURE}
 OH_SCHEDULES = frozenset({schedule for schedule, _ in OH_LINES} | {OH_OTHER_SCHEDULE})
+
+
+def oh_block(line: str) -> tuple[str, str]:
+    """Split an Ohio line key into its pharmacy block (``pharmacy_3_``, or empty) and column."""
+    found = _OH_BLOCK.match(line)
+    return (found.group(1), found.group(2)) if found else ("", line)
 
 
 def oh_unit(schedule: str, line: str) -> str | None:
     """Return the unit of an Ohio line key, or None when the form has no such line."""
     if (schedule, line) in OH_LINES:
         return OH_LINES[(schedule, line)]
+    block, column = oh_block(line)
+    if block:
+        return _OH_BLOCK_LINES.get((schedule, column))
     if schedule in OH_TABLE_UNITS and _OH_EXTRA.match(line):
         return OH_TABLE_UNITS[schedule]
-    if schedule == OH_OTHER_SCHEDULE and _OH_OTHER_CELL.match(line):
-        return NO_FIGURE
-    if schedule == OH_IDENTITY_SCHEDULE and _OH_NPI.match(line):
+    words = {OH_OTHER_SCHEDULE: _OH_OTHER_CELL, OH_IDENTITY_SCHEDULE: _OH_NPI}.get(schedule)
+    if words is not None and words.match(line):
         return NO_FIGURE
     if schedule == OH_USES_SCHEDULE and _OH_LISTED_USE.match(line):
         return USD if line.endswith("_amount") else NO_FIGURE

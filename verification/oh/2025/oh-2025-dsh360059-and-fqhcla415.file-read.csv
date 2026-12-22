@@ -4,6 +4,7 @@ page,schedule,line,amount,claims,answer
 1,administered_payments_total,cell_C,TOTAL,,
 1,identity,reporting_period,,,"January 1, 2025 - December 31, 2025"
 1,identity,hrsa_id,,,DSH|360059
+1,identity,id_number,,,FQHCLA|415
 1,identity,npi_1,,,1700828852
 1,identity,npi_2,,,1609818681
 1,identity,npi_3,,,1750329264
