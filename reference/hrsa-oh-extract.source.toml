@@ -4,4 +4,5 @@ source = "HRSA Office of Pharmacy Affairs Information System (OPAIS) entity list
 list_date = "2026-11-11"
 export_bytes = 277984741
 export_sha256 = "aae0e746f6a4ab89d828fa171e0cf8c8cab46776cf69e6d704219e058259ba59"
+entities_in_list = 95022
 ohio_entities_in_list = 5343

@@ -19,6 +19,10 @@ Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a ch
 - `oh-2025-dsh360059-and-fqhcla415`: `identity` / `id_number` (D7), which was missing, is added.
 - `oh-2025-fp43040`: `contract_pharmacy_notes` / `indeterminate_explanation` held the template's own label (I32). It now holds the filer's cell, a dash (J32).
 
+### Corrected (Ohio 2025, HRSA's name for one entity)
+
+- `oh-chc0823800` in `entities.csv`: `hrsa_match` said "not in HRSA's list", and HRSA's list of 11 November 2026 does hold the ID, with an address in Weirton, West Virginia. Only the list's Ohio addresses had been searched. `hrsa_match` now says "in HRSA's list, outside Ohio", `hrsa_name` is "CHANGE, INC (Family Medical Care Community Health Center - Hancock County)" and `hrsa_id_spelling` is `CHC08238-00`. The row was wrong from 0.8.0 (16 November 2026) through 0.9.4. The other three IDs without a name were looked for in the whole list and are not in it.
+
 ### Added (Ohio 2025, differences)
 
 - `oh-2025-dsh360003`, `contract_payments_received.pharmacy_10_rows=total`: the five payer cells add to 468,205.15 and the Total cell holds 468,324.15, a difference of 119.00. Both are kept as filed.
@@ -31,7 +35,7 @@ Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a ch
 
 - `filings340b textcheck` now also asks whether every filled cell of an Ohio template sheet is carried by a row, and stops when one is not. A test asks it of all 241 cells files.
 - All 241 workbooks were read again by both programs. Only the three filings above changed.
-- `METHODS.md`: section 3 (the new check, the earlier layout), section 4, section 6 (the 14 other sheets, in 11 workbooks, that the dataset does not hold, by name) and section 9. `DATA_DICTIONARY.md`: `name_as_filed` and Ohio's keys. `README.md`: the number of Ohio rows compared.
+- `METHODS.md`: section 3 (the new check, the earlier layout), section 4, section 6 (the 14 other sheets, in 11 workbooks, that the dataset does not hold, by name) and section 9. `DATA_DICTIONARY.md`: `name_as_filed`, `hrsa_match` and Ohio's keys. `README.md`: the number of Ohio rows compared.
 - `dataset_version` in both JSON files is 0.9.5.
 
 ## 0.9.4 (21 December 2026, not tagged on its own; its changes are part of `v0.9.5`)

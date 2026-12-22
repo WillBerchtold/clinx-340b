@@ -109,41 +109,59 @@ def _spellings(key: str) -> list[str]:
     return spelled
 
 
+NOT_LISTED = "not in HRSA's list"
+OUTSIDE_OHIO = "in HRSA's list, outside Ohio"
+
+
 @dataclass(frozen=True, slots=True)
 class HrsaMatch:
     """What HRSA's list holds for one ID taken from a file name or a cell."""
 
     id_as_given: str
     entity: dict[str, object] | None
-    # "exact", "with or without the 00 ending" or "not in HRSA's list".
+    # "exact", "with or without the 00 ending", OUTSIDE_OHIO or NOT_LISTED. NOT_LISTED is said
+    # only of an ID looked for in the whole list, not in the entities with an Ohio address alone.
     how: str
 
 
-def match_hrsa(id_as_given: str, index: dict[str, list[dict[str, object]]]) -> HrsaMatch:
-    """Find an ID in HRSA's list, trying the spellings that differ only by a 00 ending."""
-    key = normal_id(id_as_given)
-    for position, spelled in enumerate(_spellings(key)):
-        hits = index.get(spelled, [])
-        if hits:
+HrsaIndex = dict[str, list[dict[str, object]]]
+
+
+def match_hrsa(id_as_given: str, ohio: HrsaIndex, elsewhere: HrsaIndex) -> HrsaMatch:
+    """Find an ID in HRSA's list, trying the spellings that differ only by a 00 ending.
+
+    ``ohio`` holds the entities whose street address is in Ohio and ``elsewhere`` all the others.
+    An entity that files in Ohio can have its address in another state, so an ID the Ohio part
+    does not hold is looked for in the rest of the list.
+    """
+    spellings = _spellings(normal_id(id_as_given))
+    for index in (ohio, elsewhere):
+        for position, spelled in enumerate(spellings):
+            hits = index.get(spelled, [])
+            if not hits:
+                continue
             # A parent record has no subdivision name; prefer it over a child site of the same ID.
-            hits = sorted(hits, key=lambda e: bool(e.get("subdivision_name")))
-            return HrsaMatch(
-                id_as_given, hits[0], "exact" if position == 0 else "with or without the 00 ending"
-            )
-    return HrsaMatch(id_as_given, None, "not in HRSA's list")
+            first = min(hits, key=lambda e: bool(e.get("subdivision_name")))
+            how = "exact" if position == 0 else "with or without the 00 ending"
+            return HrsaMatch(id_as_given, first, how if index is ohio else OUTSIDE_OHIO)
+    return HrsaMatch(id_as_given, None, NOT_LISTED)
 
 
-def hrsa_index(entities: Iterable[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
+def hrsa_index(entities: Iterable[dict[str, object]]) -> HrsaIndex:
     """Index HRSA's entities by the spelling of their ID without marks."""
-    out: dict[str, list[dict[str, object]]] = {}
+    out: HrsaIndex = {}
     for entity in entities:
         out.setdefault(normal_id(str(entity["id_340b"])), []).append(entity)
     return out
 
 
 def entity_id_of(first: HrsaMatch, file_ids: tuple[str, ...]) -> str:
-    """Return the entity id: the first ID's HRSA spelling when HRSA lists it, else the file's."""
-    if first.entity is not None:
+    """Return the entity id: the HRSA spelling of an entity listed in Ohio, else the file's.
+
+    An entity listed in another state keeps the file name's spelling, the id it was published
+    with before it was found.
+    """
+    if first.entity is not None and first.how != OUTSIDE_OHIO:
         return "oh-" + slug(str(first.entity["id_340b"]))
     return "oh-" + slug(file_ids[0])
 

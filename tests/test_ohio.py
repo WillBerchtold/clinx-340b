@@ -32,6 +32,7 @@ from filings340b.ohio_recovery import recover, too_few
 from filings340b.ohio_template import map_sheet, template_sheet, unread_cells
 from filings340b.ohio_transcribe import (
     column_of,
+    entity_id_of,
     filing_id_of,
     hrsa_index,
     ids_in_file_name,
@@ -141,11 +142,31 @@ def test_a_file_name_names_its_340b_ids() -> None:
 
 def test_hrsa_spellings_that_differ_by_a_00_ending_match() -> None:
     index = hrsa_index([{"id_340b": "CAH361300-00", "name": "A"}, {"id_340b": "FP1", "name": "B"}])
-    assert match_hrsa("CAH36130000", index).how == "exact"
-    assert match_hrsa("CAH361300", index).how == "with or without the 00 ending"
-    missing = match_hrsa("XX9", index)
+    assert match_hrsa("CAH36130000", index, {}).how == "exact"
+    assert match_hrsa("CAH361300", index, {}).how == "with or without the 00 ending"
+    missing = match_hrsa("XX9", index, {})
     assert missing.entity is None
     assert missing.how == "not in HRSA's list"
+
+
+def test_an_id_the_ohio_part_does_not_hold_is_looked_for_in_the_whole_list() -> None:
+    ohio = hrsa_index([{"id_340b": "FP1-00", "name": "In Ohio"}])
+    elsewhere = hrsa_index(
+        [{"id_340b": "CHC2-00", "name": "Next door"}, {"id_340b": "FP1", "name": "Far away"}]
+    )
+    found = match_hrsa("CHC200", ohio, elsewhere)
+    assert found.how == "in HRSA's list, outside Ohio"
+    assert found.entity == {"id_340b": "CHC2-00", "name": "Next door"}
+    # The entity keeps the id it had before it was found, in the file name's spelling.
+    assert entity_id_of(found, ("CHC200",)) == "oh-chc200"
+    # The Ohio part comes first, even when the other part has the closer spelling.
+    near = match_hrsa("FP1", ohio, elsewhere)
+    assert (near.how, near.entity) == (
+        "with or without the 00 ending",
+        {"id_340b": "FP1-00", "name": "In Ohio"},
+    )
+    assert entity_id_of(near, ("FP1",)) == "oh-fp1-00"
+    assert match_hrsa("XX9", ohio, elsewhere).how == "not in HRSA's list"
 
 
 def test_two_reads_agree_when_numbers_match_to_fifteen_digits() -> None:
@@ -213,8 +234,12 @@ def test_names_come_from_hrsa_and_are_kept_apart_from_the_filing() -> None:
     entities = [r for r in _rows("entities.csv") if r["state"] == "OH"]
     assert all(r["name_as_filed"] == "" for r in entities)
     unnamed = [r for r in entities if not r["hrsa_name"]]
-    assert unnamed
+    assert [r["entity_id"] for r in unnamed] == ["oh-ch05166", "oh-ch053086", "oh-fp44857"]
     assert all(r["hrsa_match"] == "not in HRSA's list" for r in unnamed)
+    (outside,) = [r for r in entities if r["hrsa_match"] == "in HRSA's list, outside Ohio"]
+    assert outside["entity_id"] == "oh-chc0823800"
+    assert outside["hrsa_id_spelling"] == "CHC08238-00"
+    assert outside["hrsa_name"].startswith("CHANGE, INC (")
     assert all(r["hrsa_list_date"] == "2026-11-11" for r in entities)
     others = [r for r in _rows("entities.csv") if r["state"] != "OH"]
     assert all(
