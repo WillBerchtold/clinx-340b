@@ -1528,7 +1528,7 @@
         "contract-pharmacy"
       ],
       "law_id": "or-2025-hb2385",
-      "limits": "Does not apply where the U.S. Department of Health and Human Services prohibits the acquisition, delivery or dispensing. Took effect on the 91st day after the 2025 regular session adjourned.",
+      "limits": "Does not apply where the U.S. Department of Health and Human Services prohibits the acquisition, delivery or dispensing. Claim or utilization review data that the department requires is allowed. Took effect on the 91st day after the 2025 regular session adjourned.",
       "more_sha256": "03836643bcd1d6e46ceae8d7d347e1c0d4f78db6da0b28b766d4e8ed975d39f1",
       "more_text": "sources/laws/or/or-2025-hb2385.more.txt",
       "more_url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2385",
@@ -1542,7 +1542,7 @@
       "source_text": "sources/laws/or/or-2025-hb2385.txt",
       "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2385/Enrolled",
       "state": "OR",
-      "summary": "A manufacturer, or a third party acting for one, may not deny, restrict or otherwise interfere with a 340B drug reaching, or being dispensed by, a pharmacy 'that has contracted with a covered entity to receive and dispense 340B drugs on behalf of the covered entity in this state' and may not require claim or utilization data as a condition.",
+      "summary": "A manufacturer, or a third party acting for one, may not deny, restrict or otherwise interfere with a 340B drug reaching, or being dispensed by, a pharmacy 'that has contracted with a covered entity to receive and dispense 340B drugs on behalf of the covered entity in this state', and may not require claim or utilization review data as a condition.",
       "title": ""
     },
     {
