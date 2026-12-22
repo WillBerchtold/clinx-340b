@@ -8,7 +8,7 @@ Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a ch
 
 ### Corrected (Ohio 2025, rows left out)
 
-- `oh-2025-dsh360003` (University of Cincinnati Medical Center) uses an earlier layout of the template, and the dataset held only 75 of its rows. It now holds 432. Its contract pharmacy figures were in the workbook and in `sources/oh/2025/cells/DSH360003.csv`, and were missing from `line_items.csv`; the filing did not leave them blank. Added:
+- `oh-2025-dsh360003` (University of Cincinnati Medical Center) uses an earlier layout of the template, and the dataset held only 75 of its rows. It now holds 432. Its contract pharmacy figures were in the workbook and in `sources/oh/2025/cells/DSH360003.csv`, and were missing from `line_items.csv`; the filing did not leave them blank. These rows were missing from 0.8.0 (16 November 2026) through 0.9.4. Added:
   - `contract_acquisition_cost`, `contract_payments_received`, `contract_rx_all`, `contract_rx_340b` and `contract_rx_pct`: 66 rows each, for ten named pharmacies and "All Other Contract Pharmacies", six cells each (lines `pharmacy_<n>_<payer>` and `pharmacy_<n>_total`, cells D24 to I78). The eleven totals add to 30,083,080.88 dollars of acquisition cost and 57,522,575.33 dollars of payments received.
   - `contract_pharmacies`: `count`, which is 134 (C108), and the eleven names (`pharmacy_<n>_name`).
   - `in_house_rx_pct` and `administered_rx_pct`: 6 rows each.
