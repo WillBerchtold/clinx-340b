@@ -2,7 +2,7 @@
 
 Each filing names its form, and ``checks`` and ``measures`` use that form's rules:
 Rhode Island's are here, Vermont's are in ``vermont.py``, Minnesota's in ``minnesota.py``,
-Idaho's in ``idaho.py`` and Maine's in ``maine.py``.
+Idaho's in ``idaho.py``, Maine's in ``maine.py`` and Indiana's in ``indiana.py``.
 
 Most rules compare two figures the form itself says agree: a schedule's rows
 and its printed total, or a total and the Schedule A line it says it supports.
@@ -17,9 +17,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from filings340b import idaho, maine, minnesota, ohio, vermont
+from filings340b import idaho, indiana, maine, minnesota, ohio, vermont
 from filings340b.forms import (
     ID_FORM,
+    IN_FORM,
     ME_FORM,
     MN_FORM,
     OH_FORM,
@@ -28,6 +29,9 @@ from filings340b.forms import (
     UnknownFormError,
 )
 from filings340b.model import Basis, Check, Filing, Row, RowKind
+
+# The rules of the forms that are one statewide report by a State.
+_STATE_REPORTS = {ID_FORM: idaho.checks, ME_FORM: maine.checks, IN_FORM: indiana.checks}
 
 # Schedule A line each supporting schedule says it supports.
 SUPPORTS = {"B": "1", "C": "2", "D": "3", "E": "4", "F": "5"}
@@ -103,10 +107,8 @@ def checks(filing: Filing, everyone: tuple[Filing, ...] = ()) -> tuple[Check, ..
         return vermont.checks(filing)
     if filing.meta.form == MN_FORM:
         return minnesota.checks(filing, everyone)
-    if filing.meta.form == ID_FORM:
-        return idaho.checks(filing)
-    if filing.meta.form == ME_FORM:
-        return maine.checks(filing)
+    if filing.meta.form in _STATE_REPORTS:
+        return _STATE_REPORTS[filing.meta.form](filing)
     if filing.meta.form == OH_FORM:
         return ohio.checks(filing)
     raise UnknownFormError(f"no tie-out rules for form {filing.meta.form!r}")
@@ -208,8 +210,8 @@ def measures(filing: Filing) -> tuple[tuple[str, str, Decimal | None], ...]:
     if filing.meta.form == MN_FORM:
         # Minnesota prints no acquisition cost and no payments to pharmacies or vendors.
         return ()
-    if filing.meta.form in (ID_FORM, ME_FORM):
-        # Idaho's and Maine's records are statewide totals; the measures compare covered entities.
+    if filing.meta.form in _STATE_REPORTS:
+        # Each state's record is a statewide total; the measures compare covered entities.
         return ()
     if filing.meta.form == OH_FORM:
         # Ohio's reports are each filer's own; they carry no derived measure in this release.

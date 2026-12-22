@@ -15,6 +15,7 @@ import pytest
 from filings340b.build import build_outputs, stale_outputs
 from filings340b.forms import (
     ID_FORM,
+    IN_FORM,
     ME_FORM,
     MN_FORM,
     OH_FORM,
@@ -460,6 +461,7 @@ def test_every_form_is_in_use(filings: tuple[Filing, ...]) -> None:
         MN_FORM,
         ID_FORM,
         ME_FORM,
+        IN_FORM,
         OH_FORM,
     }
 
@@ -573,11 +575,11 @@ def test_every_filing_has_a_record_kind() -> None:
         "state_report_row",
         "state_report_totals",
     }
-    assert {k for fid, k in kinds.items() if fid.startswith(("id-", "me-"))} == {
+    assert {k for fid, k in kinds.items() if fid.startswith(("id-", "me-", "in-"))} == {
         "state_report_totals"
     }
-    # One statewide record each for Minnesota (two years), Idaho and Maine.
-    assert sum(1 for k in kinds.values() if k == "state_report_totals") == 4
+    # One statewide record each for Minnesota (two years), Idaho, Maine and Indiana.
+    assert sum(1 for k in kinds.values() if k == "state_report_totals") == 5
 
 
 # --- Minnesota, 2024 data (the report titled 2025) -----------------------------
@@ -1124,6 +1126,151 @@ def test_no_email_address_or_phone_number_is_in_idahos_files() -> None:
     )
     assert text.count("[phone number in the PDF]") == 2
     assert text.count("[email address in the PDF]") == 2
+
+
+# --- Indiana, calendar year 2025 (the Department of Health's first report) -----
+# Typed by hand from the pictures of pages 7 and 11. Tables 1 and 1.5: reports, acquisition
+# cost, payments received by payer (commercial, Medicaid, Medicare, uninsured), payments to
+# contract pharmacies by payer in the same order, management fees, other administrative
+# expenses, paid prescriptions, operating costs.
+INDIANA_FIGURES = (
+    "reports",
+    "acquisition_cost",
+    "payments_commercial",
+    "payments_medicaid",
+    "payments_medicare",
+    "payments_uninsured",
+    "contract_pharmacy_commercial",
+    "contract_pharmacy_medicaid",
+    "contract_pharmacy_medicare",
+    "contract_pharmacy_uninsured",
+    "management_fees",
+    "other_admin",
+    "prescriptions",
+    "operating_costs",
+)
+INDIANA_PAGE_7 = {
+    ("table_1", "gov"): (
+        "18 $151,174,086.86 $106,389,898.84 $45,807,710.59 $137,961,041.66 $5,543,279.79 "
+        "$6,407,848.07 $2,327,283.87 $9,618,638.13 $711,190.19 $4,533,186.74 $25,191,665.84 "
+        "536,864 $3,251,837,860.27"
+    ),
+    ("table_1", "np"): (
+        "52 $1,401,345,411.31 $1,462,724,026.78 $77,075,050.78 $1,311,108,766.92 $53,077,150.81 "
+        "$4,293,947.91 $25,034.07 $3,731,979.29 $165,965.04 $14,079,131.14 $16,115,529.04 "
+        "2,318,243 $20,553,676,544.15"
+    ),
+    ("table_1", "total"): (
+        "70 $1,552,519,498.17 $1,569,113,925.62 $122,882,761.37 $1,449,069,808.58 $58,620,430.60 "
+        "$10,701,795.98 $2,352,317.94 $13,350,617.42 $877,155.23 $18,612,317.88 $41,307,194.88 "
+        "2,855,107 $23,805,514,404.42"
+    ),
+    ("table_1_5", "lrg_np"): (
+        "35 $1,072,649,218.16 $1,217,427,194.62 $30,303,694.16 $995,720,835.33 $48,669,655.21 "
+        "$2,584,043.78 $0.00 $2,937,970.13 $11,077.32 $10,552,152.57 $12,354,478.54 "
+        "107,639 $15,383,762,085.00"
+    ),
+    ("table_1_5", "sml_np"): (
+        "18 $479,870,280.01 $351,686,731.00 $92,579,067.21 $453,348,973.25 $9,950,775.39 "
+        "$8,117,752.20 $2,352,317.94 $10,412,647.29 $866,077.91 $8,060,165.31 $28,952,716.34 "
+        "2,747,468 $8,421,752,319.42"
+    ),
+    ("table_1_5", "total"): (
+        "53 $1,552,519,498.17 $1,569,113,925.62 $122,882,761.37 $1,449,069,808.58 $58,620,430.60 "
+        "$10,701,795.98 $2,352,317.94 $13,350,617.42 $877,155.23 $18,612,317.88 $41,307,194.88 "
+        "2,855,107 $23,805,514,404.42"
+    ),
+}
+# Tables 7 and 7.5: reports, charity care costs, patients on a sliding fee scale.
+INDIANA_PAGE_11 = {
+    ("table_7", "gov"): "17 $78,241,930.47 33,211",
+    ("table_7", "np"): "53 $413,603,219.00 111,392",
+    ("table_7", "total"): "70 $491,845,149.47 144,603",
+    ("table_7_5", "lrg_np"): "35 $266,399,897.00 51,152",
+    ("table_7_5", "sml_np"): "18 $147,203,322.00 60,240",
+    ("table_7_5", "total"): "53 $413,603,219.00 111,392",
+}
+INDIANA_URL = "https://www.in.gov/health/cshcr/files/IDOH%20340B%20Report%20FINAL%2011-15-26.pdf"
+
+
+def _indiana(filings: tuple[Filing, ...]) -> Filing:
+    (record,) = [f for f in filings if f.meta.state == "IN"]
+    return record
+
+
+def test_indiana_2025_is_one_statewide_record_of_the_whole_report(
+    filings: tuple[Filing, ...],
+) -> None:
+    f = _indiana(filings)
+    assert (f.meta.filing_id, f.meta.entity_id) == ("in-2025-statewide", "in-statewide")
+    assert (f.meta.entity_type, f.meta.record_kind) == ("state_total", "state_report_totals")
+    assert (f.meta.form, f.meta.reporting_year, f.source.page_count) == (IN_FORM, 2025, 15)
+    assert f.source.source_url == INDIANA_URL
+    assert f.meta.period_as_filed == "January 1 through December 31, 2025"
+    # The report names no hospital, and the record has no name of its own.
+    assert f.meta.name_as_filed == ""
+    assert all(r.verification is Verification.TEXT_AND_IMAGE for r in f.rows)
+    counts = {
+        "tables": sum(1 for r in f.rows if r.schedule.startswith("table_")),
+        "sentences": sum(1 for r in f.rows if r.schedule == "statewide"),
+        "notes": sum(1 for r in f.rows if r.schedule == "page_note"),
+    }
+    assert counts == {"tables": 269, "sentences": 18, "notes": 27}
+
+
+def test_indiana_2025_figures_as_typed_from_the_pages(filings: tuple[Filing, ...]) -> None:
+    cells = {(r.schedule, r.line): (r.amount_as_filed, r.page) for r in _indiana(filings).rows}
+    for (schedule, row), printed in INDIANA_PAGE_7.items():
+        for figure, amount in zip(INDIANA_FIGURES, printed.split(), strict=True):
+            assert cells[(schedule, f"{row}_{figure}")] == (amount, 7), (schedule, row, figure)
+    figures = ("reports", "charity_care_costs", "sliding_fee_patients")
+    for (schedule, row), printed in INDIANA_PAGE_11.items():
+        for figure, amount in zip(figures, printed.split(), strict=True):
+            assert cells[(schedule, f"{row}_{figure}")] == (amount, 11), (schedule, row, figure)
+    assert cells[("table_1_5", "lrg_np_systems")] == ("5", 7)
+    assert cells[("statewide", "contract_pharmacy_payments")] == ("$68,273,604.90", 6)
+
+
+def test_indiana_has_the_differences_it_has_and_no_others(filings: tuple[Filing, ...]) -> None:
+    listed = [d for d in _rows("discrepancies.csv") if d["filing_id"] == "in-2025-statewide"]
+    pharmacy = "statewide.contract_pharmacy_payments=table_1.total_contract_pharmacy"
+    assert {
+        d["rule"]: (d["expected"], d["filed"], d["difference"], d["unit"], d["basis"])
+        for d in listed
+    } == {
+        "table_1_5.total_reports=table_1.total_reports": ("70", "53", "-17", "count", "comparison"),
+        pharmacy: ("27281886.57", "68273604.90", "40991718.33", "usd", "comparison"),
+    }
+    # The note gives the four cells as the report prints them.
+    (note,) = [d["note"] for d in listed if d["rule"] == pharmacy]
+    cells = {(r.schedule, r.line): r.amount_as_filed for r in _indiana(filings).rows}
+    printed = [
+        cells[("table_1", f"total_contract_pharmacy_{payer}")].removeprefix("$")
+        for payer in ("commercial", "medicaid", "medicare", "uninsured")
+    ]
+    assert f"({'; '.join(printed)})" in note
+    assert not [m for m in _rows("measures.csv") if m["filing_id"].startswith("in-")]
+
+
+def test_indiana_source_and_image_read(filings: tuple[Filing, ...]) -> None:
+    folder = ROOT / "sources" / "in" / "2025"
+    (record,) = list(csv.DictReader((folder / "manifest.csv").open(newline="", encoding="utf-8")))
+    assert (
+        hashlib.sha256((folder / record["file_name"]).read_bytes()).hexdigest() == record["sha256"]
+    )
+    assert record["sha256"] == "b0a388d012fbcbc7e0c95ac42e2ccf84989c5df8c6b7a5585045191ed19eba22"
+    f = _indiana(filings)
+    assert compare(f, read_image_read(image_read_file(ROOT, f))) == []
+    # The second reader's own cell file is kept beside the normalised copy, as typed.
+    second = ROOT / "verification" / "in" / "2025" / "in-2025-statewide.second-read.csv"
+    typed = list(csv.DictReader(second.open(newline="", encoding="utf-8")))
+    assert len(typed) == 268
+    # Every value the reader typed, counted, is a table row's figure and the other way round.
+    split = "35 (representing 5 hospital systems)"
+    read = [c["value"] for c in typed if c["value"] != split] + ["35", "5"]
+    assert sorted(read) == sorted(
+        r.amount_as_filed for r in f.rows if r.schedule.startswith("table_")
+    )
 
 
 # --- Minnesota, 2023 data (the report titled 2024) -----------------------------

@@ -2,6 +2,22 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.10.0 (not tagged yet)
+
+Adds Indiana: the first statewide 340B report of the Indiana Department of Health, dated November 15, 2026, for calendar year 2025. No other state's value, row or order changes, and no column is added. Every row was read against the page images by a second reader, and the two reads agreed on all of them.
+
+### Added (Indiana)
+
+- One record, `in-2025-statewide` (`record_kind` is `state_report_totals`): the "Annual 340B Report" under Indiana Code 16-40-6, fifteen pages, 70 hospital reports added together. It names no hospital. 314 rows: 269 from the 268 cells of its nine tables, 18 statewide figures given in sentences, and 27 `page_note` rows with the sentences that say how the figures were made. One cell prints two numbers and is two rows.
+- A new form, `in-idoh-340b-report`, with keys assigned by this dataset (`DATA_DICTIONARY.md`, Indiana's keys).
+- 183 tie-out rules (`src/filings340b/indiana.py`). Two do not hold, and each is listed in `discrepancies.csv` with a note. The last row of Table 1.5 counts 53 reports beside the amounts of all 70. A sentence of the report gives 68,273,604.90 dollars in payments to contract pharmacies, and the tables' four payer columns add up to 27,281,886.57.
+- `sources/in/2025/` (the PDF, its address, time, size and SHA-256, and its text), `verification/in/2025/` (the second read) and `tools/compare_in_image_read.py`.
+- The daily look at the states' pages now also keeps the size and SHA-256 of Indiana's report, so a report replaced in place is noticed.
+
+### Changed (0.10.0)
+
+- `METHODS.md`, `DATA_DICTIONARY.md` and `README.md` describe Indiana. `dataset_version` in both JSON files is 0.10.0.
+
 ## 0.9.5 (tagged `v0.9.5`, December 2026)
 
 Adds the parts of one Ohio 2025 workbook that the dataset had left out, and a check that no filled cell of a workbook's template sheet is left out again. No published figure has a new value. No other state's rows change.
