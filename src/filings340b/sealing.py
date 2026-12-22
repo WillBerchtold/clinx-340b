@@ -1,6 +1,6 @@
 """Keep the withheld claim counts out of the repository, and put them back for the maintainer.
 
-A claim count of 1 to 5 (see ``smallcounts.py``) is not held in any table file. In a
+A claim count above 0 and below 6 (see ``smallcounts.py``) is not held in any table file. In a
 transcription or an image-read file the cell is empty and a ``claims_withheld`` column
 says why. The counts live in ``private/small-counts.csv``, which is never committed.
 
@@ -18,6 +18,7 @@ import csv
 import dataclasses
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from filings340b.errors import DataError
@@ -30,7 +31,9 @@ from filings340b.smallcounts import (
     FEWER_THAN,
     REVEALS_SMALL,
     SMALL_HIGHEST,
+    SMALL_LIMIT,
     RowKey,
+    count_of,
     is_small,
     withheld_rows,
 )
@@ -126,25 +129,32 @@ def is_unknown(row: Row) -> bool:
     """Say whether a row's withheld figure (a count, or a percentage) is not put back."""
     if row.claims_withheld == REVEALS_SMALL:
         return not row.amount_as_filed.strip()
-    return bool(row.claims_withheld) and row.claims is None
+    return bool(row.claims_withheld) and not row.claims_as_filed.strip()
 
 
-def _count_of(filing_id: str, row: Row, held: Held, *, workbook: bool = False) -> int:
+def _held_count(filing_id: str, row: Row, held: Held, *, workbook: bool = False) -> int | None:
+    """Check a private count against its mark; return it when whole, None for a fraction."""
     where = f"{filing_id} schedule {row.schedule} line {row.line}"
+    whole: int | None
+    count: int | Decimal | None
     try:
         if workbook:
-            count = parse_workbook_count(held.claims_as_filed)
+            count = parse_workbook_amount(held.claims_as_filed)
+            whole = parse_workbook_count(held.claims_as_filed)
         else:
-            count = parse_count(held.claims_as_filed)
+            count = whole = parse_count(held.claims_as_filed)
     except ValueError as error:
         raise DataError(f"{where}: the private count is not a count") from error
-    if row.claims_withheld == FEWER_THAN and not is_small(count):
-        raise DataError(f"{where}: the private count is not 1 to 5 on a {FEWER_THAN} row")
-    if row.claims_withheld == BESIDE_SMALL and (count is None or count <= SMALL_HIGHEST):
-        raise DataError(f"{where}: the private count is small on a {BESIDE_SMALL} row")
     if count is None:
         raise DataError(f"{where}: the private count is empty")
-    return count
+    if row.claims_withheld == FEWER_THAN and not is_small(count):
+        raise DataError(
+            f"{where}: the private count is not above 0 and below {SMALL_LIMIT} "
+            f"on a {FEWER_THAN} row"
+        )
+    if row.claims_withheld == BESIDE_SMALL and count < SMALL_LIMIT:
+        raise DataError(f"{where}: the private count is small on a {BESIDE_SMALL} row")
+    return whole
 
 
 def _restored(filing: Filing, held: Mapping[RowKey, Held]) -> Filing:
@@ -172,7 +182,7 @@ def _restored(filing: Filing, held: Mapping[RowKey, Held]) -> Filing:
                 row = dataclasses.replace(  # noqa: PLW2901
                     row,
                     claims_as_filed=held[key].claims_as_filed,
-                    claims=_count_of(key[0], row, held[key], workbook=workbook),
+                    claims=_held_count(key[0], row, held[key], workbook=workbook),
                 )
         rows.append(row)
     return dataclasses.replace(filing, rows=tuple(rows), held_reads=reads)
@@ -203,7 +213,7 @@ def _check_sum_range(key: SumKey, rows: Iterable[Row], total: int) -> None:
     shown = sum(r.claims or 0 for r in parts if not r.claims_withheld)
     small = sum(1 for r in parts if r.claims_withheld == FEWER_THAN)
     beside = sum(1 for r in parts if r.claims_withheld == BESIDE_SMALL)
-    low = shown + small + beside * (SMALL_HIGHEST + 1)
+    low = shown + small + beside * SMALL_LIMIT
     high = shown + small * SMALL_HIGHEST
     if total < low or (not beside and total > high):
         raise DataError(f"{key[0]} schedule {key[1]}: the claim sum cannot match its rows")
@@ -319,13 +329,12 @@ def _workbook_withheld(rows: tuple[Row, ...]) -> dict[RowKey, str]:
                 r
                 for r in rows
                 if r.schedule == schedule
-                and r.claims is not None
-                and r.claims > SMALL_HIGHEST
+                and (count_of(r) or 0) >= SMALL_LIMIT
                 and (filing_id, schedule, r.line) not in computed
                 and not _apart(r.line)
             ]
             totals = [r for r in options if r.line == OH_TOTAL]
-            details = sorted(options, key=lambda r: (r.claims or 0, r.line))
+            details = sorted(options, key=lambda r: (count_of(r) or 0, r.line))
             for row in (*totals, *details)[:1]:
                 computed[(filing_id, schedule, row.line)] = BESIDE_SMALL
         computed.update(derived_percentages(rows, computed))

@@ -2,7 +2,8 @@
 
 When one of the template's own sums or ratios does not hold in a workbook, the dataset shows
 the difference and keeps a note that says only what the cells hold ("The total cell holds X.
-The five payer cells add to Y."). The note never gives a cause: the dataset does not know
+The five payer cells add to Y."), and in the contract pharmacy tables whether the total
+includes the Indeterminate cell. The note never gives a cause: the dataset does not know
 one. For Ohio this tool writes those notes from the rules in ``src/filings340b/ohio.py``, so
 that a person does not type thousands of numbers. It keeps every note of the other states
 as it is and replaces only the Ohio ones, so running it again changes nothing.
@@ -41,7 +42,7 @@ def main() -> int:
         if filing.meta.form != OH_FORM:
             continue
         written.extend(
-            {"filing_id": c.filing_id, "rule": c.rule, "note": note_text(c)}
+            {"filing_id": c.filing_id, "rule": c.rule, "note": note_text(c, filing)}
             for c in checks(filing, filings)
             if c.applicable and not c.passed
         )

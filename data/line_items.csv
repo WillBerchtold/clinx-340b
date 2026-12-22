@@ -8506,22 +8506,22 @@ oh-2025-ch053086,administered_payments_total,uninsured,detail,Aggregate Payments
 oh-2025-ch053086,administered_payments_total,total,total,Aggregate Payments Received for all 340B drugs administered by the Covered Entity - TOTAL,,,,TOTAL:,,70,70,usd,,,,,1,two_file_reads,,I38
 oh-2025-ch053086,administered_payments_total,cell_C,detail,Aggregate Payments Received for all 340B drugs administered by the Covered Entity - TOTAL,,,,,,TOTAL,,usd,,,,,1,two_file_reads,,C38
 oh-2025-ch053086,administered_rx_all,commercial,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Commercial Insurance/Private Insurance:,,,,count,197,197,,,1,two_file_reads,,D39
-oh-2025-ch053086,administered_rx_all,medicare,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Medicare:,,,,count,7.6608987643364923,,,,1,two_file_reads,,E39
+oh-2025-ch053086,administered_rx_all,medicare,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Medicare:,,,,count,,,beside_small,,1,two_file_reads,,E39
 oh-2025-ch053086,administered_rx_all,medicaid,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Medicaid (all states):,,,,count,17.635643762198104,,,,1,two_file_reads,,F39
 oh-2025-ch053086,administered_rx_all,other_third_party,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Other Third-Party Payor:,,,,count,0,0,,,1,two_file_reads,,G39
-oh-2025-ch053086,administered_rx_all,uninsured,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Uninsured/Self-Pay:,,,,count,1.7742725773885226,,,,1,two_file_reads,,H39
+oh-2025-ch053086,administered_rx_all,uninsured,detail,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,Uninsured/Self-Pay:,,,,count,,,fewer_than_6,,1,two_file_reads,,H39
 oh-2025-ch053086,administered_rx_all,total,total,Total number of Prescriptions administered by the Covered Entity (340B and non-340B),,,,TOTAL:,,,,count,224.07081510392311,,,,1,two_file_reads,,I39
 oh-2025-ch053086,administered_rx_340b,commercial,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Commercial Insurance/Private Insurance:,,,,count,197,197,,,1,two_file_reads,,D40
-oh-2025-ch053086,administered_rx_340b,medicare,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Medicare:,,,,count,7.6608987643364923,,,,1,two_file_reads,,E40
+oh-2025-ch053086,administered_rx_340b,medicare,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Medicare:,,,,count,,,beside_small,,1,two_file_reads,,E40
 oh-2025-ch053086,administered_rx_340b,medicaid,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Medicaid (all states):,,,,count,17.635643762198104,,,,1,two_file_reads,,F40
 oh-2025-ch053086,administered_rx_340b,other_third_party,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Other Third-Party Payor:,,,,count,0,0,,,1,two_file_reads,,G40
-oh-2025-ch053086,administered_rx_340b,uninsured,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Uninsured/Self-Pay:,,,,count,1.7742725773885226,,,,1,two_file_reads,,H40
+oh-2025-ch053086,administered_rx_340b,uninsured,detail,Total number of Prescriptions administered by the Covered Entity (340B),,,,Uninsured/Self-Pay:,,,,count,,,fewer_than_6,,1,two_file_reads,,H40
 oh-2025-ch053086,administered_rx_340b,total,total,Total number of Prescriptions administered by the Covered Entity (340B),,,,TOTAL:,,,,count,224.07081510392311,,,,1,two_file_reads,,I40
 oh-2025-ch053086,administered_rx_pct,commercial,detail,Percentage of total prescriptions that were 340B,,,,Commercial Insurance/Private Insurance:,,100,100,percent,,,,,1,two_file_reads,,D41
-oh-2025-ch053086,administered_rx_pct,medicare,detail,Percentage of total prescriptions that were 340B,,,,Medicare:,,100,100,percent,,,,,1,two_file_reads,,E41
+oh-2025-ch053086,administered_rx_pct,medicare,detail,Percentage of total prescriptions that were 340B,,,,Medicare:,,,,percent,,,reveals_small,,1,two_file_reads,,E41
 oh-2025-ch053086,administered_rx_pct,medicaid,detail,Percentage of total prescriptions that were 340B,,,,Medicaid (all states):,,100,100,percent,,,,,1,two_file_reads,,F41
 oh-2025-ch053086,administered_rx_pct,other_third_party,detail,Percentage of total prescriptions that were 340B,,,,Other Third-Party Payor:,,#DIV/0!,,percent,,,,,1,two_file_reads,,G41
-oh-2025-ch053086,administered_rx_pct,uninsured,detail,Percentage of total prescriptions that were 340B,,,,Uninsured/Self-Pay:,,100,100,percent,,,,,1,two_file_reads,,H41
+oh-2025-ch053086,administered_rx_pct,uninsured,detail,Percentage of total prescriptions that were 340B,,,,Uninsured/Self-Pay:,,,,percent,,,reveals_small,,1,two_file_reads,,H41
 oh-2025-ch053086,administered_rx_pct,total,total,Percentage of total prescriptions that were 340B,,,,TOTAL:,,100,100,percent,,,,,1,two_file_reads,,I41
 oh-2025-ch053086,costs,contract_pharmacies,detail,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):,,,,,,102955.74,102955.74,usd,,,,,1,two_file_reads,,C46
 oh-2025-ch053086,costs,third_party_administrators,detail,Total Payments to 340B Third Party Administrators:,,,,,,94828.71,94828.71,usd,,,,,1,two_file_reads,,C47

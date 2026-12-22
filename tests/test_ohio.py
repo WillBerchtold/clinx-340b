@@ -8,6 +8,7 @@ small count that can be worked out, two reads for every row, and names kept apar
 from __future__ import annotations
 
 import csv
+import dataclasses
 import importlib.util
 import json
 import re
@@ -24,10 +25,11 @@ from filings340b.load import ORIGINALS, load_filings
 from filings340b.masking import EMAIL, PHONE, mask
 from filings340b.model import Filing, Verification
 from filings340b.money import parse_workbook_amount, parse_workbook_count
-from filings340b.ohio import PERCENT_TOLERANCE, _percent_tolerance
+from filings340b.ohio import PERCENT_TOLERANCE, _percent_tolerance, checks, note_text
 from filings340b.ohio_recovery import recover, too_few
 from filings340b.ohio_template import map_sheet, template_sheet
 from filings340b.ohio_transcribe import (
+    _small_blocks,
     column_of,
     filing_id_of,
     hrsa_index,
@@ -35,6 +37,7 @@ from filings340b.ohio_transcribe import (
     match_hrsa,
 )
 from filings340b.sealing import read_private
+from filings340b.smallcounts import is_small
 from filings340b.workbook import read_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,7 +278,7 @@ def test_every_withheld_count_is_still_one_of_several_values_for_a_reader() -> N
     checked = 0
     for filing_id, rows in _ohio_line_items().items():
         for (schedule, line), domain in recover(rows).items():
-            true = int(Decimal(held[(filing_id, schedule, line)].claims_as_filed))
+            true = Decimal(held[(filing_id, schedule, line)].claims_as_filed)
             assert domain is None or true in domain, (filing_id, schedule, line)
             assert domain is None or len(domain) >= 2, (filing_id, schedule, line)
             checked += 1
@@ -317,9 +320,141 @@ def test_a_prescription_count_outside_the_form_is_never_a_small_number() -> None
         for cell, value in cells.items():
             row = cell.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
             label = cells.get(f"C{row}", "").lower()
-            small = re.fullmatch(r"[1-5](\.0+)?", value.strip())
+            small = is_small(parse_workbook_amount(value))
             if small and cell not in known and label.startswith("total number of"):
                 pytest.fail(f"{filing_id} {cell} is a small prescription count outside the form")
+
+
+def _view(schedule: str, cells: dict[str, str]) -> list[dict[str, str]]:
+    """Return one schedule as published; a cell that starts with ``?`` is withheld."""
+    out = []
+    for line, text in cells.items():
+        shown = "" if text.startswith("?") else text
+        out.append(
+            {
+                "schedule": schedule,
+                "line": line,
+                "claims": shown if shown.isdigit() else "",
+                "claims_as_filed": shown,
+                "claims_withheld": text.removeprefix("?") if not shown else "",
+                "amount": "",
+                "note": "",
+            }
+        )
+    return out
+
+
+def test_a_reader_works_out_the_one_withheld_cell_of_a_sum_with_fractions() -> None:
+    cells = {
+        "commercial": "40",
+        "medicare": "8.25",
+        "medicaid": "20.5",
+        "other_third_party": "0",
+        "uninsured": "?fewer_than_6",
+        "total": "71.25",
+    }
+    schedule = "administered_rx_all"
+    assert recover(_view(schedule, cells)) == {(schedule, "uninsured"): frozenset({Decimal("2.5")})}
+    assert too_few(_view(schedule, cells)) == [(schedule, "uninsured")]
+    # A second withheld cell in the same sum leaves the first one open.
+    cells["medicare"] = "?beside_small"
+    assert recover(_view(schedule, cells)) == {
+        (schedule, "medicare"): None,
+        (schedule, "uninsured"): None,
+    }
+    assert too_few(_view(schedule, cells)) == []
+    # A withheld total is the payers added when every payer is printed.
+    cells |= {"medicare": "8.25", "uninsured": "2.5", "total": "?beside_small"}
+    assert recover(_view(schedule, cells)) == {(schedule, "total"): frozenset({Decimal("71.25")})}
+
+
+@pytest.mark.parametrize(
+    ("count", "found"), [("3", True), ("2.5", True), ("0", False), ("7.5", False)]
+)
+def test_a_pharmacy_block_with_a_small_count_is_withheld_whole(count: str, found: bool) -> None:
+    cells = {
+        "B70": "A pharmacy",
+        "C72": "Total number of prescriptions",
+        "D72": "40",
+        "C73": "Total number of 340B prescriptions",
+        "D73": count,
+        "C74": "Percentage of total prescriptions",
+        "D74": "10",
+    }
+    assert _small_blocks(cells, set()) == ({"D72", "D73", "D74"} if found else set())
+
+
+def test_every_ohio_note_is_the_one_its_cells_give(ohio: tuple[Filing, ...]) -> None:
+    with (ROOT / "reference" / "discrepancy_notes.csv").open(
+        newline="", encoding="utf-8"
+    ) as handle:
+        kept = {
+            (r["filing_id"], r["rule"]): r["note"]
+            for r in csv.DictReader(handle)
+            if r["filing_id"].startswith("oh-")
+        }
+    given = {
+        (c.filing_id, c.rule): note_text(c, f)
+        for f in ohio
+        for c in checks(f)
+        if c.applicable and not c.passed
+    }
+    assert kept == given
+
+
+def test_a_note_says_the_indeterminate_cell_is_in_the_total_exactly_when_it_is() -> None:
+    """Read from the published tables only: payer cells, Indeterminate and Total of each row."""
+    items = {
+        (filing_id, r["schedule"], r["line"]): Decimal(r["amount"] or r["claims"] or "0")
+        for filing_id, rows in _ohio_line_items().items()
+        for r in rows
+        if r["schedule"].startswith("contract_") and r["line"] in ("indeterminate", "total")
+    }
+    included: dict[str, int] = {}
+    for d in _rows("discrepancies.csv"):
+        schedule = d["rule"].partition(".")[0]
+        if (
+            not d["filing_id"].startswith("oh-")
+            or "Indeterminate" not in d["description"] + d["note"]
+        ):
+            continue
+        assert d["description"].endswith(
+            "(the template's Total leaves out the Indeterminate column)"
+        )
+        held = items[(d["filing_id"], schedule, "indeterminate")]
+        total = items[(d["filing_id"], schedule, "total")]
+        assert total == Decimal(d["filed"])
+        if held and abs(Decimal(d["expected"]) + held - total) <= Decimal("0.001"):
+            figure = f"{held:,.2f}" if d["unit"] == "usd" else f"{held:,.0f}"
+            assert d["note"].endswith(
+                f" The Indeterminate cell holds {figure}, and this Total cell includes it."
+            )
+            assert "not part of the total" not in d["note"]
+            included[d["filing_id"]] = included.get(d["filing_id"], 0) + 1
+        else:
+            assert d["note"].endswith(" The Indeterminate cell is not part of the total.")
+    assert included == {
+        "oh-2025-cah361302": 4,
+        "oh-2025-ch0516380": 2,
+        "oh-2025-ch0537630": 4,
+        "oh-2025-ch058470": 4,
+        "oh-2025-chc08753": 4,
+        "oh-2025-chc11332": 3,
+        "oh-2025-chc12886": 4,
+    }
+
+
+def test_a_note_says_nothing_about_a_withheld_indeterminate_cell(ohio: tuple[Filing, ...]) -> None:
+    (filing,) = [f for f in ohio if f.meta.filing_id == "oh-2025-cah361302"]
+    (check,) = [c for c in checks(filing) if c.rule == "contract_rx_all.rows=total"]
+    rows = tuple(
+        dataclasses.replace(r, claims=None, claims_as_filed="", claims_withheld="fewer_than_6")
+        if (r.schedule, r.line) == ("contract_rx_all", "indeterminate")
+        else r
+        for r in filing.rows
+    )
+    assert "Indeterminate" in note_text(check, filing)
+    assert "Indeterminate" not in note_text(check, dataclasses.replace(filing, rows=rows))
 
 
 def test_ohio_notes_state_cell_values_only() -> None:

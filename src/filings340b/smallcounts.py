@@ -1,6 +1,7 @@
 """The small-number rule for published claim counts.
 
-A detail row whose claim count is 1 to 5 is not republished: its claim fields are
+A detail row whose claim count is 1 to 5 is not republished, and neither is a fraction above
+0 and below 6 (a workbook cell can store one): its claim fields are
 left empty in the published files and ``claims_withheld`` says why. The same cells
 are empty in the working files; ``sealing.py`` keeps the counts in a private file, and
 the checks and the tie-out rules work on them when that file is there.
@@ -12,16 +13,20 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable
+from decimal import Decimal
 
 from filings340b.errors import DataError
 from filings340b.model import Row, RowKind
+from filings340b.money import parse_workbook_amount
 
-# A count from SMALL_LOWEST to SMALL_HIGHEST (both included) is small.
+# A whole count from SMALL_LOWEST to SMALL_HIGHEST (both included) is small. So is any other
+# value above zero and below SMALL_LIMIT: a workbook cell can store a fraction of a count.
 SMALL_LOWEST = 1
 SMALL_HIGHEST = 5
+SMALL_LIMIT = SMALL_HIGHEST + 1
 
 # Values of the ``claims_withheld`` column.
-FEWER_THAN = f"fewer_than_{SMALL_HIGHEST + 1}"
+FEWER_THAN = f"fewer_than_{SMALL_LIMIT}"
 BESIDE_SMALL = "beside_small"
 # A percentage (Ohio's) that, with the counts printed beside it, would give a small count away.
 REVEALS_SMALL = "reveals_small"
@@ -29,9 +34,20 @@ REVEALS_SMALL = "reveals_small"
 RowKey = tuple[str, str, str]
 
 
-def is_small(count: int | None) -> bool:
-    """Say whether a claim count is one the rule withholds."""
-    return count is not None and SMALL_LOWEST <= count <= SMALL_HIGHEST
+def is_small(count: int | Decimal | None) -> bool:
+    """Say whether a claim count is one the rule withholds: above zero and below six."""
+    return count is not None and 0 < count < SMALL_LIMIT
+
+
+def count_of(row: Row) -> Decimal | None:
+    """Return the number a row's claim cell holds, a fraction included, or None.
+
+    ``Row.claims`` holds whole counts only. A workbook cell that stores a fraction has its
+    text in ``claims_as_filed`` and no ``claims``; the rule has to see that number too.
+    """
+    if row.claims is not None:
+        return Decimal(row.claims)
+    return parse_workbook_amount(row.claims_as_filed)
 
 
 def _line_order(line: str) -> tuple[int, int, str]:
@@ -66,7 +82,7 @@ def withheld_rows(  # noqa: PLR0912
     for (filing_id, schedule), group in groups.items():
         where = f"{filing_id} schedule {schedule}"
         for row in group:
-            if row.row_kind is not RowKind.DETAIL and is_small(row.claims):
+            if row.row_kind is not RowKind.DETAIL and is_small(count_of(row)):
                 if not lenient:
                     raise DataError(
                         f"{where}: a {row.row_kind.value} row has a claim count the small-number "
@@ -74,16 +90,16 @@ def withheld_rows(  # noqa: PLR0912
                     )
                 out[(filing_id, schedule, row.line)] = FEWER_THAN
         for row in group:
-            if outside(row.line) and is_small(row.claims):
+            if outside(row.line) and is_small(count_of(row)):
                 out[(filing_id, schedule, row.line)] = FEWER_THAN
         parts = [r for r in group if not outside(r.line)]
-        small = [r for r in parts if r.row_kind is RowKind.DETAIL and is_small(r.claims)]
+        small = [r for r in parts if r.row_kind is RowKind.DETAIL and is_small(count_of(r))]
         if not small:
             continue
         for row in small:
             out[(filing_id, schedule, row.line)] = FEWER_THAN
         k = len(small)
-        total = sum(r.claims or 0 for r in small)
+        total = sum(count_of(r) or 0 for r in small)
         # One small row is always the printed total minus the others; several are
         # when each one is 1 or each one is 5.
         if k == 1 or total == k * SMALL_LOWEST or total == k * SMALL_HIGHEST:
@@ -91,7 +107,7 @@ def withheld_rows(  # noqa: PLR0912
                 r
                 for r in parts
                 if r.row_kind is RowKind.TOTAL
-                and r.claims is not None
+                and count_of(r) is not None
                 and (filing_id, schedule, r.line) not in out
             ]
             if lenient and not printed:
@@ -100,12 +116,10 @@ def withheld_rows(  # noqa: PLR0912
             neighbours = [
                 r
                 for r in parts
-                if r.row_kind is RowKind.DETAIL
-                and r.claims is not None
-                and r.claims > SMALL_HIGHEST
+                if r.row_kind is RowKind.DETAIL and (count_of(r) or 0) >= SMALL_LIMIT
             ]
             if neighbours:
-                chosen = min(neighbours, key=lambda r: (r.claims or 0, _line_order(r.line)))
+                chosen = min(neighbours, key=lambda r: (count_of(r) or 0, _line_order(r.line)))
                 out[(filing_id, schedule, chosen.line)] = BESIDE_SMALL
             elif lenient:
                 for row in printed:

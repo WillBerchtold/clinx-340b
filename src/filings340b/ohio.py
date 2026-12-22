@@ -2,8 +2,9 @@
 
 The template does its own arithmetic, and each rule here is one of those sums or ratios:
 
-* a table's TOTAL cell equals the payer cells of its row added (the Indeterminate column of
-  the contract pharmacy table is not part of its total);
+* a table's TOTAL cell equals the payer cells of its row added (in the contract pharmacy
+  table the template's total leaves out the Indeterminate column; a filer's may include it,
+  and the note on the difference then says so);
 * in the administered drugs table, the total payments row equals the actual payments row
   plus the estimated payments row;
 * a percentage row equals the 340B prescriptions over all prescriptions, times 100.
@@ -121,7 +122,11 @@ def checks(filing: Filing) -> tuple[Check, ...]:
             "contract": "dispensed through contract pharmacies",
             "administered": "administered",
         }[place]
-        note = " (the Indeterminate column is not part of the total)" if place == "contract" else ""
+        note = (
+            " (the template's Total leaves out the Indeterminate column)"
+            if place == "contract"
+            else ""
+        )
         out.append(
             Check(
                 fid,
@@ -194,11 +199,30 @@ def _figure(value: Decimal, unit: str) -> str:
     return text or "0"
 
 
-def note_text(check: Check) -> str:
+def _indeterminate_text(check: Check, filing: Filing, schedule: str) -> str:
+    """Say whether a contract pharmacy Total includes the Indeterminate cell beside it.
+
+    The words follow from the cells: the cell is included when it holds a figure and the
+    payer cells plus that figure are the Total. Nothing is said about a withheld cell.
+    """
+    cell = next(
+        (r for r in filing.rows if (r.schedule, r.line) == (schedule, OH_INDETERMINATE)), None
+    )
+    if cell is not None and cell.claims_withheld:
+        return ""
+    held = _value(cell)
+    if held and check.difference is not None and abs(check.difference - held) <= check.tolerance:
+        places = 2 if check.unit == USD else 0
+        return f" The Indeterminate cell holds {held:,.{places}f}, and this Total cell includes it."
+    return " The Indeterminate cell is not part of the total."
+
+
+def note_text(check: Check, filing: Filing) -> str:
     """Say in plain words what the cells of a failed rule hold, and nothing about why.
 
     The sentence names the table and the column and gives the two numbers the rule compares.
-    It does not say which of the two is right.
+    It does not say which of the two is right. In the contract pharmacy table it also says
+    whether the Total includes the Indeterminate cell.
     """
     if check.expected is None or check.filed is None:
         raise ValueError("a rule that does not apply has no note")
@@ -210,10 +234,10 @@ def note_text(check: Check) -> str:
     if rest.endswith("=total"):
         place, measure = _place(schedule)
         where = f"{_MEASURES[measure].capitalize()}, {_PLACES.get(place, 'administered drugs')}"
-        leaving = " The Indeterminate cell is not part of the total." if place == "contract" else ""
+        beside = _indeterminate_text(check, filing, schedule) if place == "contract" else ""
         return (
             f"{where}. The total cell holds {filed}. The five payer cells add to "
-            f"{expected}.{leaving}"
+            f"{expected}.{beside}"
         )
     if rest.endswith("=actual+estimated"):
         return (

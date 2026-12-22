@@ -1,4 +1,4 @@
-"""``filings340b seal``: move claim counts of 1 to 5 out of the working files.
+"""``filings340b seal``: move claim counts above 0 and below 6 out of the working files.
 
 Run it after transcribing a filing with its counts as read. It writes the counts to
 ``private/small-counts.csv``, empties them in the transcription and the image-read file

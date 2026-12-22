@@ -9,6 +9,10 @@ each rule until nothing changes. A count whose set has shrunk to one number, or 
 small numbers 1 to 5 alone, has been recovered.
 
 A rule that the filing itself does not satisfy is left out: a reader cannot rely on it.
+
+Where a row prints a fraction of a count, a reader cannot take the withheld counts beside it
+to be whole numbers, so the sets do not apply. There a withheld count is worked out in one
+way: it is the only cell of its sum that is not printed.
 """
 
 from __future__ import annotations
@@ -19,15 +23,19 @@ from decimal import Decimal
 
 from filings340b.forms import OH_FRACTION_NOTE, OH_PAYERS, OH_TOTAL
 from filings340b.model import Row
+from filings340b.money import parse_workbook_amount
 
 PAYERS = tuple(key for key, _ in OH_PAYERS)
 SMALL = frozenset(range(1, 6))
 MAX_COMBINATIONS = 6000
 LARGE_LIMIT = 60
+MARK = "claims_withheld"
 
 Cell = tuple[str, str]
 # A domain is the set of values a cell may still hold; None means any count of 0 or 6 or more.
 Domain = frozenset[int] | None
+# What a reader can work out about a withheld count; the one value may be a fraction.
+Finding = frozenset[int] | frozenset[Decimal] | None
 
 
 def _allowed(reason: str, value: int) -> bool:
@@ -36,11 +44,26 @@ def _allowed(reason: str, value: int) -> bool:
     return value >= 0 and value not in SMALL
 
 
-def start_domains(rows: list[dict[str, str]]) -> dict[Cell, Domain]:
-    """Return what each prescription count cell may hold, as a reader sees it."""
-    out: dict[Cell, Domain] = {}
+def _with_fractions(rows: list[dict[str, str]]) -> set[str]:
+    """Name the count schedules that print a count that is not a whole number."""
+    out = set()
     for row in rows:
-        if not row["schedule"].endswith(("_rx_all", "_rx_340b")):
+        if row["schedule"].endswith(("_rx_all", "_rx_340b")):
+            value = parse_workbook_amount(row["claims_as_filed"])
+            if value is not None and value != value.to_integral_value():
+                out.add(row["schedule"])
+    return out
+
+
+def start_domains(rows: list[dict[str, str]]) -> dict[Cell, Domain]:
+    """Return what each prescription count cell may hold, as a reader sees it.
+
+    A schedule that prints a fraction has no sets of whole numbers and is left out.
+    """
+    out: dict[Cell, Domain] = {}
+    apart = _with_fractions(rows)
+    for row in rows:
+        if not row["schedule"].endswith(("_rx_all", "_rx_340b")) or row["schedule"] in apart:
             continue
         cell = (row["schedule"], row["line"])
         if row["claims_withheld"] == "fewer_than_6":
@@ -166,7 +189,37 @@ def _near(value: Decimal) -> list[int]:
     return [base - 1, base, base + 1, base + 2]
 
 
-def recover(rows: list[dict[str, str]]) -> dict[Cell, Domain]:
+def _found_beside_fractions(rows: list[dict[str, str]]) -> dict[Cell, Finding]:
+    """Return the withheld counts of the schedules that print a fraction.
+
+    A count is worked out when it is the only cell of its sum that is not printed. Otherwise
+    any value is still possible, which is None.
+    """
+    cells = {(row["schedule"], row["line"]): row for row in rows}
+    out: dict[Cell, Finding] = {}
+    for schedule in sorted(_with_fractions(rows)):
+        out.update({cell: None for cell, row in cells.items() if cell[0] == schedule and row[MARK]})
+        lines = [key for key in (*PAYERS, OH_TOTAL) if (schedule, key) in cells]
+        hidden = [key for key in lines if cells[(schedule, key)][MARK]]
+        if len(hidden) != 1 or OH_TOTAL not in lines:
+            continue
+        payers, total = Decimal(0), Decimal(0)
+        for key in lines:
+            value = parse_workbook_amount(cells[(schedule, key)]["claims_as_filed"])
+            if value is None and key not in hidden:
+                # A cell in words breaks the sum.
+                break
+            if key == OH_TOTAL:
+                total = value or total
+            else:
+                payers += value or 0
+        else:
+            found = payers if hidden == [OH_TOTAL] else total - payers
+            out[(schedule, hidden[0])] = frozenset({found})
+    return out
+
+
+def recover(rows: list[dict[str, str]]) -> dict[Cell, Finding]:
     """Return, for each withheld count cell, the values a reader cannot yet rule out."""
     domains = start_domains(rows)
     sums = _sum_equations(domains)
@@ -194,7 +247,8 @@ def recover(rows: list[dict[str, str]]) -> dict[Cell, Domain]:
         for row in rows
         if row["claims_withheld"] in {"fewer_than_6", "beside_small"}
     }
-    return {cell: domains[cell] for cell in withheld if cell in domains}
+    found: dict[Cell, Finding] = {cell: domains[cell] for cell in withheld if cell in domains}
+    return found | _found_beside_fractions(rows)
 
 
 def published_view(
@@ -210,6 +264,7 @@ def published_view(
                 "schedule": row.schedule,
                 "line": row.line,
                 "claims": "" if reason or row.claims is None else str(row.claims),
+                "claims_as_filed": "" if reason else row.claims_as_filed,
                 "claims_withheld": reason,
                 "amount": "" if hidden_figure or row.amount is None else format(row.amount, "f"),
                 "note": row.note,
