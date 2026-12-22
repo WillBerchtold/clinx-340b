@@ -1,0 +1,681 @@
+Annual 340B Report
+pursuant to IC §16-40-6
+
+Consumer Services and Health Care Regulation
+Nov. 15, 2026
+Table of Contents
+Executive Summary ........................................................................................................................................................ 3
+How to Read This Report ............................................................................................................................................. 3
+    Background on the Federal 340B Drug Pricing Program ............................................................................ 4
+    IC §16-40-6 Reporting Requirements ................................................................................................................. 4
+    Data Collection and Reporting Methodology ................................................................................................. 4
+        Reporting population and submission process.......................................................................................... 4
+        Reporting period and submission standard ................................................................................................ 5
+        Data preparation and aggregation ................................................................................................................. 5
+        Data-quality review and verification boundaries ....................................................................................... 5
+        Confidentiality ......................................................................................................................................................... 5
+Findings and Data Presentation ................................................................................................................................ 6
+Aggregate Results by Ownership.............................................................................................................................. 7
+        Table 1. Financial Data Summary by Covered Entity Ownership ......................................................... 7
+        Table 1.5 Financial Data Summary by Covered Entity Ownership Based on Size of Nonprofit
+        Entity ........................................................................................................................................................................... 7
+        Table 2. Financial Data Summary by Covered Entity Designation....................................................... 8
+        Table 3. Revenue Summary by Payer Type (by Covered Entity Ownership) .................................... 8
+        Table 4. Revenue Summary by Payer Type (by Covered Entity Designation) ................................. 9
+        Table 5. Number of Claims by Payer Type (by Covered Entity Ownership) ..................................... 9
+        Table 6. Number of Claims by Payer Type (by Covered Entity Designation) ............................... 10
+Sliding-Fee and Charity-Care Measures .............................................................................................................. 11
+        Table 7. Costs of Charity Care and Patients Served by Covered Entity Ownership ................... 11
+        Table 7.5. Costs of Charity Care and Patients Served by Covered Entity Ownership Based on
+        Size of Nonprofit Entity .................................................................................................................................... 11
+Data Limitations ............................................................................................................................................................ 12
+Appendix A: Data Dictionary.................................................................................................................................... 13
+
+
+
+
+                                                                                                                                                                                         2
+Executive Summary
+Indiana Code (IC) §16-40-6 requires certain 340B covered entities with an Indiana service
+address to report specified information to the Indiana Department of Health (IDOH) for
+the previous calendar year. IDOH must aggregate the submitted data, send an electronic
+report to the Legislative Council, and post the report on the IDOH website. This report
+covers January 1 through December 31, 2025, and is submitted on November 15, 2026.
+The analysis includes 70 reports reflected in the controlling workbook: 18 government
+and 52 nonprofit covered entities. By federal designation, the reports include 29 Critical
+Access Hospitals, 30 Disproportionate Share Hospitals, nine Rural Referral Centers, and
+two Sole Community Hospitals.
+For the included reports, covered entities reported $1,552,519,498.17 in acquisition cost
+for 340B drugs dispensed or administered to patients and $3,199,686,926.17 in
+payments received for those drugs. They reported 17,872,857 claims and 2,855,107 paid
+340B prescriptions dispensed. The workbook separately reports contract-pharmacy
+payments, third-party management fees, other administrative expenses, and total
+operating costs.
+
+
+
+How to Read This Report
+This report summarizes information submitted to IDOH under IC 16-40-6. The tables
+combine information from multiple reporting entities and do not identify an individual
+entity, facility, pharmacy, or patient.
+   •   “Entity-reported” means a covered entity entered the underlying value in its
+       submission. IDOH did not create that underlying value.
+   •   “Aggregated” means IDOH added entity-reported values within a statewide
+       category, such as ownership or federal designation.
+   •   A table can describe the amount, count, payer category, ownership category, or
+       federal designation reported. It cannot by itself explain why a value occurred or
+       show a healthcare, clinical, economic, or community effect.
+   •   Measures with different definitions should not be treated as interchangeable. For
+       example, claims and paid prescriptions are separate fields in the reporting
+       materials.
+   •   Readers should use the table notes, definitions, and limitations together. The
+       absence of a value from the required workbook does not establish that the
+       activity did not occur; it means the value is not included in the controlling tables
+       provided for this report.
+                                                                                             3
+Background on the Federal 340B Drug Pricing Program
+The federal 340B Drug Pricing Program is established under section 340B of the Public
+Health Service Act, codified at 42 U.S.C. 256b. Under the federal program, manufacturers
+participating in Medicaid agree to provide covered outpatient drugs to eligible covered
+entities at prices subject to the federal 340B requirements. The Health Resources and
+Services Administration administers the program. Eligible organizations must register
+and enroll in the program and comply with applicable federal requirements.
+This federal background explains the setting for Indiana reporting. It does not expand or
+change the information required by IC §16-40-6, and this report does not assess
+compliance with federal 340B requirements.
+
+IC §16-40-6 Reporting Requirements
+IC §16-40-6 applies to an entity described in 42 U.S.C. 256b(a)(4)(L) through (O) that is
+authorized to participate in the federal program and has an Indiana service address as of
+January 1 of the reporting year. The statutory definition includes an offsite outpatient
+facility affiliated with such an entity under the 340B program.
+Under IC §16-40-6-3, a covered entity must report specified information to IDOH before
+April 1 for the previous calendar year. Required elements include identifying
+information, acquisition cost, payments received, contract-pharmacy payments, claims,
+uses of savings, third-party management payments, other administering expenses,
+prescription-drug counts, claim percentages, sliding-fee measures, total operating costs,
+charity-care costs, and a financial assistance policy. Payments received, contract-
+pharmacy payments, and claims must be reported by payer type to the extent feasible.
+The individual submissions are confidential and are not available for public inspection.
+IDOH must aggregate the submitted data and, before November 15 each year, submit
+the report electronically to the Legislative Council and subsequently post it on the IDOH
+website. For this report, the reporting period is January 1-December 31, 2025, and the
+submission date is November 15, 2026.
+
+Data Collection and Reporting Methodology
+Reporting population and submission process
+The responses include 70 reports. IDOH guidance instructed covered entities with a
+parent-child relationship to submit one consolidated report that covered the parent
+entity and associated sites, including relevant Indiana child sites, outpatient sites, and
+contract-pharmacy activity. Reports were submitted through an IDOH REDCap reporting
+form made available to the 340B programs. Programs were also provided a detailed
+guidance document for assistance in completing the submission form.
+
+                                                                                         4
+Reporting period and submission standard
+The data cover January 1-December 31, 2025. Guidance instructed covered entities to
+report actual, verified data using a consistent methodology. When actual data were not
+feasible, the guidance allowed estimates if the entity identified the estimate and
+supplied an explanation, methodology, and supporting documentation.
+
+
+Data preparation and aggregation
+For publication, entity-level fields were grouped by ownership and by federal
+designation. Dollar values were summed and displayed to the nearest cent. Counts were
+summed and displayed as whole numbers. Payer-level totals use the commercial,
+Medicaid, Medicare, and uninsured categories in the reporting materials.
+Ownership classification note: One reporting entity was government-owned for six
+months of the 2025 reporting year and then joined a nonprofit system. As a result, the
+entity is classified as government-owned in tables based on its ownership during the
+applicable reporting period and as nonprofit in tables based on its subsequent system
+affiliation. This change explains the different government and nonprofit report counts
+shown in Tables 1.5 and 7. The statewide totals remain unchanged.
+
+
+Data-quality review and verification boundaries
+The tables were reviewed for arithmetic consistency by comparing displayed category
+values with displayed state totals. The supplied materials do not document an
+independent audit of entity submissions, source-transaction testing, or a complete
+validation protocol. Accordingly, this report describes collection, aggregation, and
+arithmetic review and does not state that IDOH independently verified the accuracy of
+each submitted value.
+
+
+Confidentiality
+IC §16-40-6-3(c) makes submitted data confidential and unavailable for public
+inspection. This report presents aggregated data only. It does not include covered-entity
+names, service addresses, 340B identification numbers, entity-specific financial
+assistance policies, or entity-level financial and patient information. No independent
+small-cell suppression threshold was created for this report.
+
+
+
+
+                                                                                         5
+Findings and Data Presentation
+The controlling workbook reports 70 included entities. In the principal ownership tables,
+18 reports are classified as government-owned and 52 as nonprofit. Because one
+reporting entity changed ownership during the reporting year, the ownership counts
+differ in Tables 1.5 and 7 as explained in the ownership classification note. The
+designation totals are 29 Critical Access Hospitals, 30 Disproportionate Share Hospitals,
+nine Rural Referral Centers, and two Sole Community Hospitals.
+Statewide aggregates in the workbook include $1,552,519,498.17 in acquisition cost;
+$3,199,686,926.17 in payments received across the four payer categories; $68,273,604.90
+in contract-pharmacy payments; $18,612,317.88 in third-party 340B management fees;
+$41,307,194.88 in other 340B administrative expenses; 2,855,107 paid 340B prescriptions
+dispensed; $23,805,514,404.42 in total operating costs; and 17,872,857 claims. These are
+separate reported measures. Their presentation together does not establish that one
+amount caused, financed, offset, or otherwise corresponds to another.
+Commercial payments account for $1,569,113,925.62 of reported payments; Medicaid,
+$122,882,761.37; Medicare, $1,449,069,808.58; and uninsured, $58,620,430.60. Reported
+claims are 5,844,012 commercial; 2,450,548 Medicaid; 8,749,614 Medicare; and 828,683
+uninsured. These distributions do not independently measure reimbursement adequacy,
+patient mix, clinical outcomes, access, or program effectiveness.
+
+
+
+
+                                                                                        6
+                Aggregate Results by Ownership
+Table 1. Financial Data Summary by Covered Entity Ownership
+                                                                                                                                              Contract           Contract            Contract           Contract      Third-Party
+                                                                                 Drug                                      Drug                                                                                                          Other 340B        Paid 340B
+                                  Acquisition          Drug Revenue                               Drug Revenue                                Pharmacy          Pharmacy            Pharmacy           Pharmacy          340B                                             Total Operating
+Ownership       Reports                                                         Revenue                                   Revenue                                                                                                       Administrativ     Prescription
+                                     Cost              (Commercial)                                (Medicare)                                 Payments          Payments            Payments           Payments       Management                                               Costs
+                                                                               (Medicaid)                               (Uninsured)                                                                                                      e Expenses       s Dispensed
+                                                                                                                                            (Commercial)       (Medicaid)          (Medicare)         (Uninsured)         Fees
+
+    GOV            18            $151,174,086.86        $106,389,898.84        $45,807,710.59      $137,961,041.66       $5,543,279.79       $6,407,848.07     $2,327,283.87       $9,618,638.13       $711,190.19     $4,533,186.74    $25,191,665.84      536,864        $3,251,837,860.27
+
+
+
+    NP             52           $1,401,345,411.31      $1,462,724,026.78       $77,075,050.78     $1,311,108,766.92     $53,077,150.81       $4,293,947.91      $25,034.07         $3,731,979.29       $165,965.04    $14,079,131.14    $16,115,529.04      2,318,243     $20,553,676,544.15
+
+
+
+ State Total       70           $1,552,519,498.17      $1,569,113,925.62      $122,882,761.37     $1,449,069,808.58     $58,620,430.60      $10,701,795.98     $2,352,317.94      $13,350,617.42      $877,155.23     $18,612,317.88    $41,307,194.88     2,855,107     $23,805,514,404.42
+
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+GOV = government; NP = nonprofit.
+
+
+This table presents financial, prescription-count, and operating-cost fields by ownership. Each value is an aggregate of
+submissions in the stated ownership category. The values do not adjust for differences in organization size, service mix, patient
+volume, or reporting systems.
+
+Table 1.5 Financial Data Summary by Covered Entity Ownership Based on Size of Nonprofit Entity
+                                                                                                                                                 Contract           Contract           Contract          Contract     Third-Party                         Paid 340B
+                                                                                    Drug                                     Drug                                                                                                       Other 340B
+                                    Acquisition           Drug Revenue                              Drug Revenue                                Pharmacy           Pharmacy           Pharmacy          Pharmacy         340B                             Prescriptio    Total Operating
+ Ownership       Reports                                                           Revenue                                  Revenue                                                                                                     Administrati
+                                       Cost               (Commercial)                               (Medicare)                                 Payments           Payments           Payments          Payments      Management                              ns              Costs
+                                                                                  (Medicaid)                              (Uninsured)                                                                                                   ve Expenses
+                                                                                                                                              (Commercial)        (Medicaid)         (Medicare)        (Uninsured)        Fees                            Dispensed
+                      35
+                (representing
+   LRG NP                          $1,072,649,218.16      $1,217,427,194.62      $30,303,694.16      $995,720,835.33       $48,669,655.21      $2,584,043.78         $0.00           $2,937,970.13       $11,077.32    $10,552,152.57    $12,354,478.54     107,639      $15,383,762,085.00
+                  5 hospital
+                   systems)
+
+   SML NP            18            $479,870,280.01        $351,686,731.00        $92,579,067.21      $453,348,973.25       $9,950,775.39       $8,117,752.20      $2,352,317.94      $10,412,647.29     $866,077.91    $8,060,165.31     $28,952,716.34    2,747,468      $8,421,752,319.42
+
+
+
+  State Total        53           $1,552,519,498.17      $1,569,113,925.62      $122,882,761.37     $1,449,069,808.58     $58,620,430.60      $10,701,795.98     $2,352,317.94      $13,350,617.42      $877,155.23   $18,612,317.88    $41,307,194.88     2,855,107     $23,805,514,404.42
+
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+LRG NP = large nonprofit (more than $2 billion in prior-year reported revenue); SML NP = small nonprofit.
+
+
+This table presents large- and small-nonprofit categories using the stated prior-year revenue threshold. The financial values retain
+the statewide totals for comparison. One reporting entity was government-owned for six months of the reporting year and then
+joined a nonprofit system, so it is included in the nonprofit count used for this table.
+
+
+                                                                                                                                                                                                                                                                          7
+Table 2. Financial Data Summary by Covered Entity Designation
+                                                                                                                                    Contract       Contract          Contract         Contract       Third-Party
+                                                                         Drug                                    Drug                                                                                                   Other 340B           Paid 340B
+                                Acquisition       Drug Revenue                            Drug Revenue                             Pharmacy        Pharmacy          Pharmacy        Pharmacy           340B                                                Total Operating
+ Designation       Reports                                              Revenue                                 Revenue                                                                                                Administrative       Prescriptions
+                                   Cost           (Commercial)                             (Medicare)                              Payments        Payments          Payments        Payments        Management                                                  Costs
+                                                                       (Medicaid)                             (Uninsured)                                                                                                Expenses            Dispensed
+                                                                                                                                 (Commercial)     (Medicaid)        (Medicare)      (Uninsured)          Fees
+
+     SCH              2        $10,501,391.63      $14,657,949.88      $4,234,858.92       $23,744,923.19       $32,123.79           $0.00            $0.00            $0.00           $0.00            $44,000.00       $665,132.00          1,765,068      $548,622,559.00
+
+
+
+     RRC              9        $116,474,062.19     $152,520,884.00     $8,734,832.62       $151,651,771.39     $6,649,268.95      $636,073.37        $917.80        $700,100.52      $49,179.62        $1,817,815.39     $922,107.41           54,257        $4,728,677,863.00
+
+
+
+     CAH              29       $75,890,023.74      $88,783,579.95      $3,171,956.92       $58,308,560.19      $4,039,728.32      $4,299,837.13    $419,805.46      $2,640,762.65    $172,347.56       $5,510,686.70    $2,649,078.47          438,963       $1,561,803,843.34
+
+
+
+     DSH              30      $1,349,654,020.61   $1,313,151,511.79   $106,741,112.91     $1,215,364,553.81   $47,899,309.54      $5,765,885.48   $1,931,594.68    $10,009,754.25    $655,628.05      $11,239,815.79    $37,070,877.00         596,819      $16,966,410,139.08
+
+
+
+  State Total        70       $1,552,519,498.17   $1,569,113,925.62   $122,882,761.37     $1,449,069,808.58   $58,620,430.60     $10,701,795.98   $2,352,317.94    $13,350,617.42   $877,155.23       $18,612,317.88   $41,307,194.88         2,855,107     $23,805,514,404.42
+
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+SCH = Sole Community Hospital; RRC = Rural Referral Center; CAH = Critical Access Hospital; DSH = Disproportionate Share Hospital.
+
+
+This table presents the financial, prescription-count, and operating-cost fields by federal covered-entity designation. The values
+describe submitted amounts and counts within each designation and are not adjusted for organizational or operational
+differences.
+
+                Table 3. Revenue Summary by Payer Type (by Covered Entity Ownership)
+                           Ownership                      Reports                       Commercial                             Medicaid                           Medicare                           Uninsured                               Total
+
+                              GOV                             18                  $106,389,898.84                        $45,807,710.59                        $137,961,041.66                      $5,543,279.79                       $295,701,930.88
+
+                              NP                              52                 $1,462,724,026.78                       $77,075,050.78                       $1,311,108,766.92                    $53,077,150.81                   $2,903,984,995.29
+
+                           State Total                        70                $1,569,113,925.62                      $122,882,761.37                    $1,449,069,808.58                        $58,620,430.60                  $3,199,686,926.17
+
+                Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+                GOV = government; NP = nonprofit.
+
+
+                This table summarizes reported payment amounts by payer type and ownership. The total is the sum of the four payer
+                categories shown.
+
+
+
+
+                                                                                                                                                                                                                                                               8
+Table 4. Revenue Summary by Payer Type (by Covered Entity Designation)
+        Designation               Reports             Commercial                  Medicaid                   Medicare                   Uninsured                     Total
+
+            SCH                      2              $14,657,949.88              $4,234,858.92              $23,744,923.19               $32,123.79               $42,669,855.78
+
+            RRC                      9              $152,520,884.00             $8,734,832.62             $151,651,771.39              $6,649,268.95             $319,556,756.96
+
+            CAH                      29             $88,783,579.95              $3,171,956.92              $58,308,560.19              $4,039,728.32             $154,303,825.38
+
+            DSH                      30            $1,313,151,511.79           $106,741,112.91           $1,215,364,553.81            $47,899,309.54            $2,683,156,488.05
+
+         State Total                70            $1,569,113,925.62           $122,882,761.37            $1,449,069,808.58           $58,620,430.60            $3,199,686,926.17
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+SCH = Sole Community Hospital; RRC = Rural Referral Center; CAH = Critical Access Hospital; DSH = Disproportionate Share Hospital.
+
+
+This table summarizes reported payment amounts by payer type and federal designation. It does not show the number of
+patients, reimbursement rates, or payment adequacy.
+
+Table 5. Number of Claims by Payer Type (by Covered Entity Ownership)
+         Ownership                Reports             Commercial                  Medicaid                   Medicare                   Uninsured                     Total
+
+            GOV                      18                1,257,057                   369,951                    1,435,712                   215,974                   3,278,694
+
+             NP                      52                4,586,955                  2,080,597                   7,313,902                   612,709                  14,594,163
+
+         State Total                70                 5,844,012                  2,450,548                  8,749,614                   828,683                   17,872,857
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+GOV = government; NP = nonprofit.
+
+
+This table summarizes reported claim counts by payer type and ownership. In the guidance, a claim is a distinct
+prescription fill that caused a payment to be received, regardless of payment source.
+
+
+
+
+                                                                                                                                                                                    9
+Table 6. Number of Claims by Payer Type (by Covered Entity Designation)
+        Designation               Reports             Commercial                  Medicaid                   Medicare                   Uninsured                     Total
+
+            SCH                      2                  232,569                    136,849                    585,492                     16,902                     971,812
+
+            RRC                      9                  809,278                    207,714                    1,090,281                   83,938                    2,191,211
+
+            CAH                      29                 775,902                    212,289                    846,688                     46,503                    1,881,382
+
+            DSH                      30                4,026,263                  1,893,696                   6,227,153                   681,340                  12,828,452
+
+         State Total                70                 5,844,012                  2,450,548                  8,749,614                   828,683                   17,872,857
+
+Reporting period: January 1-December 31, 2025. Units: dollars unless otherwise labeled; counts are whole numbers. Values are statewide aggregates of entity-reported fields.
+SCH = Sole Community Hospital; RRC = Rural Referral Center; CAH = Critical Access Hospital; DSH = Disproportionate Share Hospital.
+
+
+This table summarizes reported claim counts by payer type and federal designation. Claim counts are not the same as
+patient counts or the workbook field for paid 340B prescriptions dispensed.
+
+
+
+
+                                                                                                                                                                                10
+Sliding-Fee and Charity-Care Measures
+Included reports identified an aggregate 144,603 low-income patients served through a
+sliding fee scale for a prescription drug dispensed or administered under the 340B
+program. The report does not include a statewide sliding-fee percentage because the
+submitted data did not use the same reliable basis for calculating a statewide
+percentage.
+Included reports identified $491,845,149.47 in aggregate charity-care costs. Charity-care
+costs are reported separately from the calculated net program measure and are not
+deducted in that calculation. The reporting framework collects these measures but does
+not, by itself, establish a direct relationship between reported charity-care costs and
+calculated program measures.
+
+Table 7. Costs of Charity Care and Patients Served by Covered Entity Ownership
+                                     The total costs for charity care of      The number of low-income patients of the 340B
+     Ownership              #
+                                         the 340B covered entity.               covered entity served by a sliding fee scale.
+
+
+        GOV                17                  $78,241,930.47                                       33,211
+
+         NP                53                  $413,603,219.00                                     111,392
+
+     State Total           70                 $491,845,149.47                                      144,603
+Reporting period: January 1-December 31, 2025. Units: charity-care costs are dollars; patients and reports are whole-number counts.
+GOV = government; NP = nonprofit. One reporting entity was government-owned for six months of the reporting year and then
+joined a nonprofit system. For this table, it is classified as nonprofit, resulting in 17 government and 53 nonprofit reports. The
+statewide total remains 70.
+
+
+
+Table 7.5. Costs of Charity Care and Patients Served by Covered Entity Ownership
+Based on Size of Nonprofit Entity
+                                                                              The number of low-income patients of the 340B
+                                     The total costs for charity care of      covered entity who were served by a sliding fee
+     Ownership              #
+                                         the 340B covered entity.                scale for a prescription drug dispensed or
+                                                                                  administered under the 340B program.
+
+       LRG NP              35                  $266,399,897.00                                      51,152
+
+       SML NP              18                  $147,203,322.00                                      60,240
+
+      NP Total             53                 $413,603,219.00                                      111,392
+Reporting period: January 1-December 31, 2025. Units: charity-care costs are dollars; patients and reports are whole-number counts.
+LRG NP = large nonprofit; SML NP = small nonprofit. The table applies the report’s stated prior-year revenue threshold.
+
+
+
+
+                                                                                                                                11
+Data Limitations
+ •   This report summarizes information submitted under IC §16-40-6 for January 1-
+     December 31, 2025. It is limited to the statutory definitions, reporting
+     instructions, and fields provided to IDOH.
+ •   The report relies on submitted information. The supplied materials do not
+     document an independent audit or full source-transaction verification of each
+     submission.
+ •   The tables are aggregated. They do not show variation among individual covered
+     entities and should not be used to infer an entity-specific value.
+ •   Ownership and designation categories differ in organization size, patient volume,
+     service mix, and reporting systems. The tables do not adjust for those differences.
+ •   Ownership counts are table-dependent for one reporting entity that changed
+     from government ownership to nonprofit system affiliation during 2025. This
+     classification difference affects the government and nonprofit counts in Tables
+     1.5 and 7 but does not change the statewide totals.
+ •   Payer categories and claim counts reflect the reporting definitions. They do not
+     establish patient counts, reimbursement adequacy, clinical outcomes, healthcare
+     access changes, or patient-level experience.
+ •   Acquisition cost excludes labor, supplies, administrative fees, and other costs
+     beyond the drug itself under the guidance. Other expense fields have different
+     scopes and should not be treated as interchangeable with acquisition cost.
+ •   Total operating costs may reflect a cost-report period that does not align exactly
+     with the calendar year when the covered entity used a Medicare Administrative
+     Contractor cost report, as permitted by the guidance.
+ •   The tables supplied for this report do not include aggregate results for uses of
+     savings, claim percentages, sliding-fee percentages, or financial assistance
+     policies.
+ •   The data cannot, by themselves, establish causation, patient or clinical outcomes,
+     healthcare access changes, community benefit, overall program effectiveness,
+     compliance outside IC §16-40-6, stakeholder motivations, or effects beyond the
+     reported fields.
+
+
+
+
+                                                                                      12
+Appendix A: Data Dictionary
+The dictionary describes statutory and workbook fields. “Reporting entity” means a
+covered entity required to report under IC §16-40-6. Where the supplied materials do
+not establish a detail, the entry identifies the point for IDOH verification.
+                      Plain-language                                     Submitted
+    Field name                                 Source         Unit                            Includes             Excludes
+                         definition                                         by
+
+                    Legal or reported                                                                         Excluded from the
+ Covered entity                              IC 16-40-6-                Reporting
+                    name of the covered                    Text                          Entity identifier.   public aggregate
+ name                                        3(a)(1)                    entity
+                    entity.                                                                                   report.
+
+                    Indiana service
+                                                                                         Indiana service
+                    address associated       IC 16-40-6-                Reporting                             Excluded from
+ Service address                                           Address                       location as
+                    with the covered         1 and -3                   entity                                public tables.
+                                                                                         reported.
+                    entity.
+
+                    Federal 340B
+ 340B program
+                    identifier assigned to   IC 16-40-6-                Reporting        Reported             Excluded from
+ identification                                            Identifier
+                    an enrolled covered      3(a)(1)                    entity           program ID.          public tables.
+ number
+                    entity.
+
+                    Federal category                                                     SCH, RRC, CAH, or
+ Covered-entity                              IC 16-40-6-                Reporting                             Does not identify
+                    under 42 U.S.C.                        Category                      DSH in the
+ designation                                 3(a)(1)                    entity                                an entity publicly.
+                    256b(a)(4).                                                          workbook.
+
+                                                                                         GOV or NP; the
+                                                                                         report also uses
+                                                                                         LRG NP and SML
+                                                                                         NP. One entity
+                                                                                         changed
+                    Government or
+                                                                        Reporting        ownership during
+ Ownership          nonprofit category                                                                        No for-profit
+                                             Workbook      Category     entity / IDOH    2025 and may
+ category           used for the                                                                              category exists.
+                                                                        classification   appear in
+                    applicable table.
+                                                                                         different
+                                                                                         ownership
+                                                                                         categories
+                                                                                         depending on the
+                                                                                         table.
+
+                                                                                                              Labor, supplies,
+                    Amount paid for                                                                           administrative
+                    340B drugs               IC 16-40-6-                                 Direct drug          fees, shipping,
+ Aggregate                                                              Reporting
+                    dispensed or             3(a)(2);      Dollars                       acquisition          handling, TPA
+ acquisition cost                                                       entity
+                    administered to          guidance                                    amounts.             charges, and
+                    patients.                                                                                 unrelated
+                                                                                                              operating costs.
+
+                                                                                         Separately
+                    Payments received                                                    payable
+                                                                                                              Bundled payments
+ Aggregate          for 340B drugs           IC 16-40-6-                                 administered-
+                                                           Dollars by   Reporting                             not separately
+ payment amount     dispensed or             3(a)(3);                                    drug amounts
+                                                           payer        entity                                identifiable under
+ received           administered to          guidance                                    and dispensed-
+                                                                                                              the guidance.
+                    patients.                                                            drug payments
+                                                                                         under guidance.
+
+
+
+
+                                                                                                                            13
+                                                                                  Commercial payer
+                   Payment attributed                                             amounts and            Medicare,
+Commercial payer   to private or           IDOH                       Reporting   related patient        Medicaid/IHCP,
+                                                         Dollars
+amount             commercial              guidance                   entity      cost sharing           and uninsured
+                   coverage.                                                      classified to that     categories.
+                                                                                  payer.
+
+                   Payment attributed
+                   to Medicaid or the                                             Medicaid
+                                                                                                         Medicare primary
+Medicaid payer     Indiana Health          IDOH                       Reporting   reimbursement
+                                                         Dollars                                         payments for dual
+amount             Coverage Programs,      guidance                   entity      and associated
+                                                                                                         eligible patients.
+                   including Medicaid                                             cost sharing.
+                   managed care.
+
+                                                                                  Medicare Parts B,
+                                                                                  C, and D,              Medicaid-paid
+                   Payment attributed
+Medicare payer                             IDOH                       Reporting   Medigap as             cost sharing for
+                   to Medicare                           Dollars
+amount                                     guidance                   entity      described, and         dual eligible
+                   programs.
+                                                                                  associated cost        patients.
+                                                                                  sharing.
+
+                                                                                  Examples include
+                                                                                  direct cash,           Cost sharing tied
+                   Residual payer                                                 workers                to commercial,
+Uninsured payer                            IDOH                       Reporting
+                   category in the                       Dollars                  compensation,          Medicare, or
+amount                                     guidance                   entity
+                   guidance.                                                      auto claims, and       Medicaid
+                                                                                  qualifying grant       coverage.
+                                                                                  funding.
+
+                                                                                                         Third-party
+                   Amounts paid to
+Contract-                                  IC 16-40-6-                            Payments to            management and
+                   contract pharmacies                   Dollars by   Reporting
+pharmacy                                   3(a)(4);                               contract               other
+                   to dispense 340B                      payer        entity
+payments                                   guidance                               pharmacies.            administrative
+                   drugs.
+                                                                                                         expenses.
+
+                   Distinct prescription                                          Prescription
+                   fills that caused a     IC 16-40-6-                            events, whether
+                                                         Count by     Reporting
+Claims             payment to be           3(a)(5);                               or not an              Patient counts.
+                                                         payer        entity
+                   received, regardless    guidance                               insurance claim
+                   of source.                                                     was generated.
+
+                                                                                  Charity care,
+                                                                                  community
+                   How the covered                       Narrative
+                                                                                  benefits, or similar
+                   entity reports using    IC 16-40-6-   and/or       Reporting
+Uses of savings                                                                   unreimbursed or
+                   savings from 340B       3(a)(6)       dollars      entity
+                                                                                  subsidized care
+                   participation.                        [verify]
+                                                                                  described by
+                                                                                  statute.
+
+                   Payments to a non-                                             TPA and similar
+                                                                                                         Contract-
+                   covered entity, non-                                           management
+                                           IC 16-40-6-                                                   pharmacy
+Third-party 340B   contract-pharmacy                                  Reporting   payments,
+                                           3(a)(7);      Dollars                                         payments and
+management fees    organization                                       entity      including retained
+                                           guidance                                                      internal covered-
+                   managing the 340B                                              revenue described
+                                                                                                         entity costs.
+                   program.                                                       in guidance.
+
+                                                                                  Direct external        Contract-
+Other 340B         Other payments for      IC 16-40-6-                            administrative,        pharmacy fees;
+                                                                      Reporting
+administrative     administering the       3(a)(8);      Dollars                  contractual,           general fixed
+                                                                      entity
+expenses           340B program.           guidance                               shipping, and          overhead; internal
+                                                                                  logistics costs        salaries unless
+
+                                                                                                                      14
+                                                                                      described in          dedicated as
+                                                                                      guidance.             described.
+
+                     Workbook field
+                     described as
+Paid 340B            prescription drugs        IC 16-40-6-                            Paid prescription-
+                                                                          Reporting                         Claims and unique
+prescriptions        dispensed or              3(a)(9);      Count                    drug events as
+                                                                          entity                            patients.
+dispensed            administered for          workbook                               reported.
+                     which a payment
+                     was reported.
+
+                     Share of the entity’s
+Percentage of                                                                         Numerator and
+                     claims for drugs          IC 16-40-6-                Reporting
+claims involving                                             Percentage               denominator used
+                     obtained under            3(a)(10)                   entity
+340B drugs                                                                            by entity [verify].
+                     340B.
+
+                     Number of low-
+Low-income           income patients
+                                               IC 16-40-6-                            Patients meeting
+patients served      served through a                        Patient      Reporting
+                                               3(a)(11);                              the entity’s
+through sliding      sliding fee scale for a                 count        entity
+                                               guidance                               reporting criteria.
+fee scale            340B prescription
+                     drug.
+
+                     Percentage of total
+Percentage served    patient population        IC 16-40-6-
+                                                                          Reporting   Entity-reported
+through sliding      served through the        3(a)(11);     Percentage
+                                                                          entity      percentage.
+fee scale            described sliding fee     guidance
+                     scale.
+
+                                                                                      Cost total
+                     Total operating costs     IC 16-40-6-                            consistent with
+Total operating                                                           Reporting                         Not limited to
+                     for the reporting         3(a)(12);     Dollars                  the MAC cost
+costs                                                                     entity                            340B costs.
+                     year.                     guidance                               report when
+                                                                                      applicable.
+
+                                                                                      Cost total
+                     Total charity-care        IC 16-40-6-                            consistent with
+Total charity-care                                                        Reporting
+                     costs for the             3(a)(13);     Dollars                  the MAC cost
+costs                                                                     entity
+                     reporting year.           guidance                               report when
+                                                                                      applicable.
+
+                                                                                                            Not reproduced
+                     Copy of the entity’s
+Financial                                      IC 16-40-6-                Reporting                         because
+                     policy for the                          Document                 Entity policy.
+assistance policy                              3(a)(14)                   entity                            submissions are
+                     reporting year.
+                                                                                                            confidential.
+
+
+
+
+                                                                                                                           15
+

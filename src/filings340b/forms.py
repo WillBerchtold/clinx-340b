@@ -26,6 +26,11 @@ no figure for any single hospital. Its totals, its two tables of drugs (each row
 figures added across the hospitals) and its sentences that state a figure are rows. Each
 hospital's own description of how it uses the program is text, listed as an attachment.
 
+Indiana is a fifth kind, and close to Idaho's: the Department of Health publishes one report
+that adds together what hospitals filed, and names none of them. It prints nine tables, and
+gives some statewide figures again in sentences. The whole report is one record; every cell of
+every table is a row, and so is every statewide figure in the sentences of its findings.
+
 Minnesota's earlier report (2023 data) prints different tables from the later one: Appendix
 Table 5 (one row per named entity, with three figures and a text cell) and Appendix Table 6
 (five groupings by five payer columns). They are added to the Minnesota form beside Tables 6.1
@@ -49,6 +54,7 @@ VT_FORM = "vt-gmcb-340b-financial"
 MN_FORM = "mn-mdh-340b-report"
 ID_FORM = "id-sco-340b-report"
 ME_FORM = "me-mhdo-340b-report"
+IN_FORM = "in-idoh-340b-report"
 OH_FORM = "oh-odh-340b-report"
 
 # What a record is. A filing is an entity's own report; the others are rows the
@@ -319,6 +325,147 @@ def me_unit(schedule: str, line: str) -> str | None:
     return None
 
 
+# Indiana: the nine tables of the Department of Health's report. The row and column keys are
+# assigned by this dataset; the table numbers are the report's own (``table_1_5`` is Table 1.5).
+IN_TOTAL = "total"
+IN_REPORTS = "reports"
+IN_PAYERS: tuple[tuple[str, str], ...] = (
+    ("commercial", "Commercial"),
+    ("medicaid", "Medicaid"),
+    ("medicare", "Medicare"),
+    ("uninsured", "Uninsured"),
+)
+IN_OWNERSHIP: tuple[tuple[str, str], ...] = (
+    ("gov", "GOV"),
+    ("np", "NP"),
+    (IN_TOTAL, "State Total"),
+)
+IN_SIZE: tuple[tuple[str, str], ...] = (
+    ("lrg_np", "LRG NP"),
+    ("sml_np", "SML NP"),
+    (IN_TOTAL, "State Total"),
+)
+IN_DESIGNATION: tuple[tuple[str, str], ...] = (
+    ("sch", "SCH"),
+    ("rrc", "RRC"),
+    ("cah", "CAH"),
+    ("dsh", "DSH"),
+    (IN_TOTAL, "State Total"),
+)
+# (figure key, column heading, unit), in printed order.
+IN_FINANCIAL: tuple[tuple[str, str, str], ...] = (
+    (IN_REPORTS, "Reports", COUNT),
+    ("acquisition_cost", "Acquisition Cost", USD),
+    *((f"payments_{key}", f"Drug Revenue ({label})", USD) for key, label in IN_PAYERS),
+    *(
+        (f"contract_pharmacy_{key}", f"Contract Pharmacy Payments ({label})", USD)
+        for key, label in IN_PAYERS
+    ),
+    ("management_fees", "Third-Party 340B Management Fees", USD),
+    ("other_admin", "Other 340B Administrative Expenses", USD),
+    ("prescriptions", "Paid 340B Prescriptions Dispensed", COUNT),
+    ("operating_costs", "Total Operating Costs", USD),
+)
+IN_ALL_PAYERS = "all_payers"
+
+
+def _in_by_payer(figure: str, unit: str) -> tuple[tuple[str, str, str], ...]:
+    """Return the columns of a table by payer: the reports, four payers and their total."""
+    return (
+        (IN_REPORTS, "Reports", COUNT),
+        *((f"{figure}_{key}", label, unit) for key, label in IN_PAYERS),
+        (f"{figure}_{IN_ALL_PAYERS}", "Total", unit),
+    )
+
+
+IN_PAYMENTS = _in_by_payer("payments", USD)
+IN_CLAIMS = _in_by_payer("claims", COUNT)
+_IN_CHARITY = "The total costs for charity care of the 340B covered entity."
+IN_TABLE7: tuple[tuple[str, str, str], ...] = (
+    (IN_REPORTS, "#", COUNT),
+    ("charity_care_costs", _IN_CHARITY, USD),
+    (
+        "sliding_fee_patients",
+        "The number of low-income patients of the 340B covered entity served by a sliding fee "
+        "scale.",
+        COUNT,
+    ),
+)
+IN_TABLE7_5: tuple[tuple[str, str, str], ...] = (
+    (IN_REPORTS, "#", COUNT),
+    ("charity_care_costs", _IN_CHARITY, USD),
+    (
+        "sliding_fee_patients",
+        "The number of low-income patients of the 340B covered entity who were served by a "
+        "sliding fee scale for a prescription drug dispensed or administered under the 340B "
+        "program.",
+        COUNT,
+    ),
+)
+# (schedule key, rows, columns, page), in printed order.
+IN_TABLES: tuple[
+    tuple[str, tuple[tuple[str, str], ...], tuple[tuple[str, str, str], ...], int], ...
+] = (
+    ("table_1", IN_OWNERSHIP, IN_FINANCIAL, 7),
+    ("table_1_5", IN_SIZE, IN_FINANCIAL, 7),
+    ("table_2", IN_DESIGNATION, IN_FINANCIAL, 8),
+    ("table_3", IN_OWNERSHIP, IN_PAYMENTS, 8),
+    ("table_4", IN_DESIGNATION, IN_PAYMENTS, 9),
+    ("table_5", IN_OWNERSHIP, IN_CLAIMS, 9),
+    ("table_6", IN_DESIGNATION, IN_CLAIMS, 10),
+    ("table_7", IN_OWNERSHIP, IN_TABLE7, 11),
+    ("table_7_5", (*IN_SIZE[:2], (IN_TOTAL, "NP Total")), IN_TABLE7_5, 11),
+)
+# One printed cell, "35 (representing 5 hospital systems)", is two rows: the number of reports
+# and the number of hospital systems they represent.
+IN_SYSTEMS_SCHEDULE = "table_1_5"
+IN_SYSTEMS_LINE = "lrg_np_systems"
+# The statewide figures the report's sentences give: (line key, the words printed beside the
+# figure, unit), in printed order. Pages 6 and 11.
+IN_STATEWIDE_SCHEDULE = "statewide"
+IN_STATEWIDE: tuple[tuple[str, str, str], ...] = (
+    ("acquisition_cost", "in acquisition cost", USD),
+    ("payments_all_payers", "in payments received across the four payer categories", USD),
+    ("contract_pharmacy_payments", "in contract-pharmacy payments", USD),
+    ("management_fees", "in third-party 340B management fees", USD),
+    ("other_admin", "in other 340B administrative expenses", USD),
+    ("prescriptions", "paid 340B prescriptions dispensed", COUNT),
+    ("operating_costs", "in total operating costs", USD),
+    ("claims_all_payers", "claims", COUNT),
+    ("payments_commercial", "Commercial payments account for", USD),
+    ("payments_medicaid", "Medicaid,", USD),
+    ("payments_medicare", "Medicare,", USD),
+    ("payments_uninsured", "and uninsured,", USD),
+    ("claims_commercial", "commercial", COUNT),
+    ("claims_medicaid", "Medicaid", COUNT),
+    ("claims_medicare", "Medicare", COUNT),
+    ("claims_uninsured", "uninsured", COUNT),
+    ("sliding_fee_patients", "low-income patients served through a sliding fee scale", COUNT),
+    ("charity_care_costs", "in aggregate charity-care costs", USD),
+)
+IN_NOTE_SCHEDULE = "page_note"
+# Every printed cell that is a row: (schedule, line, row label, column heading, unit, page).
+IN_CELLS: tuple[tuple[str, str, str, str, str, int], ...] = tuple(
+    cell
+    for schedule, rows, columns, page in IN_TABLES
+    for row, label in rows
+    for figure, heading, unit in columns
+    for cell in (
+        (schedule, f"{row}_{figure}", label, heading, unit, page),
+        *(
+            ((schedule, IN_SYSTEMS_LINE, label, heading, COUNT, page),)
+            if (schedule, row, figure) == (IN_SYSTEMS_SCHEDULE, "lrg_np", IN_REPORTS)
+            else ()
+        ),
+    )
+)
+IN_LINES: dict[tuple[str, str], str] = {
+    **{(schedule, line): unit for schedule, line, _, _, unit, _ in IN_CELLS},
+    **{(IN_STATEWIDE_SCHEDULE, line): unit for line, _, unit in IN_STATEWIDE},
+}
+IN_SCHEDULES = frozenset({schedule for schedule, _ in IN_LINES} | {IN_NOTE_SCHEDULE})
+
+
 # Ohio: the payer columns of the template's tables, in template order (line key, heading).
 OH_PAYERS: tuple[tuple[str, str], ...] = (
     ("commercial", "Commercial Insurance/Private Insurance"),
@@ -478,6 +625,12 @@ def mn_entity_type(printed_type: str, record_kind: str) -> str:
     return "hospital" if "hospital" in printed_type.casefold() else "other"
 
 
+# The schedule key of the text a form's pages print around the figures.
+NOTE_SCHEDULES = frozenset(
+    {VT_NOTE_SCHEDULE, MN_NOTE_SCHEDULE, ID_NOTE_SCHEDULE, ME_NOTE_SCHEDULE, IN_NOTE_SCHEDULE}
+)
+
+
 class UnknownFormError(ValueError):
     """A filing names a form the dataset does not know."""
 
@@ -486,8 +639,8 @@ def _assigned_unit(key: str, schedule: str, line: str) -> str | None:
     """Return a row's unit on a form whose keys this dataset assigns, or ``None`` if unknown."""
     if key == MN_FORM:
         return MN_LINES.get((schedule, line))
-    if key == ID_FORM:
-        return ID_LINES.get((schedule, line))
+    if key in (ID_FORM, IN_FORM):
+        return (ID_LINES if key == ID_FORM else IN_LINES).get((schedule, line))
     if key == ME_FORM:
         return me_unit(schedule, line)
     if key == OH_FORM:
@@ -523,7 +676,7 @@ class Form:
         """Say whether a schedule and line key can appear in a transcription on this form."""
         if self.key == RI_FORM:
             return schedule in self.schedules
-        if schedule in (VT_NOTE_SCHEDULE, MN_NOTE_SCHEDULE, ID_NOTE_SCHEDULE, ME_NOTE_SCHEDULE):
+        if schedule in NOTE_SCHEDULES:
             return line.startswith("note_")
         return _assigned_unit(self.key, schedule, line) is not None
 
@@ -546,6 +699,12 @@ FORMS: dict[str, Form] = {
     ME_FORM: Form(
         ME_FORM,
         ME_SCHEDULES,
+        has_spending_categories=False,
+        record_kinds=(KIND_STATE_TOTALS,),
+    ),
+    IN_FORM: Form(
+        IN_FORM,
+        IN_SCHEDULES,
         has_spending_categories=False,
         record_kinds=(KIND_STATE_TOTALS,),
     ),

@@ -10,7 +10,15 @@ from pathlib import Path
 
 import pytest
 
-from filings340b.forms import ID_CELLS, ID_PAYER_TABLES, ID_PAYERS, ID_SAVINGS_USES
+from filings340b.forms import (
+    ID_CELLS,
+    ID_PAYER_TABLES,
+    ID_PAYERS,
+    ID_SAVINGS_USES,
+    IN_CELLS,
+    IN_STATEWIDE,
+    IN_TABLES,
+)
 
 HEADER = (
     "schedule,line,row_kind,label_as_filed,name_as_filed,description_as_filed,"
@@ -458,6 +466,58 @@ def _id_rows() -> list[dict[str, str]]:
     return rows
 
 
+def _write_state_report(
+    root: Path,
+    rows: list[dict[str, str]],
+    meta: str,
+    edits: tuple[str, str] | None,
+    notes: str,
+) -> Path:
+    """Write a made-up repository of one statewide report whose rows are all on page 2."""
+    sources = root / "sources" / "zd" / "2025"
+    (sources / "text").mkdir(parents=True, exist_ok=True)
+    pdf = b"%PDF-made-up statewide report\n"
+    (sources / "report.pdf").write_bytes(pdf)
+    (sources / "manifest.csv").write_text(
+        "file_name,source_url,retrieved_at,sha256,size_bytes,page_count,scanned\n"
+        f"report.pdf,https://example.invalid/report.pdf,2026-01-01T00:00:00Z,"
+        f"{hashlib.sha256(pdf).hexdigest()},{len(pdf)},2,false\n",
+        encoding="utf-8",
+    )
+    printed = [
+        f"{r['label_as_filed']} {r.get('amount_as_filed', '')} {r.get('answer_as_filed', '')}"
+        for r in rows
+    ]
+    (sources / "text" / "report.txt").write_text(
+        "Cover\n\f" + "\n".join(printed) + "\n\f", encoding="utf-8"
+    )
+    handle = io.StringIO()
+    writer = csv.DictWriter(handle, fieldnames=HEADER.split(","), restval="", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows({**r, "row_kind": r.get("row_kind", "detail")} for r in rows)
+    body = handle.getvalue().replace(",2,,\n", ",2,text_and_image,\n")
+    if edits:
+        old, new = edits
+        assert old in body, old
+        body = body.replace(old, new)
+    folder = root / "transcriptions" / "zd" / "2025"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "zd-2025-statewide.meta.toml").write_text(meta, encoding="utf-8")
+    (folder / "zd-2025-statewide.csv").write_text(body, encoding="utf-8")
+    reference = root / "reference"
+    reference.mkdir(exist_ok=True)
+    (reference / "vendors.csv").write_text(
+        "normalized_name,vendor_type,alias_as_filed\n", encoding="utf-8"
+    )
+    (reference / "categories.csv").write_text(
+        "filing_id,schedule,line,category\n", encoding="utf-8"
+    )
+    (reference / "discrepancy_notes.csv").write_text(
+        "filing_id,rule,note\n" + notes, encoding="utf-8"
+    )
+    return root
+
+
 @pytest.fixture
 def make_id_repo(tmp_path: Path) -> Maker:
     """Return a function that writes a made-up Idaho-style repository.
@@ -468,50 +528,110 @@ def make_id_repo(tmp_path: Path) -> Maker:
     """
 
     def make(edits: tuple[str, str] | None = None, notes: str = "") -> Path:
-        sources = tmp_path / "sources" / "zd" / "2025"
-        (sources / "text").mkdir(parents=True, exist_ok=True)
-        pdf = b"%PDF-made-up statewide report\n"
-        (sources / "report.pdf").write_bytes(pdf)
-        (sources / "manifest.csv").write_text(
-            "file_name,source_url,retrieved_at,sha256,size_bytes,page_count,scanned\n"
-            f"report.pdf,https://example.invalid/report.pdf,2026-01-01T00:00:00Z,"
-            f"{hashlib.sha256(pdf).hexdigest()},{len(pdf)},2,false\n",
-            encoding="utf-8",
-        )
-        rows = _id_rows()
-        printed = [
-            f"{r['label_as_filed']} {r.get('amount_as_filed', '')} {r.get('answer_as_filed', '')}"
-            for r in rows
-        ]
-        (sources / "text" / "report.txt").write_text(
-            "Cover\n\f" + "\n".join(printed) + "\n\f", encoding="utf-8"
-        )
-        handle = io.StringIO()
-        writer = csv.DictWriter(
-            handle, fieldnames=HEADER.split(","), restval="", lineterminator="\n"
-        )
-        writer.writeheader()
-        writer.writerows({**r, "row_kind": r.get("row_kind", "detail")} for r in rows)
-        body = handle.getvalue().replace(",2,,\n", ",2,text_and_image,\n")
-        if edits:
-            old, new = edits
-            assert old in body, old
-            body = body.replace(old, new)
-        folder = tmp_path / "transcriptions" / "zd" / "2025"
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "zd-2025-statewide.meta.toml").write_text(ID_META, encoding="utf-8")
-        (folder / "zd-2025-statewide.csv").write_text(body, encoding="utf-8")
-        reference = tmp_path / "reference"
-        reference.mkdir(exist_ok=True)
-        (reference / "vendors.csv").write_text(
-            "normalized_name,vendor_type,alias_as_filed\n", encoding="utf-8"
-        )
-        (reference / "categories.csv").write_text(
-            "filing_id,schedule,line,category\n", encoding="utf-8"
-        )
-        (reference / "discrepancy_notes.csv").write_text(
-            "filing_id,rule,note\n" + notes, encoding="utf-8"
-        )
-        return tmp_path
+        return _write_state_report(tmp_path, _id_rows(), ID_META, edits, notes)
+
+    return make
+
+
+# --- A made-up Indiana-style statewide report -----------------------------------
+# Every table's rows are whole-number shares of a total, so every sum holds.
+IN_ROW_SHARES = {
+    "gov": 40,
+    "np": 60,
+    "lrg_np": 70,
+    "sml_np": 30,
+    "sch": 10,
+    "rrc": 20,
+    "cah": 30,
+    "dsh": 40,
+    "total": 100,
+}
+IN_MADE_UP_TOTALS = {
+    "reports": 100,
+    "acquisition_cost": 10_000_000,
+    "payments_commercial": 8_000_000,
+    "payments_medicaid": 2_000_000,
+    "payments_medicare": 9_000_000,
+    "payments_uninsured": 1_000_000,
+    "payments_all_payers": 20_000_000,
+    "contract_pharmacy_commercial": 400_000,
+    "contract_pharmacy_medicaid": 100_000,
+    "contract_pharmacy_medicare": 300_000,
+    "contract_pharmacy_uninsured": 200_000,
+    "management_fees": 500_000,
+    "other_admin": 600_000,
+    "prescriptions": 70_000,
+    "operating_costs": 90_000_000,
+    "claims_commercial": 30_000,
+    "claims_medicaid": 20_000,
+    "claims_medicare": 40_000,
+    "claims_uninsured": 10_000,
+    "claims_all_payers": 100_000,
+    "charity_care_costs": 3_000_000,
+    "sliding_fee_patients": 5_000,
+    "contract_pharmacy_payments": 1_000_000,
+}
+IN_SYSTEMS = "2"
+IN_NOTES = ("Made-up report of 100 reports.",)
+IN_META = ID_META.replace("id-sco-340b-report", "in-idoh-340b-report")
+
+
+def _in_values() -> dict[tuple[str, str], str]:
+    """Return {(schedule, line): the figure as printed} for the made-up report."""
+    values = {("table_1_5", "lrg_np_systems"): IN_SYSTEMS}
+
+    def printed(amount: int, unit: str) -> str:
+        return f"${amount:,}.00" if unit == "usd" else f"{amount:,}"
+
+    for schedule, rows, columns, _ in IN_TABLES:
+        for figure, _, unit in columns:
+            # Table 7.5 divides the nonprofit row of Table 7, not the state's total.
+            whole = IN_MADE_UP_TOTALS[figure]
+            whole = whole * IN_ROW_SHARES["np"] // 100 if schedule == "table_7_5" else whole
+            for key, _ in rows:
+                amount = whole * IN_ROW_SHARES[key] // 100
+                values[(schedule, f"{key}_{figure}")] = printed(amount, unit)
+    for line, _, unit in IN_STATEWIDE:
+        values[("statewide", line)] = printed(IN_MADE_UP_TOTALS[line], unit)
+    return values
+
+
+def _in_rows() -> list[dict[str, str]]:
+    values = _in_values()
+    rows = [
+        {
+            "schedule": schedule,
+            "line": line,
+            "row_kind": "total" if line.startswith("total_") else "detail",
+            "label_as_filed": label,
+            "description_as_filed": heading,
+            "amount_as_filed": values[(schedule, line)],
+            "page": "2",
+        }
+        for schedule, line, label, heading, _, _ in IN_CELLS
+    ]
+    rows += [
+        {
+            "schedule": "statewide",
+            "line": line,
+            "label_as_filed": words,
+            "amount_as_filed": values[("statewide", line)],
+            "page": "2",
+        }
+        for line, words, _ in IN_STATEWIDE
+    ]
+    rows += [
+        {"schedule": "page_note", "line": f"note_{n}", "label_as_filed": text, "page": "2"}
+        for n, text in enumerate(IN_NOTES, start=1)
+    ]
+    return rows
+
+
+@pytest.fixture
+def make_in_repo(tmp_path: Path) -> Maker:
+    """Return a function that writes a made-up Indiana-style repository, as ``make_id_repo``."""
+
+    def make(edits: tuple[str, str] | None = None, notes: str = "") -> Path:
+        return _write_state_report(tmp_path, _in_rows(), IN_META, edits, notes)
 
     return make

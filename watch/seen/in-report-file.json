@@ -1,0 +1,11 @@
+{
+ "address": "https://www.in.gov/health/cshcr/files/IDOH%20340B%20Report%20FINAL%2011-15-26.pdf",
+ "how": "file",
+ "key": "in-report-file",
+ "seen": {
+  "bytes": 424495,
+  "sha256": "b0a388d012fbcbc7e0c95ac42e2ccf84989c5df8c6b7a5585045191ed19eba22"
+ },
+ "state": "Indiana",
+ "what": "the 2025 annual 340B report"
+}
