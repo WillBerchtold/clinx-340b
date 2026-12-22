@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import dataclasses
 import io
 import json
 import re
@@ -16,11 +17,14 @@ from filings340b.build import build_outputs
 from filings340b.errors import DataError
 from filings340b.load import load_filings
 from filings340b.model import Row, RowKind, Verification
+from filings340b.money import parse_workbook_amount
 from filings340b.smallcounts import (
     BESIDE_SMALL,
     FEWER_THAN,
     SMALL_HIGHEST,
     SMALL_LOWEST,
+    count_of,
+    is_small,
     withheld_rows,
 )
 
@@ -55,6 +59,11 @@ def row(
     )
 
 
+def fraction(line: str, text: str, kind: RowKind = RowKind.DETAIL) -> Row:
+    """Return a workbook row whose cell stores a count that may not be whole."""
+    return dataclasses.replace(row(line, None, kind), claims_as_filed=text)
+
+
 def keys(result: dict[tuple[str, str, str], str]) -> dict[str, str]:
     return {line: reason for (_, _, line), reason in result.items()}
 
@@ -68,6 +77,34 @@ def test_counts_one_to_five_are_withheld_and_others_are_not() -> None:
     rows = [row(str(n), n) for n in (0, 1, 2, 3, 4, 5, 6, 7, 100)] + [row("blank", None)]
     # Counts 1, 2, 3, 4, 5 sum to 15, between k and 5k, so no neighbour is added.
     assert keys(withheld_rows(rows)) == {str(n): FEWER_THAN for n in (1, 2, 3, 4, 5)}
+
+
+@pytest.mark.parametrize("text", ["0.01", "0.5", "1.5", "4.999", "5.5", "5.99999"])
+def test_a_fraction_above_zero_and_below_six_is_small(text: str) -> None:
+    assert is_small(Decimal(text))
+    assert count_of(fraction("1", text)) == Decimal(text)
+
+
+@pytest.mark.parametrize("text", ["0", "0.0", "-1.5", "6", "6.0", "6.01", "1954.77"])
+def test_other_values_are_not_small(text: str) -> None:
+    assert not is_small(Decimal(text))
+
+
+def test_a_fraction_is_withheld_and_guarded_like_a_whole_count() -> None:
+    rows = [fraction("a", "2.5"), fraction("b", "8.25"), fraction("c", "20.5"), row("d", 40)]
+    rows.append(fraction("total", "71.25", RowKind.TOTAL))
+    assert keys(withheld_rows(rows, lenient=True)) == {"a": FEWER_THAN, "b": BESIDE_SMALL}
+    # With no row of six or more beside it, the printed total is withheld instead.
+    rows = [fraction("a", "2.5"), row("b", 0), fraction("total", "2.5", RowKind.TOTAL)]
+    assert keys(withheld_rows(rows, lenient=True)) == {"a": FEWER_THAN, "total": FEWER_THAN}
+    rows = [fraction("a", "5.5"), fraction("b", "0.75"), fraction("total", "6.25", RowKind.TOTAL)]
+    assert keys(withheld_rows(rows, lenient=True)) == {"a": FEWER_THAN, "b": FEWER_THAN}
+
+
+def test_a_cell_in_words_has_no_count() -> None:
+    assert count_of(fraction("1", "N/A")) is None
+    assert count_of(row("1", None)) is None
+    assert withheld_rows([fraction("1", "N/A"), row("2", 9)], lenient=True) == {}
 
 
 def test_a_group_with_no_small_row_is_untouched() -> None:
@@ -215,13 +252,11 @@ def _items(built: dict[str, bytes]) -> list[dict[str, str]]:
 def test_no_published_row_has_a_claim_count_of_one_to_five(built: dict[str, bytes]) -> None:
     for item in _items(built):
         for column in ("claims", "claims_as_filed"):
-            text = item[column].replace(",", "")
-            if text.isdigit():
-                assert not SMALL_LOWEST <= int(text) <= SMALL_HIGHEST
+            assert not is_small(parse_workbook_amount(item[column])), item
     document = json.loads(built["340b-state-filings.json"])
     for item in document["line_items"]:
-        if item["claims"]:
-            assert not SMALL_LOWEST <= int(item["claims"]) <= SMALL_HIGHEST
+        for column in ("claims", "claims_as_filed"):
+            assert not is_small(parse_workbook_amount(item[column])), item
 
 
 def test_exactly_the_small_schedule_g_rows_are_marked_and_the_guard_adds_none(

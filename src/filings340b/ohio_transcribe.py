@@ -36,7 +36,9 @@ from filings340b.forms import (
 )
 from filings340b.masking import mask
 from filings340b.model import Verification
+from filings340b.money import parse_workbook_amount
 from filings340b.ohio_template import CONTACT_MARKER, Layout, OhioLine, map_sheet, template_sheet
+from filings340b.smallcounts import is_small
 from filings340b.workbook import Workbook, read_workbook, row_number
 
 FORM_REVISION = (
@@ -179,8 +181,8 @@ def _small_blocks(cells: dict[str, str], mapped: set[str]) -> set[str]:
 
     The earlier layout of the template lists each contract pharmacy in a block of rows (a name,
     then acquisition cost, payments, prescriptions, 340B prescriptions and a percentage). Those
-    cells are not lines of the form. When a block holds a prescription count of 1 to 5, every
-    count and percentage cell of the block is returned so the cells file can withhold them.
+    cells are not lines of the form. When a block holds a prescription count above 0 and below 6,
+    every count and percentage cell of the block is returned so the cells file can withhold them.
     """
     blocks: dict[int, list[int]] = {}
     current = 0
@@ -210,7 +212,7 @@ def _small_blocks(cells: dict[str, str], mapped: set[str]) -> set[str]:
         counts = [
             cells[ref] for ref in found if labels[row_number(ref)].startswith("total number of")
         ]
-        if any(_is_small(value) for value in counts):
+        if any(_shows_small(value) for value in counts):
             out.update(found)
     return out
 
@@ -219,8 +221,8 @@ def _is_number(text: str) -> bool:
     return re.fullmatch(r"-?\d+(\.\d+)?(E-?\d+)?", text.strip()) is not None
 
 
-def _is_small(text: str) -> bool:
-    return re.fullmatch(r"[1-5](\.0+)?", text.strip()) is not None
+def _shows_small(text: str) -> bool:
+    return is_small(parse_workbook_amount(text))
 
 
 def _contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:

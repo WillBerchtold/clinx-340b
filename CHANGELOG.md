@@ -2,7 +2,34 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.9.3 (not tagged yet)
+## 0.9.4 (not tagged yet)
+
+Corrects the words of 27 Ohio 2025 differences, and withholds six cells of one Ohio 2025 filing under the small-count rule. No other filing, line item, entity, measure, note or law row changes, and no published figure has a new value.
+
+### Corrected (Ohio 2025, differences)
+
+- 25 notes on seven filings said "The Indeterminate cell is not part of the total." In those rows the five payer cells and the Indeterminate cell together equal the Total, so the Total includes it. Each note now gives that row's figure: "The Indeterminate cell holds 213,223.90, and this Total cell includes it." The rows are the contract pharmacy tables' `rows=total` rules:
+  - `oh-2025-cah361302`, `oh-2025-ch0537630`, `oh-2025-ch058470`, `oh-2025-chc08753` and `oh-2025-chc12886`: `contract_acquisition_cost`, `contract_payments_received`, `contract_rx_all` and `contract_rx_340b`.
+  - `oh-2025-chc11332`: `contract_acquisition_cost`, `contract_payments_received` and `contract_rx_all`.
+  - `oh-2025-ch0516380`: `contract_acquisition_cost` and `contract_payments_received`.
+- The same 25 rows, and two of `oh-2025-ch059880`, had "(the Indeterminate column is not part of the total)" in `description`. It now reads "(the template's Total leaves out the Indeterminate column)". The two notes of `oh-2025-ch059880` are unchanged: its Indeterminate cells hold 0.
+- `expected`, `filed` and `difference` are the same in all 27 rows.
+- The note's words now follow from the cells (`src/filings340b/ohio.py`), and a test compares every Ohio note with them.
+
+### Corrected (small counts)
+
+- The rule that a claim count of 1 to 5 is not republished tested whole numbers, and a workbook cell can store a fraction. It now covers any value above 0 and below 6. In the whole dataset this newly withholds cells of one filing, `oh-2025-ch053086`, in its administered drugs table:
+  - `administered_rx_all` / `uninsured` (H39) and `administered_rx_340b` / `uninsured` (H40), as `fewer_than_6`;
+  - `administered_rx_all` / `medicare` (E39) and `administered_rx_340b` / `medicare` (E40), as `beside_small`, so that the first two cannot be worked out from the printed totals;
+  - `administered_rx_pct` / `medicare` (E41) and `administered_rx_pct` / `uninsured` (H41), as `reveals_small`.
+- The same six cells are withheld in the filing's transcription, its second read and its cells file.
+
+### Changed (0.9.4)
+
+- `METHODS.md`, section 4 (Ohio's rules) and section 9 (the rule covers fractions; Ohio's counts of withheld cells). `DATA_DICTIONARY.md`, `claims_withheld` and Ohio's keys.
+- `dataset_version` in both JSON files is 0.9.4.
+
+## 0.9.3 (tagged `v0.9.3`, 17 December 2026)
 
 Corrects six sentences in five state law rows whose dates have passed, moves one address, and adds a monthly check of every law's text. No law's text changed: every law was compared with its saved text on 17 December 2026 (65 by a program and found word for word the same, 3 whose page changed around the same law text, 1 at its new address, and 8 by a person in a browser). No filing, entity, line item or discrepancy changes.
 

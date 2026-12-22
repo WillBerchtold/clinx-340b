@@ -7,6 +7,7 @@ and pass with it or without it.
 from __future__ import annotations
 
 import csv
+import dataclasses
 import io
 import shutil
 from pathlib import Path
@@ -18,15 +19,18 @@ from filings340b.build import build_outputs
 from filings340b.errors import DataError
 from filings340b.imageread import Difference, compare, image_read_file, read_image_read
 from filings340b.load import load_filings
+from filings340b.money import parse_workbook_amount
 from filings340b.seal import seal
 from filings340b.sealing import (
     PRIVATE_FILE,
+    Held,
+    _held_count,
     describe_run,
     read_private,
     withheld_for,
     write_private,
 )
-from filings340b.smallcounts import SMALL_HIGHEST, SMALL_LOWEST
+from filings340b.smallcounts import BESIDE_SMALL, FEWER_THAN, is_small
 from filings340b.textcheck import check_filing, text_file_for
 from filings340b.tieout import checks
 
@@ -35,15 +39,14 @@ CLAIM_COLUMNS = ("claims", "claims_as_filed")
 
 
 def small_claim_cells(root: Path) -> list[str]:
-    """Name every cell under the table folders that shows a claim count of 1 to 5."""
+    """Name every cell under the table folders that shows a claim count above 0 and below 6."""
     found: list[str] = []
     for folder in ("transcriptions", "verification", "data"):
         for path in sorted((root / folder).rglob("*.csv")):
             with path.open(newline="", encoding="utf-8") as handle:
                 for number, record in enumerate(csv.DictReader(handle), start=2):
                     for column in CLAIM_COLUMNS:
-                        text = (record.get(column) or "").replace(",", "").strip()
-                        if text.isdigit() and SMALL_LOWEST <= int(text) <= SMALL_HIGHEST:
+                        if is_small(parse_workbook_amount(record.get(column) or "")):
                             found.append(f"{path.relative_to(root)} row {number} {column}")
     return found
 
@@ -61,9 +64,10 @@ def test_the_guard_finds_a_small_count_in_a_made_up_file(tmp_path: Path) -> None
     (tmp_path / "data" / "line_items.csv").write_text("claims,claims_as_filed\n7,4\n,\n", "utf-8")
     (tmp_path / "transcriptions").mkdir()
     (tmp_path / "verification").mkdir()
-    (tmp_path / "verification" / "x.csv").write_text("claims\n5\n", "utf-8")
+    (tmp_path / "verification" / "x.csv").write_text("claims\n5\n0.5\n6.5\n", "utf-8")
     assert small_claim_cells(tmp_path) == [
         "verification/x.csv row 2 claims",
+        "verification/x.csv row 3 claims",
         "data/line_items.csv row 2 claims_as_filed",
     ]
 
@@ -282,6 +286,29 @@ def test_a_private_count_of_five_or_less_stops_a_beside_small_row(sealed: Path) 
     _change_private(sealed, "zz-2025-example,G,2,96,96\n", "zz-2025-example,G,2,5,96\n")
     with pytest.raises(DataError, match="schedule G line 2: the private count is small"):
         load_filings(sealed)
+
+
+@pytest.mark.parametrize(
+    ("reason", "text", "whole"),
+    [(FEWER_THAN, "4", 4), (FEWER_THAN, "1.5", None), (BESIDE_SMALL, "7.5", None)],
+)
+def test_a_workbook_may_hold_a_fraction_as_its_private_count(
+    sealed: Path, reason: str, text: str, whole: int | None
+) -> None:
+    row = dataclasses.replace(load_filings(sealed)[0].rows[0], claims_withheld=reason)
+    assert _held_count("zz", row, Held(text, text), workbook=True) == whole
+
+
+@pytest.mark.parametrize(
+    ("reason", "text"),
+    [(FEWER_THAN, "6.5"), (FEWER_THAN, "0"), (FEWER_THAN, "words"), (BESIDE_SMALL, "5.5")],
+)
+def test_a_workbooks_private_count_must_match_its_mark(
+    sealed: Path, reason: str, text: str
+) -> None:
+    row = dataclasses.replace(load_filings(sealed)[0].rows[0], claims_withheld=reason)
+    with pytest.raises(DataError, match="the private count is"):
+        _held_count("zz", row, Held(text, text), workbook=True)
 
 
 def test_a_mark_the_rule_does_not_give_stops_the_build(sealed: Path) -> None:

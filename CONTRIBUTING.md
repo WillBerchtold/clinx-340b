@@ -57,7 +57,7 @@ uv run filings340b check
 6. **Compare.** `uv run python tools/apply_image_read.py <filing_id>` lists every difference between the two reads. Settle each one from the page image, mark the row `adjudicated` and say in its note what the page shows. Then run it with `--apply` to mark the rows that agree.
 7. **Run the sums.** `uv run filings340b tieout --filing <filing_id>`. A `DIFF` is not something to fix. Re-read the page to be sure the figures were copied exactly, then add a row to `reference/discrepancy_notes.csv` stating what the filing prints.
 8. **Name the vendors.** Add aliases to `reference/vendors.csv` and Schedule E categories to `reference/categories.csv`, following METHODS.md section 6.
-9. **Seal.** Maintainer only. `uv run filings340b seal` moves any claim count of 1 to 5 out of the transcription and the image-read file into `private/small-counts.csv` (never commit it), leaves the cell empty with the reason beside it, and writes `verification/<state>/<year>/claim-sums.csv`. It is safe to run twice. Run steps 4 to 7 before it, while the counts are still in the files, or with the private file in place.
+9. **Seal.** Maintainer only. `uv run filings340b seal` moves any claim count above 0 and below 6 out of the transcription and the image-read file into `private/small-counts.csv` (never commit it), leaves the cell empty with the reason beside it, and writes `verification/<state>/<year>/claim-sums.csv`. It is safe to run twice. Run steps 4 to 7 before it, while the counts are still in the files, or with the private file in place.
 10. **Build.** `uv run filings340b build`, then commit `data/` and the sealed files with everything else. `git status` must not list `private/`.
 
 ## Versions

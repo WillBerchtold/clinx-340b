@@ -198,26 +198,26 @@ Sheet1,I38,70
 Sheet1,A39,11
 Sheet1,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
 Sheet1,D39,197
-Sheet1,E39,7.6608987643364923
+Sheet1,E39,[withheld: beside_small]
 Sheet1,F39,17.635643762198104
 Sheet1,G39,0
-Sheet1,H39,1.7742725773885226
+Sheet1,H39,[withheld: fewer_than_6]
 Sheet1,I39,224.07081510392311
 Sheet1,A40,12
 Sheet1,B40,Total number of Prescriptions administered by the Covered Entity (340B)
 Sheet1,D40,197
-Sheet1,E40,7.6608987643364923
+Sheet1,E40,[withheld: beside_small]
 Sheet1,F40,17.635643762198104
 Sheet1,G40,0
-Sheet1,H40,1.7742725773885226
+Sheet1,H40,[withheld: fewer_than_6]
 Sheet1,I40,224.07081510392311
 Sheet1,A41,13
 Sheet1,B41,Percentage of total prescriptions that were 340B
 Sheet1,D41,100
-Sheet1,E41,100
+Sheet1,E41,[withheld: reveals_small]
 Sheet1,F41,100
 Sheet1,G41,#DIV/0!
-Sheet1,H41,100
+Sheet1,H41,[withheld: reveals_small]
 Sheet1,I41,100
 Sheet1,B43,Section 4: Administrative Costs of the 340B Program
 Sheet1,B45,Payments to External Entities:
