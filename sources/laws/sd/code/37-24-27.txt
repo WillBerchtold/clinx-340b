@@ -1,0 +1,5 @@
+[ClinX] SDCL 37-24-27, read from https://sdlegislature.gov/api/Statutes/37-24-27.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+37-24-27 . Civil penalty for intentional violations recovered in action for injunction.
+In any action brought under § 37-24-23 , if the court finds that a person is intentionally using or has intentionally used an act or practice declared to be unlawful by § 37-24-6 , the attorney general, upon petition to the court, may recover, on behalf of the state, a civil penalty of not more than two thousand dollars per violation. For purposes of this section, an intentional violation occurs when the party committing the violation knew or should have known that his conduct was a violation of § 37-24-6 .

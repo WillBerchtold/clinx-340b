@@ -1,0 +1,10 @@
+[ClinX] MCA 33-2-2411, read from https://mca.legmt.gov/bills/mca/title_0330/chapter_0020/part_0240/section_0110/0330-0020-0240-0110.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+33-2-2411. Enforcement -- penalties. (1) The commissioner shall enforce the provisions of this part, 33-22-170 through 33-22-177, and 33-22-180 and may examine the affairs of a pharmacy benefit manager to determine compliance with the provisions.
+
+(2) Any examination under this section must follow the examination procedures and requirements applicable to insurers under Title 33, chapter 1, part 4, including the confidentiality provisions of 33-1-409.
+
+(3) A pharmacy benefit manager may not be regularly examined under the same time period as required of insurers under 33-1-401 but the commissioner may examine the pharmacy benefit manager at any time if the commissioner believes it is reasonably necessary to ensure compliance with this part.
+
+(4) The commissioner may impose a fine in accordance with 33-1-317 and 33-1-318 for a violation of this part, 33-22-170 through 33-22-177, and 33-22-180.

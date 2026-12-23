@@ -16,7 +16,8 @@ A row is published only when all of this holds:
   a state code publisher or another state office, never a third party's copy.
 
 So a law is never in the table on someone's say-so: the words are on the official page.
-``laws/not-listed.csv`` names what was read and left out, and why.
+``laws/not-listed.csv`` names what was read and left out, and why. Who can act when a law
+is broken is a second hand-kept table, checked in ``who_can_act.py``.
 """
 
 from __future__ import annotations
@@ -395,7 +396,8 @@ def load_laws(root: Path) -> tuple[Table, Table]:
     order = [(r["state"], r["session_year"], r["law_id"]) for r in laws]
     if order != sorted(order):
         raise DataError(f"{LAWS_FILE}: rows are kept in order of state, session year and law_id")
-    kept = {p.relative_to(root).as_posix() for p in (root / TEXT_FOLDER).rglob("*.txt")}
+    # Sections of the state code, one folder down, are checked in who_can_act.py.
+    kept = {p.relative_to(root).as_posix() for p in (root / TEXT_FOLDER).glob("*/*.txt")}
     named = {r["source_text"] for r in laws} | {r["more_text"] for r in laws if r["more_text"]}
     extra = sorted(kept - named)
     if extra:
@@ -435,15 +437,26 @@ def load_sites(root: Path) -> Table:
     return sorted(rows, key=lambda r: (r["state"], r["host"]))
 
 
-def laws_document(
-    laws: Table, kinds: Table, not_listed: Table, sites: Table, version: str
+def laws_document(  # noqa: PLR0913 - one argument for each hand-kept table, and the version
+    laws: Table, kinds: Table, not_listed: Table, sites: Table, version: str, *, who: Table
 ) -> dict[str, object]:
-    """Return the JSON file's content: the kinds, each law (kinds as a list), then the sites."""
+    """Return the JSON file's content: the kinds, each law (kinds as a list), then the sites.
+
+    Each law holds who can act when it is broken, as an object named ``who_can_act``.
+    """
+    acts = {r["law_id"]: {k: v for k, v in r.items() if k != "law_id"} for r in who}
     return {
         "dataset_version": version,
         "license": "CC-BY-4.0",
         "kinds": kinds,
-        "laws": [{**row, "kinds": row["kinds"].split("|")} for row in laws],
+        "laws": [
+            {
+                **row,
+                "kinds": row["kinds"].split("|"),
+                **({"who_can_act": acts[row["law_id"]]} if who else {}),
+            }
+            for row in laws
+        ],
         "not_listed": not_listed,
         "sites": sites,
     }

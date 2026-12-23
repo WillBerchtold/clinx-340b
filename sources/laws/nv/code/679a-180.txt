@@ -1,0 +1,4 @@
+[ClinX] NRS 679A.180, read from https://www.leg.state.nv.us/nrs/nrs-679a.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+NRS 679A.180 General penalty; penalty in addition to administrative discipline. 1. Unless the same is defined as a felony under any other law of this state, or punishment provided therefor classifies it otherwise, every violation of any provision of this Code is a misdemeanor. 2. Every penalty imposed by this Code shall be in addition to any applicable suspension, revocation or denial of a license or certificate of authority.

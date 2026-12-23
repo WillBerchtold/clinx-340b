@@ -2,6 +2,32 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.11.0 (not tagged yet)
+
+Adds a table of who can act when a state law is broken, and says more in the enforcement column of the laws table. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.
+
+### Added (state laws)
+
+- `data/state-laws-who-can-act.csv`: one row for each of the 78 laws, with whether a clinic and its contract pharmacy can sue and what a court may give, which agency can act and how, the penalty and what it is counted by, and the office that takes a complaint. Each `yes`, each `no` and each amount carries its section, the section's own words and the saved file they stand in, and each power of an agency names its section or says that it was not read. In `340b-state-laws.json` the same row is the object `who_can_act` under each law.
+- A clinic can sue under 10 of the laws (`co-2025-sb25-071`, `hi-2025-hb712`, `nc-2021-s257`, `nc-2025-s479`, `sd-2019-hb1137`, `sd-2024-ch203`, `sd-2025-sb154`, `vt-2025-h266`, `vt-2026-h611` and `wa-2026-sb5981`), and its contract pharmacy under 8 of them: Hawaii's law keeps the suit to the covered entity and the Attorney General, and Washington's names only the covered entity. Five laws bar a private suit (`co-2022-hb22-1122`, `la-2023-hb548`, `md-2024-hb1056`, `ms-2024-hb728` and `wv-2024-sb325`). For 56 the texts that were read give a clinic no such right and bar none (`not said`, which is not a "no"), and for 7 the answer is `not settled`; `open_point` says why.
+- `sources/laws/<state>/code/`: 58 sections of state codes that the table quotes or names, listed with their addresses in `laws/code-sections.csv`. Each is kept whole but one: the saved page of C.R.S. 6-1-112 breaks off inside its subsection (3), so its file holds subsections (1) and (2) and says so.
+- `laws/hosts.csv`: 17 more official sites, for the code sections and the complaint pages.
+
+### Changed (state laws)
+
+- `enforcement` was blank and now says what the text, or a section it names, gives: `az-2022-sb1176`, `ca-2023-sb786`, `ky-2020-sb50`, `md-2022-hb1274`, `me-2025-pl388-part-p`, `mi-2022-hb4348`, `mn-2019-sf278`, `mt-2021-ch501`, `nh-2024-ch171`, `nv-2023-ab434`, `or-2019-hb2185`, `or-2024-hb4149`, `or-2025-hb3409`, `pa-2024-hb1993`, `sd-2019-hb1137`, `ut-2020-sb138`, `ut-2021-sb140`, `ut-2025-sb69`, `ut-2026-hb356`, `va-2022-hb1162`, `va-2026-hb30`, `vt-2022-h353`, `vt-2026-h611`, `wv-2019-sb489` and `wv-2021-hb2263`.
+- `hi-2025-hb712`, `nc-2021-s257` and `nc-2025-s479`, `enforcement`: the right to sue was not mentioned and now is.
+- `ga-2020-sb313`, `enforcement`: "a monetary penalty for each transaction" now reads as section 33-64-7 does, with the fine of up to $1,000 for each violation that is paid to the pharmacy harmed.
+- `sd-2024-ch203`, `enforcement`: named only the 340B entity, and now names all three who may sue. `mo-2024-sb751`: now names the Attorney General and the amount. `ri-2025-s114` and `wv-2024-sb325`: say who acts under which chapter.
+- `mi-2022-hb4351`, `enforcement`: gave only the fine for breaking a cease and desist order, and now gives the penalty for a violation too.
+- `ca-2024-prop34`, `co-2022-hb22-1122`, `co-2025-sb25-071`, `ct-2023-hb6669`, `de-2024-hb383`, `il-2022-hb4595`, `il-2026-hb2371`, `il-2026-hb4327`, `in-2021-hb1405`, `md-2024-hb1056`, `nd-2025-hb1473`, `ne-2022-lb767`, `ok-2025-hb2048`, `sd-2025-sb154`, `tn-2025-sb1414`, `vt-2024-h233`, `vt-2025-h266`, `wa-2026-sb5981` and `wv-2022-hb4112`, `enforcement`: add who acts, an amount, or a part that was left out.
+- `dataset_version` in both JSON files is 0.11.0.
+
+### Changed (documents)
+
+- `METHODS.md` (section 5), `README.md` and `DATA_DICTIONARY.md` said that Minnesota's tables print no acquisition cost and no payments to pharmacies or vendors. That is so of the tables this dataset holds. The State's two reports do print those costs, as totals for the state and for each type of covered entity, and the documents now say so. Minnesota still has no measures.
+- `METHODS.md` section 10 says how the new table was made and that its sections are reread by hand each year; section 8 names this release among those that added a table.
+
 ## 0.10.2 (not tagged yet)
 
 Adds one law and fills in what two laws cover. No figure, filing, entity, line item or discrepancy changes.

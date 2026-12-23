@@ -47,7 +47,8 @@ Beside the filings, the dataset now lists the state laws that name the 340B prog
 |---|---|
 | [`state-laws.csv`](data/state-laws.csv) | One row per enacted law: its kinds, citation, bill, dates, who it binds, what it does, its limits, how it is enforced, a sentence quoted from the law, and the link to the official page |
 | [`state-laws-not-listed.csv`](data/state-laws-not-listed.csv) | Laws that came up in the search and are not in the table, each with the reason |
-| [`340b-state-laws.json`](data/340b-state-laws.json) | Both, with the list of kinds, in one document |
+| [`state-laws-who-can-act.csv`](data/state-laws-who-can-act.csv) | One row per law, on what happens when it is broken: whether a clinic and its contract pharmacy can sue and for what, which agency can act, the penalty, and where a complaint goes, each right to sue and each amount with the words it rests on |
+| [`340b-state-laws.json`](data/340b-state-laws.json) | All three, with the list of kinds, in one document |
 
 How to read it:
 
@@ -55,6 +56,7 @@ How to read it:
 - **Every link goes to a legislature's or a state office's own site.** [`laws/hosts.csv`](laws/hosts.csv) lists them. No row was taken from a tracker or from someone else's summary.
 - **A blank means the official page does not print it.** A signing date, an effective date, a bill number or an act number is filled only where a saved page prints it. Montana's code, for one, prints the chapter of an act and not its bill number.
 - **Each law has one or more of seven kinds**: contract pharmacy access, payer and PBM non-discrimination, reporting, Medicaid, use of savings, study, and other 340B provisions. [`laws/kinds.csv`](laws/kinds.csv) says what each means.
+- **"Not said" is not "no".** In the table on who can act, `not said` means the texts that were read give no right to sue and bar none. `not settled` means a section was not read or its words do not decide it, and the row says which.
 - **No row for a state means none was found, not that none exists.** No law is listed for Alaska, the District of Columbia, Florida, Kansas, Massachusetts, New Jersey, New York, South Carolina, Wisconsin or Wyoming. Alaska, Florida, Kansas, New York and South Carolina have entries in the not-listed file, each with what was read and why it is not a row. If you know of a law that is missing, open an issue with the link to the state's page.
 - **It is a list of what was enacted.** It does not follow court cases about these laws, bills that have not passed, or how a law is enforced in practice. The summaries are plain-words descriptions; the law's own text is the record. None of it is legal advice.
 
@@ -116,7 +118,7 @@ In their 2025 filings, Rhode Island's seven health centers together reported a 3
 
 How the share is calculated: Schedule A lines 3 and 4 (payments to contract pharmacies and to outside vendors) added together, divided by line 2 minus line 1 (payments received minus acquisition cost).
 
-The finding and the chart are Rhode Island's. Vermont's measures, worked the same way on Vermont's rows, are in [`data/measures.csv`](data/measures.csv). Minnesota has no measures: its tables print no acquisition cost and no payments to pharmacies or vendors. Idaho, Maine and Indiana have none either: each has one record that is a statewide total, and the measures compare covered entities.
+The finding and the chart are Rhode Island's. Vermont's measures, worked the same way on Vermont's rows, are in [`data/measures.csv`](data/measures.csv). Minnesota has no measures: its reports print acquisition costs and payments to pharmacies and vendors only as totals, not for each entity. Idaho, Maine and Indiana have none either: each has one record that is a statewide total, and the measures compare covered entities.
 
 Read it with care. A filer that runs its own pharmacy carries that cost in its own expenses, and a filer that relies on contract pharmacies pays it out on line 3, so two filers' shares are not directly comparable. Line 3 counts every pharmacy a filer lists on Schedule D, whoever owns it. The filings are listed alphabetically; nothing here is a ranking. See [METHODS.md](METHODS.md).
 
@@ -128,8 +130,8 @@ Read it with care. A filer that runs its own pharmacy carries that cost in its o
 | `transcriptions/` | The first read: one file per filing, every printed row with its page number and how it was checked |
 | `verification/` | The second read, made from the page pictures (Ohio: a second program's read of each workbook) |
 | `reference/` | Normalized vendor names, spending categories, a note for every difference found in a filing, and the small extract of HRSA's list that names Ohio's filers |
-| `laws/` | The table of state laws, kept by hand: the laws, the seven kinds, the official sites, and the laws not listed |
-| `sources/laws/` | The text of each law's official page, as saved on the day it was read |
+| `laws/` | The tables of state laws, kept by hand: the laws, who can act when one is broken, the seven kinds, the official sites, the code sections the second table rests on, and the laws not listed |
+| `sources/laws/` | The text of each law's official page, as saved on the day it was read, and under `<state>/code/` the code sections that say who can act |
 | `data/` | The published dataset. Rebuilt from the folders above; never edited by hand |
 | `watch/` | The daily look at each state's source page: the list of pages, and what was on each the last time it was read. A change opens an issue; nothing is entered without being read |
 | `src/`, `tests/`, `tools/` | The code that checks and builds the dataset |
