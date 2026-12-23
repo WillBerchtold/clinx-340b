@@ -114,8 +114,8 @@
       "summary": "Insurers, pharmacy benefit managers and other payers may not pay a pharmacy less, add separate terms or claim modifiers, or leave it out of a network on the ground that it takes part in 340B. Drug manufacturers may not deny drugs to a pharmacy that contracts with a 340B entity.",
       "title": "340B Drug Pricing Nondiscrimination Act",
       "who_can_act": {
-        "agency": "",
-        "agency_can": "",
+        "agency": "Insurance Commissioner",
+        "agency_can": "Write the rules that carry out the act (Ark. Code Ann. 23-92-606).",
         "clinic_can_sue": "not said",
         "complaint_note": "It takes complaints about pharmacy benefit managers by online form or email and names no limit on who may file; it does not mention drug manufacturers.",
         "complaint_to": "Arkansas Insurance Department",
@@ -1020,8 +1020,8 @@
       "summary": "Kentucky Medicaid's pharmacy payment rules may not discriminate against pharmacies owned by, or under contract with, a facility registered as a covered entity under 42 U.S.C. 256b, so far as the federal Medicaid agency allows. The state's single pharmacy benefit manager for Medicaid managed care processes claims in line with any contract between such an entity and a managed care plan.",
       "title": "",
       "who_can_act": {
-        "agency": "",
-        "agency_can": "",
+        "agency": "Department for Medicaid Services",
+        "agency_can": "Write regulations, which may set fines, penalties or sanctions (KRS 205.647(5)).",
         "clinic_can_sue": "not said",
         "complaint_note": "",
         "complaint_to": "",
@@ -2911,8 +2911,8 @@
       "summary": "A manufacturer may not set extra requirements on a 340B entity, such as data demands, claim reversals or audit and credentialing rules, or deny or limit a 340B drug reaching the entity or a location under contract with it. A contractor that dispenses 340B drugs or runs an entity's program may not restrict the entity's contracts or choices.",
       "title": "",
       "who_can_act": {
-        "agency": "",
-        "agency_can": "",
+        "agency": "Attorney general and reporter",
+        "agency_can": "Decide which other requirements interfere with a covered entity's access to the discounts (Tenn. Code Ann. 47-18-136(a)(6)).",
         "clinic_can_sue": "not settled",
         "complaint_note": "",
         "complaint_to": "",
