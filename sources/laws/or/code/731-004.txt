@@ -1,0 +1,4 @@
+[ClinX] ORS 731.004, read from https://www.oregonlegislature.gov/bills_laws/ors/ors731.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+731.004 Short title. ORS chapters 731, 732, 733, 734, 735, 737, 742, 743, 743A, 743B, 744, 746, 748 and 750 may be cited as the Insurance Code.

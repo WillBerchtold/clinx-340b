@@ -32,6 +32,7 @@ from filings340b.money import plain
 from filings340b.sealing import withheld_for
 from filings340b.smallcounts import REVEALS_SMALL
 from filings340b.tieout import checks, measures
+from filings340b.who_can_act import WHO_COLUMNS, load_who_can_act
 
 Table = list[dict[str, str]]
 
@@ -467,14 +468,17 @@ def build_outputs(root: Path) -> dict[str, bytes]:
     document = {"dataset_version": __version__, "license": "CC-BY-4.0", **tables}
     outputs.update(charts(_bars(filings)))
     outputs["340b-state-filings.json"] = _json_rows_bytes(document)
-    # The table of state laws is separate from the filings: its own three files.
+    # The table of state laws is separate from the filings: its own four files.
     laws, kinds = load_laws(root)
     if laws:
         not_listed = load_not_listed(root)
         outputs["state-laws.csv"] = _csv_bytes(laws, LAW_COLUMNS)
         outputs["state-laws-not-listed.csv"] = _csv_bytes(not_listed, NOT_LISTED_COLUMNS)
+        who = load_who_can_act(root, laws)
+        if who:
+            outputs["state-laws-who-can-act.csv"] = _csv_bytes(who, WHO_COLUMNS)
         outputs["340b-state-laws.json"] = _json_bytes(
-            laws_document(laws, kinds, not_listed, load_sites(root), __version__)
+            laws_document(laws, kinds, not_listed, load_sites(root), __version__, who=who)
         )
     return outputs
 

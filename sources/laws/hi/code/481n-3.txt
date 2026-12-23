@@ -1,0 +1,9 @@
+[ClinX] HRS 481N-3, read from https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481N/HRS_0481N-0003.htm on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+[§481N-3] Suits by private entities;
+injunctive relief only. Any 340B covered entity that is injured in its
+business or property by a violation of section 481N-2 may bring a civil action
+to enjoin the violation. If a judgment is awarded in favor of the 340B covered
+entity, the 340B covered entity shall be awarded reasonable attorney's fees
+together with the costs of the suit.

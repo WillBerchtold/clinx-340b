@@ -1,0 +1,5 @@
+[ClinX] SDCL 58-29E-10, read from https://sdlegislature.gov/api/Statutes/58-29E-10.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+58-29E-10 . Enforcement of chapter--Civil action.
+A third-party payor, 340B entity, or a pharmacy, may bring a civil action to enforce this chapter, including injunctive relief, and seek civil damages for a violation of this chapter.

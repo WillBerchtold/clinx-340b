@@ -1,0 +1,12 @@
+[ClinX] 24-A M.R.S. 7757, read from https://legislature.maine.gov/legis/statutes/24-a/title24-Asec7757.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§7757. Enforcement
+
+1.
+Enforcement; violation.
+Notwithstanding section 12‑A, a violation of this chapter is subject to enforcement under the Maine Unfair Trade Practices Act, including any of the remedies provided for in that Act. A violation is committed each time a prohibited act under this chapter occurs. An investigation of a violation by a manufacturer may include a wholesaler or 3rd party that may possess evidence supporting that investigation.
+
+2.
+Exemption from enforcement.
+The limited distribution of a drug required under 21 United States Code, Section 355-1 is not a violation of this chapter.
