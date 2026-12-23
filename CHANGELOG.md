@@ -2,7 +2,22 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.10.1 (not tagged yet)
+## 0.10.2 (not tagged yet)
+
+Adds one law and fills in what two laws cover. No figure, filing, entity, line item or discrepancy changes.
+
+### Added (state laws)
+
+- `vt-2026-h611`: Vermont's Act 120 of 2026 (H.611), section 2, in effect June 8, 2026. A drug maker or its agent may not require data as a condition for a 340B drug to reach a covered entity itself, as well as its contract pharmacy; the 2025 law named only the contract pharmacy. The act also repeals the 2025 paragraph on rebates, which the row of the 2025 law already said. The table now has 78 laws in 41 states.
+
+### Changed (state laws)
+
+- `mo-2026-sb878`, `limits` (was blank): the law covers the entities in subparagraphs (A) to (K) of 42 U.S.C. 256b(a)(4), which are health centers and programs with certain federal funds, and their contract pharmacies. Hospitals are outside it.
+- `nc-2021-s257`, `limits`: keeps the sentence on contract dates and adds which entities the law covers. Critical access hospitals, rural referral centers and sole community hospitals are among them. Disproportionate share, children's and cancer hospitals are outside it, and so are the entities in subparagraphs (B), (F), (G) and (H).
+- `vt-2025-h266`, `limits`: names both changes the 2026 act made, not only the repeal. `effective_date` is filled: the saved page of the code prints June 11, 2025.
+- `dataset_version` in both JSON files is 0.10.2.
+
+## 0.10.1 (tagged `v0.10.1`, December 2026)
 
 Changes words in the state laws table. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.
 
