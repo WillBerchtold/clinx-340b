@@ -2,7 +2,46 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
-## 0.11.0 (not tagged yet)
+## 0.12.0 (tagged `v0.12.0`, December 2026)
+
+Fills in the table of who can act when a state law is broken. In 0.11.0, 36 of its 78 rows named a section that was still to be opened; every one of those sections was read for this release, most of them where the state's page is open to an automated reader and 27 opened by hand. The general penalty sections of the insurance codes in Ohio and South Dakota were read too, and those of Montana and North Carolina, saved in 0.11.0, are now applied to one more law each. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.
+
+**Arizona's right to sue was missing from 0.11.0.** The table said `not said` for `az-2022-sb1176`. A.R.S. 20-3332(D) lets any person who is damaged by a pharmacy benefit manager's violation sue it for damages, so the answer is `yes` for a clinic and for its contract pharmacy. The suit does not reach a health insurer.
+
+### Changed answers (state laws)
+
+Each change is the same for the clinic and for its contract pharmacy.
+
+- `az-2022-sb1176`: `not said` is now `yes`.
+- `tn-2025-sb1414`: `not settled` is now `yes`. The act adds a breach of its rule to the practices listed in Tenn. Code Ann. 47-18-104(b), and 47-18-109 lets any person who loses money or property to a listed practice sue for damages, and anyone affected ask a court to stop it.
+- `pa-2024-hb1993`: `not settled` is now `not said`. Sections 7 to 13 of the Unfair Insurance Practices Act, which the law sends a breach to, leave enforcement to the Insurance Commissioner and neither give nor bar a private suit.
+- `co-2022-hb22-1122`: `no` is now `not said`. The sentence it rested on, C.R.S. 10-3-1114, says that part 11 of article 3 creates no private suit; it is about that part, not about the 340B rule's own part. `in-2021-hb1405`, which is built the same way, was already `not said`.
+- `mn-2019-sf278`: `not said` is now `not settled`, for the reason the table already gave for `mn-2024-hf4757`: Minn. Stat. 8.31 gives a suit over a class of laws that it lists "specifically, but not exclusively".
+- `ga-2020-sb313`, `ky-2020-sb50`, `wv-2019-sb489`, `wv-2021-hb2263` and `wv-2022-hb4112`: `not said` is now `not settled`. Each state has a general law that lets a person injured by the breach of a legal duty or of any statute recover damages (O.C.G.A. 51-1-6, KRS 446.070 and W. Va. Code 55-7-9), and none of them says whether it reaches the 340B rule. In Georgia, O.C.G.A. 9-2-8 also limits suits under acts passed after July 1, 2010. For Kentucky and West Virginia, `open_point` gives the test the courts use. Virginia has a law of this kind too, Va. Code 8.01-221, but its Supreme Court has said that it creates no new right to sue (Parker v. Carilion Clinic, 2018), so `va-2022-hb1162` stays `not said`.
+
+A clinic can now sue under 12 of the 78 laws, and its contract pharmacy under 10. Four laws say that they give a clinic no private suit. For 51 the answer for a clinic is `not said`, and for 11 it is `not settled`. An agency is named for 73 laws and a penalty is given for 70.
+
+### Changed (state laws)
+
+- `open_point`: none of the 36 rows names an unopened section any more. For Ohio's `oh-2020-sb263` it now says that a contract term that breaks the limits on rates and fees is replaced by the rate or fee other providers get, and that the penalties and powers given come from the general sections of the insurance title. For `la-2023-hb548` and `md-2024-hb1056` it says that the sentence that gives no private suit names the consumer law's suit and does not speak of other claims, such as one on a contract. For `al-2021-sb227`, `ga-2020-sb313`, `ms-2024-hb728`, `nm-2023-sb51`, `oh-2020-sb263` and `wa-2026-sb5981` it gives the date of the older print of a section that the row rests on.
+- `agency` was blank and is now filled for 22 laws: `az-2016-hb2704`, `ca-2009-wic-14105-46`, `ca-2023-sb786`, `id-2025-hb136`, `mi-2022-hb4352`, `mn-2024-hf4757`, `ms-2024-hb728`, `nd-2021-hb1492`, `nd-2025-hb1473`, `nm-2023-sb51`, `nm-2025-hb78`, `nv-2023-ab434`, `oh-2020-sb263`, `sd-2019-hb1137`, `sd-2024-ch203`, `tn-2021-hb1398`, `ut-2020-sb138`, `ut-2021-sb140`, `ut-2025-sb69`, `ut-2026-hb356`, `vt-2025-h266` and `vt-2026-h611`. `agency_can` says more for 19 others. `agency` is now blank for `ky-2020-sb50`: its department may write regulations that set fines, but need not, and 907 KAR 23:001, 23:010 and 23:020 set none for a breach of the 340B rule. For `mn-2024-hf4757` the section names no one, and the two agencies come from an opinion of the state's Court of Appeals, which `agency_can` names.
+- `penalty` was blank and is now filled for 28 laws: `al-2021-sb227`, `ar-2021-hb1881`, `az-2016-hb2704`, `ca-2009-wic-14105-46`, `ca-2023-sb786`, `id-2025-hb136`, `il-2022-hb4595`, `la-2023-hb548`, `mi-2022-hb4352`, `mn-2024-hf4757`, `ms-2024-hb728`, `mt-2021-ch501`, `nc-2021-s257`, `nm-2023-sb51`, `nm-2025-hb78`, `oh-2020-sb263`, `sd-2019-hb1137`, `sd-2024-ch203`, `tn-2021-hb1398`, `ut-2020-sb138`, `ut-2021-sb140`, `ut-2025-sb69`, `ut-2026-hb356`, `vt-2025-h266`, `vt-2026-h611`, `wv-2019-sb489`, `wv-2021-hb2263` and `wv-2022-hb4112`. Amounts are added for 10 others: `az-2022-sb1176`, `ga-2020-sb313`, `il-2026-hb4327`, `md-2024-hb1056`, `mt-2019-ch215`, `nd-2021-hb1492`, `nd-2025-hb1473`, `nv-2023-ab434`, `pa-2024-hb1993` and `wa-2026-sb5981`.
+- Court rulings are named in 17 rows, where a ruling says who enforces a law, what a breach costs or what a general law on suits means. METHODS.md section 10 lists the rulings with their addresses. The words are ours, and each cell names the court, the case, the docket and the date.
+- `enforcement` in the laws table says the same in short for 44 laws. It was blank for `az-2016-hb2704`, `ca-2009-wic-14105-46`, `id-2025-hb136`, `mi-2022-hb4352`, `mn-2024-hf4757`, `nm-2023-sb51`, `nm-2025-hb78`, `oh-2025-hb96` and `tn-2021-hb1398`.
+- `citation` now gives the place in the code for three laws: NMSA 1978, 59A-61-9 for `nm-2023-sb51` and 26-1-27 for `nm-2025-hb78`, and Tenn. Code Ann. 56-7-3119 for `tn-2021-hb1398`.
+- `ri-2025-s114` now quotes section 5-19.3-8 as the state's code prints it. The code names two chapters of title 6 where the act printed one.
+- `dataset_version` in both JSON files is 0.12.0.
+
+### Added (state laws)
+
+- `sources/laws/<state>/code/`: 89 more sections, 147 in all, listed in `laws/code-sections.csv`. Of them, 27, in Arkansas, New Mexico, Ohio and Tennessee, were opened by hand on 23 December 2026, and their files keep the section's history line. For the eleven in Arkansas and Tennessee the address is the state's own page that links to the free copy of its code. C.R.S. 6-1-112, which was saved in part, is now whole.
+- `laws/hosts.csv`: 7 more official sites, in Arkansas, California, New Mexico, Ohio, Rhode Island, Tennessee and West Virginia.
+
+### Changed (documents)
+
+- `README.md`, `DATA_DICTIONARY.md` and `METHODS.md` (section 10) say what `not said` and `not settled` mean now that the sections are read, how the general laws were looked for, and which files are taken from an act, a bill or an earlier edition of a code.
+
+## 0.11.0 (tagged `v0.11.0`, December 2026)
 
 Adds a table of who can act when a state law is broken, and says more in the enforcement column of the laws table. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.
 
@@ -28,7 +67,7 @@ Adds a table of who can act when a state law is broken, and says more in the enf
 - `METHODS.md` (section 5), `README.md` and `DATA_DICTIONARY.md` said that Minnesota's tables print no acquisition cost and no payments to pharmacies or vendors. That is so of the tables this dataset holds. The State's two reports do print those costs, as totals for the state and for each type of covered entity, and the documents now say so. Minnesota still has no measures.
 - `METHODS.md` section 10 says how the new table was made and that its sections are reread by hand each year; section 8 names this release among those that added a table.
 
-## 0.10.2 (not tagged yet)
+## 0.10.2 (tagged `v0.10.2`, December 2026)
 
 Adds one law and fills in what two laws cover. No figure, filing, entity, line item or discrepancy changes.
 

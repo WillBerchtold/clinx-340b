@@ -1,10 +1,24 @@
 state,section,url,text,sha256,read_on
+AL,Ala. Code 27-45A-5,https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2025RS/SB252-enr.pdf,sources/laws/al/code/27-45a-5.txt,b6ede08b296dcdd3e9177f9d1c611bdb7926ce6ebfa93a3de021a1cd383aacf2,2026-12-23
 AL,Ala. Admin. Code 482-1-164-.05,https://aldoi.gov/pdf/legal/164r-2026.pdf,sources/laws/al/code/482-1-164-.05.txt,237dcd41209502a9f9558648bfe2d2fb92a9c806d7aebc4555c4792f471a5e9e,2026-12-23
+AR,Ark. Code Ann. 23-66-202,https://insurance.arkansas.gov/industry-regulation/pharmacy-benefits-manager-regulation/,sources/laws/ar/code/23-66-202.txt,ae78e6dfffbea43700b79872f444cae417920f460384c3c6dc78b99d0a30f9ea,2026-12-23
+AR,Ark. Code Ann. 23-66-209,https://insurance.arkansas.gov/industry-regulation/pharmacy-benefits-manager-regulation/,sources/laws/ar/code/23-66-209.txt,84015d5b2ef8e1fe66c3384fb5f5562a66cf76f5b9c9fd20d19cca982a1b8c2f,2026-12-23
+AR,Ark. Code Ann. 23-66-210,https://insurance.arkansas.gov/industry-regulation/pharmacy-benefits-manager-regulation/,sources/laws/ar/code/23-66-210.txt,968740ba117a0440709759d5843401bbfba951708edb151bbabcaa7b85340b6d,2026-12-23
+AR,Arkansas Insurance Department Rule 123,https://portal.insurance.arkansas.gov/LegalPubsPublic/Documents/Rules/rule_123.pdf,sources/laws/ar/code/rule-123.txt,1f504ae3a6f43d862656e554d8b930fd430e3279ae5b8be531cae84398aecb35,2026-12-23
+AZ,A.R.S. 20-3332,https://www.azleg.gov/ars/20/03332.htm,sources/laws/az/code/20-3332.txt,4969c104adc56beb1057fbd9b16e0895ccab974002aca6cea12216db43f30142,2026-12-23
 AZ,A.R.S. 20-3333,https://www.azleg.gov/ars/20/03333.htm,sources/laws/az/code/20-3333.txt,e3d0b06cf1aef130ea4b16a333e2cbbd075665ec8d07b6c6df685248f463779c,2026-12-23
+AZ,A.R.S. 20-456,https://www.azleg.gov/ars/20/00456.htm,sources/laws/az/code/20-456.txt,a0ebd6260364a38b6e833038949d32496ae96f64ad7f4961fd3ea56d401fb957,2026-12-23
+AZ,A.R.S. 36-2918,https://www.azleg.gov/ars/36/02918.htm,sources/laws/az/code/36-2918.txt,6495f46fbf3a407b3c9664e9d0373756706473ee9d8a10e9b9f4e6e183dc9ea3,2026-12-23
+CA,Cal. Health & Safety Code 1385.0026,https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip,sources/laws/ca/code/1385-0026.txt,7e5f6ab8b5cb6958a9ec6f27e411263ab2ef98f1664b706ae110c61f10173ed4,2026-12-23
+CA,Cal. Health & Safety Code 1385.0033,https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip,sources/laws/ca/code/1385-0033.txt,e6a7764a731c97e8a3f792d7f6ad3e13bad80672d0d4bbb065c12c8840407b89,2026-12-23
+CA,Cal. Welf. & Inst. Code 14123.2,https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip,sources/laws/ca/code/wic-14123-2.txt,67a3445e4d119144f38c1130a1bf51f5ee3148695f7fdf7090974b04326ddac4,2026-12-23
+CA,Cal. Welf. & Inst. Code 14123,https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip,sources/laws/ca/code/wic-14123.txt,b8b3d4d7a6df8edd248e8be72b5d49880d70702ff41c94b5645392486295e7f5,2026-12-23
 CO,C.R.S. 10-3-1108,https://olls.info/crs/crs2026-title-10.htm,sources/laws/co/code/10-3-1108.txt,01dc5a6b30901d89cc22f637e41e14d2fb2388962a1456f03d213b72ec62de68,2026-12-23
 CO,C.R.S. 10-3-1114,https://olls.info/crs/crs2026-title-10.htm,sources/laws/co/code/10-3-1114.txt,ba80fef394fe7723bbcf499a55d460197a9287184e037dbdc683245411e2af6f,2026-12-23
+CO,C.R.S. 10-3-1115,https://olls.info/crs/crs2026-title-10.htm,sources/laws/co/code/10-3-1115.txt,7600475b1e0994fd13160f62cf484bfdb861f585cbfe77c4f01493f387fb5768,2026-12-23
+CO,C.R.S. 10-3-1116,https://olls.info/crs/crs2026-title-10.htm,sources/laws/co/code/10-3-1116.txt,bc4a4f7ad1d523639b7cd28feedf30af085637fca16df33a30e9cc1adec4fadd,2026-12-23
 CO,C.R.S. 12-280-108,https://olls.info/crs/crs2026-title-12.htm,sources/laws/co/code/12-280-108.txt,2e49c36779f55dda8b086c6a653850d4ccf7f56089edcb47dc76d450d65e3306,2026-12-23
-CO,C.R.S. 6-1-112(1) and (2),https://olls.info/crs/crs2026-title-06.htm,sources/laws/co/code/6-1-112.txt,81775bdbb2c821a9f2de28999fd7b4b6f999da3a8144cc2a60b97ddf1b89e487,2026-12-23
+CO,C.R.S. 6-1-112,https://olls.info/crs/crs2026-title-06.htm,sources/laws/co/code/6-1-112.txt,11ecfaaddfcd40c43883dd160e173cec946b61653b6839a3b5c9939a5860a3cc,2026-12-23
 CO,C.R.S. 6-1-113,https://olls.info/crs/crs2026-title-06.htm,sources/laws/co/code/6-1-113.txt,be4ac44d2740eed8d4fb429687fb715486f35d4d923d423e35aa3e43a0fcf5c3,2026-12-23
 CT,Conn. Gen. Stat. 38a-16,https://www.cga.ct.gov/current/pub/chap_697.htm,sources/laws/ct/code/38a-16.txt,c0676e6daa32d1f7e36d51c9d34a0cfa0ee5325f65bc79a4ace957c65e284811,2026-12-23
 CT,Conn. Gen. Stat. 38a-2,https://www.cga.ct.gov/current/pub/chap_697.htm,sources/laws/ct/code/38a-2.txt,cfba27457a254367e68440d48ae1bdffe6ed5a406871c9430f56e5035521c004,2026-12-23
@@ -13,16 +27,25 @@ CT,Conn. Gen. Stat. 38a-8,https://www.cga.ct.gov/current/pub/chap_697.htm,source
 DE,18 Del. C. 2304,https://delcode.delaware.gov/title18/c023/index.html,sources/laws/de/code/18-2304.txt,b5ea8e6a04a50e6ecd3680acb2c519129a107a0716dd4fe195551aa03b147845,2026-12-23
 DE,18 Del. C. 2305,https://delcode.delaware.gov/title18/c023/index.html,sources/laws/de/code/18-2305.txt,d30571794c8b45806bf87dd2e93587b809a072096ec646a38d070fb46257518e,2026-12-23
 DE,18 Del. C. 2308,https://delcode.delaware.gov/title18/c023/index.html,sources/laws/de/code/18-2308.txt,28931595af181d75de44acf554ae37be4dee497bbecbcc58356c58eadeaf5895,2026-12-23
+GA,O.C.G.A. 33-64-2(i) and (k),https://gov.georgia.gov/document/2026-signed-legislation/hb-1344/download,sources/laws/ga/code/33-64-2.txt,0146830f39243eb093c35ba11710379fa21b6bea5ead488cb9faa8edcb9e70db,2026-12-23
 GA,O.C.G.A. 33-64-7,https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t33-ch23-66-(v25)-pdf.pdf,sources/laws/ga/code/33-64-7.txt,ad350009d734ff4a4df4fb0a540fbc396072c1deee201bc2638d33cde5ce5c2a,2026-12-23
+GA,O.C.G.A. 51-1-6,https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t51-(v39)-2017-pdf.pdf,sources/laws/ga/code/51-1-6.txt,8346750adb8633137374bf6025e0e1e3a57dfd12571fc6a0b022585c62583249,2026-12-23
+GA,O.C.G.A. 9-2-8,https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t9-ch1-10-(v6)-2023-pdf.pdf,sources/laws/ga/code/9-2-8.txt,57bc812008712c51c1477fae655b0690278da932402468b9006a62fcd6d816aa,2026-12-23
 HI,HRS 481N-2,https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481N/HRS_0481N-0002.htm,sources/laws/hi/code/481n-2.txt,7807552bcf6e91a0f2268b8d74a4b4dc0b74a36116b29ed63bbb389e6a5afea2,2026-12-23
 HI,HRS 481N-3,https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481N/HRS_0481N-0003.htm,sources/laws/hi/code/481n-3.txt,957bdc7429db6e0b544c47d211fbaaa27ad809c80c487f0aec98a507cca825a9,2026-12-23
 HI,HRS 481N-4,https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481N/HRS_0481N-0004.htm,sources/laws/hi/code/481n-4.txt,9f4243de1d368004c41a687cd74712cf78901763f6120a0e9cabbb283a56215c,2026-12-23
 IA,Iowa Code 507B.7,https://www.legis.iowa.gov/docs/code/507B.7.pdf,sources/laws/ia/code/507b-7.txt,90a7db6468b06c35f991aa29561c936d6b67178a7eced30980513cf15794b68c,2026-12-23
+ID,Idaho Code 41-117,https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH1/SECT41-117/,sources/laws/id/code/41-117.txt,bfc2074f5504c147f98a50a5887939e07bd1efa789de3d0916b46cbf2afae05b,2026-12-23
+IL,215 ILCS 5/403A,https://my.ilga.gov/ftp/ILCS/Ch%200215/Act%200005/021500050K403A.html,sources/laws/il/code/215-5-403a.txt,b52e9c8a87300ade27c9115e1fa15b2042d01d6b7fd9c322e6e1fa850e146ab8,2026-12-23
 IL,215 ILCS 5/427,https://www.ilga.gov/ftp/ILCS/Ch%200215/Act%200005/021500050K427.html,sources/laws/il/code/215-5-427.txt,657a01e92084c7575d1ae36ed872bc935344b0c554d76880029e7db0af0f3879,2026-12-23
+IL,215 ILCS 5/513b4,https://my.ilga.gov/ftp/ILCS/Ch%200215/Act%200005/021500050K513b4.html,sources/laws/il/code/215-5-513b4.txt,6084a2022d6c4a71d4b08cfe108a9707aea71fe44d55fb0c3540d2259a72a9aa,2026-12-23
 IN,IC 27-4-1-18,https://iga.in.gov/ic/2026/Title_27.html,sources/laws/in/code/27-4-1-18.txt,0878527a0658c9f41b58623c8325b586972dd165d717a79098a331e2c3c57963,2026-12-23
 IN,IC 27-4-1-6,https://iga.in.gov/ic/2026/Title_27.html,sources/laws/in/code/27-4-1-6.txt,579831204032bc5056aaae7fb86f8a7006088ea36cfcf153e784f45063864f57,2026-12-23
+KY,KRS 446.070,https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=19395,sources/laws/ky/code/446-070.txt,02705b82c85f514974b275f53aec95359d20a1c7d14e0952514bec1e7453ca21,2026-12-23
 LA,La. R.S. 51:1406,https://legis.la.gov/legis/LawPrint.aspx?d=104030,sources/laws/la/code/51-1406.txt,e26bd0df9fab0646c1046e7ffdbb754f0e29e373ed85c2664037ae865580a86f,2026-12-23
+LA,La. R.S. 51:1407,https://legis.la.gov/legis/LawPrint.aspx?d=104031,sources/laws/la/code/51-1407.txt,1614f6405700e604ff749ea0900c8c2e0eea2bc9aa07b2d2d2b5ce6a2894f773,2026-12-23
 LA,La. R.S. 51:1413,https://legis.la.gov/legis/LawPrint.aspx?d=104038,sources/laws/la/code/51-1413.txt,8f2bf59b6536d09b32da8976016baca8c4ada243e6bd7b43d47cd8b80ca7d43e,2026-12-23
+MD,"Md. Code, Commercial Law 13-410",https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=13-410&enactments=false,sources/laws/md/code/commercial-law-13-410.txt,5ddb50c9b16ed15f0cfc1c9bbc12c6bc1301eba7b8f52c872c0e5e57bd313986,2026-12-23
 MD,"Md. Code, Commercial Law 13-411",https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=13-411&enactments=false,sources/laws/md/code/commercial-law-13-411.txt,4fb5849d82afbdd1c32df7ddd9a357a7abbe61d5e1e788431a518acf6fb94629,2026-12-23
 MD,"Md. Code, Insurance 15-1642",https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gin&section=15-1642&enactments=false,sources/laws/md/code/insurance-15-1642.txt,9c3eb39ce7972ae3ef7df879fce119ae8f5e205321e6f051dcf0c15c7b85adfd,2026-12-23
 ME,22 M.R.S. 8705-A,https://legislature.maine.gov/legis/statutes/22/title22sec8705-A.html,sources/laws/me/code/22-8705-a.txt,a6b22b994ddc9d34f1ea6568f412389a38baae30c33884df625d4ffd99e5386e,2026-12-23
@@ -30,30 +53,96 @@ ME,24-A M.R.S. 7757,https://legislature.maine.gov/legis/statutes/24-a/title24-As
 ME,5 M.R.S. 207,https://legislature.maine.gov/legis/statutes/5/title5sec207.html,sources/laws/me/code/5-207.txt,ef7b0392fd12d57ca4de03f409a25e0e1885b888eb7d2037f938bc6cc84a3e5f,2026-12-23
 ME,5 M.R.S. 209,https://legislature.maine.gov/legis/statutes/5/title5sec209.html,sources/laws/me/code/5-209.txt,e95289ac2ac75aa058fc2482920e2c71b44451d1fb2cf852b4e692c61081e600,2026-12-23
 ME,5 M.R.S. 213,https://legislature.maine.gov/legis/statutes/5/title5sec213.html,sources/laws/me/code/5-213.txt,d52690df4f6d69e46b165e7f69f585ef1cca1fc8b805f3c459c1958ae2e3d2d7,2026-12-23
+MI,MCL 333.16291,https://www.legislature.mi.gov/documents/mcl/pdf/mcl-368-1978-15-161.pdf,sources/laws/mi/code/333-16291.txt,144ac62638bb793ca90f5752921d49b302f78a48dce6d9e4a93d76b27b456e7b,2026-12-23
+MI,MCL 333.16299,https://www.legislature.mi.gov/documents/mcl/pdf/mcl-368-1978-15-161.pdf,sources/laws/mi/code/333-16299.txt,9dd2523b2b4b1949c12cb7bb2c1bc2fc7d72b8550972cf79b5de485ab7b02690,2026-12-23
+MI,MCL 333.17768,https://www.legislature.mi.gov/documents/mcl/pdf/mcl-368-1978-15-177.pdf,sources/laws/mi/code/333-17768.txt,1823d8ddfd6109b2a631c743c52b65f12937a69288627aff2cdb77d9fd68740e,2026-12-23
 MI,MCL 550.950,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-550-950,sources/laws/mi/code/550-950.txt,7dcb36d391665c78e3f110d360d4b133e16949bb4d79cf08a665c491bc10fd99,2026-12-23
+MN,Minn. Stat. 151.071,https://www.revisor.mn.gov/statutes/cite/151.071,sources/laws/mn/code/151-071.txt,c72795325c84738cb607d1ba8100bf35434f7471d1b8396fd17a3ed99b7401c6,2026-12-23
 MN,Minn. Stat. 45.027,https://www.revisor.mn.gov/statutes/cite/45.027,sources/laws/mn/code/45-027.txt,2f64371a56d9e7d54095faed0696631b41c1ea8f98b84c91126bc684484a015f,2026-12-23
 MN,Minn. Stat. 62J.96,https://www.revisor.mn.gov/statutes/cite/62J.96,sources/laws/mn/code/62j-96.txt,f55f2f9c7fa0fb16857da0547aaa0f78407692257163f7534075a1e79276ef36,2026-12-23
 MN,Minn. Stat. 62W.03,https://www.revisor.mn.gov/statutes/cite/62W/full,sources/laws/mn/code/62w-03.txt,c041ad5a06a28ec639c9fc67407f3169c63febaba1b6ad852f096315f2bf6449,2026-12-23
 MN,Minn. Stat. 8.31,https://www.revisor.mn.gov/statutes/cite/8.31,sources/laws/mn/code/8-31.txt,1b66ff410bd29f6a3cc7c6a9d57e4725e5d4ed3c4719cf85b9d3b4d95ea176a3,2026-12-23
 MO,RSMo 407.025,https://revisor.mo.gov/main/OneSection.aspx?section=407.025,sources/laws/mo/code/407-025.txt,38dbf91b1b13a82ffbfe5bb3e3fd9d032c8c196f36c2f96e91c1f5d8d310da38,2026-12-23
 MO,RSMo 407.100,https://revisor.mo.gov/main/OneSection.aspx?section=407.100,sources/laws/mo/code/407-100.txt,e9455f0dbccab4251e2ca98f05ba37e9496033f81c39789d58d5bf70057b7b7d,2026-12-23
+MS,Miss. Code 75-24-19 (as HB 1123 of 2023 printed it),https://billstatus.ls.state.ms.us/documents/2023/html/HB/1100-1199/HB1123IN.htm,sources/laws/ms/code/75-24-19.txt,ab7906af30f606797e7bf835cd57ca1bf0dd11d5692e24bbb0ee822f2e6e267c,2026-12-23
+MS,Miss. Code 75-24-9 (as HB 1123 of 2023 printed it),https://billstatus.ls.state.ms.us/documents/2023/html/HB/1100-1199/HB1123IN.htm,sources/laws/ms/code/75-24-9.txt,bf4f63c2f6dbebbf34201aefb2e077640b5c6d84bbc988a2d9d813d1925652be,2026-12-23
+MT,MCA 33-1-317,https://mca.legmt.gov/bills/mca/title_0330/chapter_0010/part_0030/section_0170/0330-0010-0030-0170.html,sources/laws/mt/code/33-1-317.txt,d651d312cc7b8942136dddd18dbad65b9cf7d66c43837ce99cd0bfd83f0135ef,2026-12-23
+MT,MCA 33-1-318,https://mca.legmt.gov/bills/mca/title_0330/chapter_0010/part_0030/section_0180/0330-0010-0030-0180.html,sources/laws/mt/code/33-1-318.txt,3dced9ac9eb50da9115ae5f0bb9daf00dabe7968245ca85b71c9bfdb2a7e9987,2026-12-23
 MT,MCA 33-2-2411,https://mca.legmt.gov/bills/mca/title_0330/chapter_0020/part_0240/section_0110/0330-0020-0240-0110.html,sources/laws/mt/code/33-2-2411.txt,d93ec2ec5096912a98dd967027b929cdd16ff78bd2ccc9b27564c9d756af3a8c,2026-12-23
+MT,MCA 33-22-177,https://mca.legmt.gov/bills/mca/title_0330/chapter_0220/part_0010/section_0770/0330-0220-0010-0770.html,sources/laws/mt/code/33-22-177.txt,5da2570f0831f77e6fe8eb5d2fbba0a537b2d273c50d5bdec499daa3409e0ae9,2026-12-23
 NC,G.S. 58-2-70,https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_58/GS_58-2-70.html,sources/laws/nc/code/58-2-70.txt,8eae6676f358d11154a3f381315d8bd840971fba6babdb87ccaf5aff7c6c1c6c,2026-12-23
+ND,N.D.C.C. 12.1-32-01.1,https://ndlegis.gov/cencode/t12-1c32.pdf,sources/laws/nd/code/12.1-32-01.1.txt,0ceaab8b89bf955981e335a96774da7205b9d49d20f579d9a998fbe9fc6e2c91,2026-12-23
+ND,N.D.C.C. 12.1-32-01,https://ndlegis.gov/cencode/t12-1c32.pdf,sources/laws/nd/code/12.1-32-01.txt,aff9ed0a484747faca6874896682ac4faacf354d4bcb1457bf9b93d1d6dbc227,2026-12-23
+ND,N.D.C.C. 19-02.1-06,https://ndlegis.gov/cencode/t19c02-1.pdf,sources/laws/nd/code/19-02.1-06.txt,a23d86d54acd7114867b1d2350aede9195db80387cd9589af1a5e00add8149c2,2026-12-23
+ND,N.D.C.C. 43-15.3-09,https://ndlegis.gov/cencode/t43c15-3.pdf,sources/laws/nd/code/43-15.3-09.txt,71f0b767d708136a74b7f2e7a4a7b32278c420d66ec2c5b6f76d1e58a3224783,2026-12-23
 NH,RSA 415:20,https://gc.nh.gov/rsa/html/XXXVII/415/415-mrg.htm,sources/laws/nh/code/415-20.txt,0beb3c68fdd1484594e4ea3ed5afcb69ebe8bf42510902dc1f278dc3efe037be,2026-12-23
+NM,"NMSA 1978, 26-1-1",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-1.txt,7816e6b71cf3725d3764e5b810adba9a2c4c564b399f0152930ac1f20cb56985,2026-12-23
+NM,"NMSA 1978, 26-1-2(A)",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-2.txt,6bf44ac295f6a36799972cefccb2ce61cb658d4422daf7f73fcafbd3a74c367c,2026-12-23
+NM,"NMSA 1978, 26-1-26",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-26.txt,9ea637a9061e987a5c7e055548ac1dc25dd78200448fb6725bd3133048172737,2026-12-23
+NM,"NMSA 1978, 26-1-27",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-27.txt,3a947151459946cb7f2866bb62a11bf6f254bf40575b5872d32feef746d6d2d6,2026-12-23
+NM,"NMSA 1978, 26-1-4",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-4.txt,b4258e5f0b7ab3d8391d90218b63e74df331d3dccb59d3230e381eb5353b3d83,2026-12-23
+NM,"NMSA 1978, 26-1-7",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-7.txt,c40f3109c6f4a069f87fa6bc443a8010de50837118884185125e3814cb5745d7,2026-12-23
+NM,"NMSA 1978, 26-1-8",https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do,sources/laws/nm/code/26-1-8.txt,147123675808cbc5117bc5c093ed48084ee695c101e97fe9eb985f971d696e64,2026-12-23
+NM,"NMSA 1978, 59A-1-1",https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do,sources/laws/nm/code/59a-1-1.txt,71e3e75bde312d3b95231d8851c18c2261cd52441bb1a2bd4cc79f97acb7b1ec,2026-12-23
+NM,"NMSA 1978, 59A-1-18",https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do,sources/laws/nm/code/59a-1-18.txt,151c42315ec5d371b3363b41d75d9da1e99742ed41dec6b2c73599437fd1a972,2026-12-23
+NM,"NMSA 1978, 59A-16-30",https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do,sources/laws/nm/code/59a-16-30.txt,fbc43f2fff2804cd74dcf7668d66fc1af6f7b9ca0c61b0c9999f9d3c32e0c05f,2026-12-23
+NM,"NMSA 1978, 59A-2-11",https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do,sources/laws/nm/code/59a-2-11.txt,a3e410d645f2f9321bdb313962c7a5d27981d0dcf1df31ce40747688767d6f24,2026-12-23
+NM,"NMSA 1978, 59A-61-3 (as SB 415 of 2019 printed it)",https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0415.pdf,sources/laws/nm/code/59a-61-3.txt,e3218a85df505fdd5e7398e3d19c785dbd39c82632a44c4f6cfb6885108aae3a,2026-12-23
+NM,"NMSA 1978, 59A-61-9",https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do,sources/laws/nm/code/59a-61-9.txt,e3bd216eac54915ab546ee6e91ce6369a2c440544092ac7f7e1bb3f4b9115886,2026-12-23
 NV,NRS 679A.010,https://www.leg.state.nv.us/nrs/nrs-679a.html,sources/laws/nv/code/679a-010.txt,f2294bd2c86ebe05af798f4bb089ea9b94317120eb866ac9ec930d72dedd31be,2026-12-23
 NV,NRS 679A.180,https://www.leg.state.nv.us/nrs/nrs-679a.html,sources/laws/nv/code/679a-180.txt,c0c28c92feb20612daabb3c9f32b510a33a953135f770eee8a30add69a5e84ce,2026-12-23
+NV,NRS 683A.451,https://www.leg.state.nv.us/nrs/nrs-683a.html,sources/laws/nv/code/683a-451.txt,79f183f075e49f13798ba84a539f6c2b0f7c4799aedebfa488dea3b748d9127f,2026-12-23
+NV,NRS 683A.461,https://www.leg.state.nv.us/nrs/nrs-683a.html,sources/laws/nv/code/683a-461.txt,80901f5516b605d72a889a7cabefbc71e2a05a6922feff3c6a590ee75d12fd84,2026-12-23
+OH,R.C. 3901.011 (as H.B. 645 of the 122nd General Assembly printed it),https://search-prod.lis.state.oh.us/api/v2/general_assembly_122/legislation/hb645/00_IN/pdf/,sources/laws/oh/code/3901.011.txt,a6c93b90e4abea016950f7a29e8b20bdbcb20bbf2d6d9c0f6daa2dca763b815a,2026-12-23
+OH,R.C. 3901.04 (as H.B. 361 of the 122nd General Assembly printed it),https://search-prod.lis.state.oh.us/api/v2/general_assembly_122/legislation/hb361/05_EN/pdf/,sources/laws/oh/code/3901.04.txt,8c9a53fd859937c679ca5ccbcb5b3dc412373e4dce2ffefbc5d1315c51bcb279,2026-12-23
+OH,R.C. 3901.16 (as H.B. 361 of the 122nd General Assembly printed it),https://search-prod.lis.state.oh.us/api/v2/general_assembly_122/legislation/hb361/05_EN/pdf/,sources/laws/oh/code/3901.16.txt,9183c8123e52ced18cc2e12e59ab51b18e4f2d4116a5dedaf0f6407eace7b8cf,2026-12-23
+OH,R.C. 3901.99(A) to (D) (as H.B. 940 of the 136th General Assembly printed it),https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb940/00_IN/pdf/,sources/laws/oh/code/3901.99.txt,938c61255cd7a9e4a9fdc85b9c2d1d9955eb157bb1334b13c78242bd1b1e33b9,2026-12-23
+OH,R.C. 3902.70,https://codes.ohio.gov/ohio-revised-code/chapter-3902,sources/laws/oh/code/3902.70.txt,b220c8c8b798f1f32de99b9f09245907153c5b6b933073d9a2d6605920d52b42,2026-12-23
+OH,R.C. 3902.71,https://codes.ohio.gov/ohio-revised-code/chapter-3902,sources/laws/oh/code/3902.71.txt,40865e81c3b9d97af1a37511f3b1b1d35da31cc3ad6a0c532e91e5067eddb3d1,2026-12-23
+OH,"R.C. 5167.01(A), (J) and (W)",https://codes.ohio.gov/ohio-revised-code/chapter-5167,sources/laws/oh/code/5167.01.txt,8d64a77c939323a9c4bb65e1655654a2d8828d1f73b39de51616fa0394720ec0,2026-12-23
+OH,R.C. 5167.123,https://codes.ohio.gov/ohio-revised-code/chapter-5167,sources/laws/oh/code/5167.123.txt,c728e3ee9a0a0bf491195fb76857264d8025fd104bb60bbac288ecb1e8581127,2026-12-23
 OR,ORS 731.004,https://www.oregonlegislature.gov/bills_laws/ors/ors731.html,sources/laws/or/code/731-004.txt,f0f1744df997a3d5b7561de84279591ec994c8025c602d158e48b6c334685e33,2026-12-23
 OR,ORS 731.988,https://www.oregonlegislature.gov/bills_laws/ors/ors731.html,sources/laws/or/code/731-988.txt,6aada1403170bf293951bc18525565c9bb8a0b80478d30fdd3467ca01f7ab1eb,2026-12-23
+OR,ORS 735.533,https://www.oregonlegislature.gov/bills_laws/ors/ors735.html,sources/laws/or/code/735-533.txt,94ea51eefdc5c7c48c094b415986959b3f3dd1d53ea9e416282999249074aade,2026-12-23
+PA,"Act 205 of 1974, sections 7 to 13",https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1974/0/0205..HTM,sources/laws/pa/code/act-205-of-1974-7-to-13.txt,7c91beeca955f0fd325578d3fc61e64d341a9b0f581f446e8faf81fc499f8fab,2026-12-23
+RI,"130-RICR-00-00-2, section 2.6",https://rules.sos.ri.gov/Regulations/Part/130-00-00-2,sources/laws/ri/code/130-ricr-00-00-2-6.txt,f4c9062a0a46b6b04aa25cbcea268ed3b96598f862b45dc22b27371266108b53,2026-12-23
+RI,R.I. Gen. Laws 5-19.3-8,https://webserver.rilegislature.gov/Statutes/TITLE5/5-19.3/5-19.3-8.htm,sources/laws/ri/code/5-19.3-8.txt,0876e8913d96da9c58b71952bf93cd3823a584493be33c161a448dbc5855d1b0,2026-12-23
 RI,R.I. Gen. Laws 6-13-6,https://webserver.rilegislature.gov/Statutes/TITLE6/6-13/6-13-6.htm,sources/laws/ri/code/6-13-6.txt,b7180f548ccb767a8646a13473a513b21139cdc6a387f3eb9dfcd77fa7d4652d,2026-12-23
 RI,R.I. Gen. Laws 6-13.1-5.2,https://webserver.rilegislature.gov/Statutes/TITLE6/6-13.1/6-13.1-5.2.htm,sources/laws/ri/code/6-13.1-5.2.txt,a2891100fc8036be4db551ff2f57e43edfd7fecc41c08dcc4dda6abc993a2b22,2026-12-23
 RI,R.I. Gen. Laws 6-13.1-8,https://webserver.rilegislature.gov/Statutes/TITLE6/6-13.1/6-13.1-8.htm,sources/laws/ri/code/6-13.1-8.txt,96b5122d2d00daca12ac84f94e11a7af3b90265a59422928efbe9cef05c51589,2026-12-23
+SD,SDCL 37-24-23,https://sdlegislature.gov/api/Statutes/37-24-23.html,sources/laws/sd/code/37-24-23.txt,ad74a0ad32690229a21563783c292424d8ad64724284a8fb51077015db333938,2026-12-23
 SD,SDCL 37-24-27,https://sdlegislature.gov/api/Statutes/37-24-27.html,sources/laws/sd/code/37-24-27.txt,afcaa28e02140530d161af236dc889413e3045d7c17fb4f78fde39c4cc0e1668,2026-12-23
+SD,SDCL 58-29D-31,https://sdlegislature.gov/api/Statutes/58-29D-31.html,sources/laws/sd/code/58-29d-31.txt,914e796bb74d5b474166c6e508a26f6cdfac39f3d5f7a659eaecd54119f88eea,2026-12-23
 SD,SDCL 58-29E-10,https://sdlegislature.gov/api/Statutes/58-29E-10.html,sources/laws/sd/code/58-29e-10.txt,eb367e3a30ea8694bf3f4ff905c5a6383030a6839d45cf7fa26d16f02e2479fc,2026-12-23
+SD,SDCL 58-29E-2,https://sdlegislature.gov/api/Statutes/58-29E.html,sources/laws/sd/code/58-29e-2.txt,922db06e8488f31faa7bb94c2b5a79dd5de4975b36462cae8c0fd2d372b3cdc7,2026-12-23
+SD,SDCL 58-4-28.1,https://sdlegislature.gov/api/Statutes/58-4-28.1.html,sources/laws/sd/code/58-4-28.1.txt,9c7427bc162f058e6aa7408dc3102411dac0ad04b7efc32ac019376415524f22,2026-12-23
+TN,Tenn. Code Ann. 1-3-119,https://tncourts.gov/node/254609,sources/laws/tn/code/1-3-119.txt,04eb0c0e1736f379ba8536b78142f6781ea601645a37102f6421b5253e7413da,2026-12-23
+TN,Tenn. Code Ann. 47-18-109,https://tncourts.gov/node/254609,sources/laws/tn/code/47-18-109.txt,a8035a016a53c366259b0116f632e4dcaedd8d3f841dd205a16459cd78de94a2,2026-12-23
+TN,Tenn. Code Ann. 47-18-114,https://tncourts.gov/node/254609,sources/laws/tn/code/47-18-114.txt,c76d001e2d3c897e9a34cb6a1cbe052c70d4179fe4db2708754beec11789038d,2026-12-23
+TN,Tenn. Code Ann. 56-1-801,https://tncourts.gov/node/254609,sources/laws/tn/code/56-1-801.txt,ccee711aae5ea19b0f7b8c99b79c3feae34b1e7ba3ef146ab9e6ed006f9abcd8,2026-12-23
+TN,Tenn. Code Ann. 56-2-305,https://tncourts.gov/node/254609,sources/laws/tn/code/56-2-305.txt,30f60fd696f5a7b981002a213d25721f093d160a9375ba2f4c529e1a6eeff8cf,2026-12-23
+TN,Tenn. Code Ann. 56-7-2359,https://tncourts.gov/node/254609,sources/laws/tn/code/56-7-2359.txt,9c288c301e9c551fc19cb4daede5253673675f8f6b6e976fc885b33b37b57aa8,2026-12-23
+TN,Tenn. Code Ann. 56-7-3101,https://tncourts.gov/node/254609,sources/laws/tn/code/56-7-3101.txt,af15c984d4ea73b9f509321e82b19e66ad71dd622796d890707066ba303fba19,2026-12-23
+TN,Tenn. Code Ann. 56-7-3110,https://tncourts.gov/node/254609,sources/laws/tn/code/56-7-3110.txt,bb5e4e0eeb42707d2dad5290814905b36012bb118d35547c9b65884d567e9957,2026-12-23
+UT,Utah Code 31A-2-308,https://le.utah.gov/xcode/Title31A/Chapter2/C31A-2-S308_2024050120240501.html,sources/laws/ut/code/31a-2-308.txt,0e34b180bb9a32418999689cc01ff1c65ee9cf9edc0d95f1e8517588d9e0c1a2,2026-12-23
+UT,Utah Code 31A-46-401,https://le.utah.gov/xcode/Title31A/Chapter46/C31A-46-S401_2026050620260506.html,sources/laws/ut/code/31a-46-401.txt,f4fd5da0c1e71f7a0dc3c47f435d98deed7b3a94aafade73183221e3b4578513,2026-12-23
 VA,Va. Code 38.2-218,https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-218/,sources/laws/va/code/38.2-218.txt,3bc499afdcc18583b213a8e16ecffed5955f57f0416217bc4f47b1f0fa4f294d,2026-12-23
+VA,Va. Code 38.2-219,https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-219/,sources/laws/va/code/38.2-219.txt,b23685c81e8c0fe43f554614a0e3d617f48c6f5d1a64931a5be49f0ed87bd09d,2026-12-23
+VA,Va. Code 38.2-220,https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-220/,sources/laws/va/code/38.2-220.txt,3af43b41c60234d029a92fe4e620510b57bc47424626763a1d8e241f49ca7ebf,2026-12-23
+VA,Va. Code 38.2-221,https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-221/,sources/laws/va/code/38.2-221.txt,a74500f40bc40fb3b514c354dce047521f68bd5b3717edffa847aea5dad1ee9d,2026-12-23
+VA,Va. Code 38.2-3466,https://law.lis.virginia.gov/vacode/title38.2/chapter34/section38.2-3466/,sources/laws/va/code/38.2-3466.txt,58008ebe06c1ae5f32019f591d979074d6f9256ea6974e91c786b64259c2b6fa,2026-12-23
+VA,Va. Code 38.2-3469,https://law.lis.virginia.gov/vacode/title38.2/chapter34/section38.2-3469/,sources/laws/va/code/38.2-3469.txt,dfec7e18269f249f63efbfc241e56cedfa3d48e163c51bce770e844d3aa3a52e,2026-12-23
+VA,Va. Code 8.01-221,https://law.lis.virginia.gov/vacode/title8.01/chapter3/section8.01-221/,sources/laws/va/code/8.01-221.txt,85a4a23c320a1100ba6a95ef008c1606db5cd3fb0c75f14654951fdb86374b50,2026-12-23
+VT,18 V.S.A. 7,https://legislature.vermont.gov/statutes/section/18/001/00007,sources/laws/vt/code/18-7.txt,ddedb971a818c7ebfdb75c288a0e1383e59019b16309b0d14ad877dc37848468,2026-12-23
+VT,18 V.S.A. 8,https://legislature.vermont.gov/statutes/section/18/001/00008,sources/laws/vt/code/18-8.txt,a315c625baf59fa3a5918d6ab89b905363a8421e6cfc647e9d57d1a9e0a84584,2026-12-23
+VT,18 V.S.A. 9412,https://legislature.vermont.gov/statutes/fullchapter/18/221,sources/laws/vt/code/18-9412.txt,8f72aecfd0812df29a48b4c72d54a78e08daea0b632a118dfe0fd30761a73315,2026-12-23
 VT,18 V.S.A. 9474,https://legislature.vermont.gov/statutes/section/18/221/09474,sources/laws/vt/code/18-9474.txt,3fe2cdf67daa4e006b0babbc85186de010eec911b9c9708c671cb9a43bd8c6fb,2026-12-23
 VT,8 V.S.A. 3661,https://legislature.vermont.gov/statutes/section/08/101/03661,sources/laws/vt/code/8-3661.txt,2309d10319a53843c520836e0e335bea97dd507aee0f5e426de7936a118db8b5,2026-12-23
 VT,9 V.S.A. 2451a,https://legislature.vermont.gov/statutes/section/09/063/02451a,sources/laws/vt/code/9-2451a.txt,f5b4795fef8df641a4631be40e846c957eba4d45e864d08e9205d14dd73eacb6,2026-12-23
 VT,9 V.S.A. 2458,https://legislature.vermont.gov/statutes/section/09/063/02458,sources/laws/vt/code/9-2458.txt,2abf5d9150b944b420531bbb42f21db0596713612278b65c2a20f01b7d47ec02,2026-12-23
 VT,9 V.S.A. 2461,https://legislature.vermont.gov/statutes/section/09/063/02461,sources/laws/vt/code/9-2461.txt,ab6ace86d3b9fa94e97abf146cc283a17557c93561755cbd6a41f3e0344a936d,2026-12-23
+WA,RCW 19.86.140,https://lawfilesext.leg.wa.gov/law/RCWArchive/2025/pdf/RCW%20%2019%20%20TITLE/RCW%20%2019%20.%2086%20%20CHAPTER/RCW%20%2019%20.%2086%20.140.pdf,sources/laws/wa/code/19-86-140.txt,6cab5bf9a262f8987180be40153fa7e9673c77736f63261243861d858f9ad129,2026-12-23
+WV,W. Va. Code R. 114-99-8,https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=56017&Format=WORD&KeyWord=,sources/laws/wv/code/114-99-8.txt,4ed0d7473def91d91c6d8a34801c82a5490cea4f5e0185ecb9f66c111fc7fb95,2026-12-23
 WV,W. Va. Code 33-11-6,https://code.wvlegislature.gov/33-11-6/,sources/laws/wv/code/33-11-6.txt,04f2aeb28dcf6ff54d9eecb81d56ce3610e842f5fd2fccdab450735eda7f5899,2026-12-23
 WV,W. Va. Code 46A-7-111,https://code.wvlegislature.gov/46A-7-111/,sources/laws/wv/code/46a-7-111.txt,83ab5a6273e8fc94455af51c9df0734cb42f0b76ba02f6c20ddc4b7d436edf6f,2026-12-23
+WV,W. Va. Code 55-7-9,https://code.wvlegislature.gov/55-7-9/,sources/laws/wv/code/55-7-9.txt,2f6b49e16e6aae754ec31d4dc858fe578d7f1fa788ea275bfb6d71e8591c5a16,2026-12-23

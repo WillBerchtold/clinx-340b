@@ -119,7 +119,7 @@ def test_a_repository_without_the_table_still_builds(make_repo: Maker) -> None:
         ({"sue_for": ""}, "sue_for says what a court may give"),
         ({"clinic_can_sue": "no"}, "sue_for says what a court may give"),
         ({"pharmacy_can_sue": "not settled"}, "open_point says why"),
-        ({"open_point": "Section 9 was not read"}, "open_point is a full sentence"),
+        ({"open_point": "Section 9 names no office"}, "open_point is a full sentence"),
         ({"open_point": "The act should have said more."}, "say what the text says"),
         ({"sue_quote": "A pharmacy may sue a manufacturer"}, "not in .* word for word"),
         ({"sue_quote": "A manufacturer"}, "is words from the text"),
@@ -129,7 +129,7 @@ def test_a_repository_without_the_table_still_builds(make_repo: Maker) -> None:
         ({"penalty": "$100 | $200"}, "as many entries as each other"),
         ({"penalty_section": ""}, "as many entries as each other"),
         ({"agency_can": ""}, "as many entries as each other"),
-        ({"agency_can": "Sue for a penalty."}, "names the section, or says it was not read"),
+        ({"agency_can": "Sue for a penalty."}, "names the section that gives the power"),
         ({"agency_can": "Sue (R.I. Gen. Laws 0-0-1)"}, "agency_can is a full sentence"),
         ({"open_point": 'It says "a fine of two hundred dollars".'}, "not in a saved text"),
         ({"open_point": 'It says "The section\'s own words".'}, "not in a saved text"),
@@ -159,11 +159,8 @@ def test_every_law_is_there_once(make_repo: Maker) -> None:
             load(write_who(root, rows))
 
 
-def test_a_power_on_a_section_not_read_says_so(make_repo: Maker) -> None:
-    row = who_row(
-        agency_can="Act under a section that was not read.",
-        open_point='The law says "shall not deny a 340B drug" and names no office.',
-    )
+def test_words_in_quotation_marks_may_stand_in_the_law(make_repo: Maker) -> None:
+    row = who_row(open_point='The law says "shall not deny a 340B drug" and names no office.')
     assert load(write_who(make_repo(), [row])) == [row]
 
 
@@ -183,6 +180,13 @@ def test_a_code_section_is_what_its_row_says(
     root = write_who(make_repo(), [who_row()], code_row(**changes))
     with pytest.raises(DataError, match=message):
         load_code_sections(root)
+
+
+def test_a_section_may_be_read_in_the_code_its_page_links_to(make_repo: Maker) -> None:
+    linked = CODE.replace(f"from {ADDRESS} on", f"from the code that {ADDRESS} links to, on")
+    assert linked != CODE
+    root = write_who(make_repo(), [who_row()], content=linked)
+    assert load_code_sections(root) == [code_row(linked)]
 
 
 def test_no_code_file_is_kept_without_a_row_and_a_cell_that_uses_it(make_repo: Maker) -> None:

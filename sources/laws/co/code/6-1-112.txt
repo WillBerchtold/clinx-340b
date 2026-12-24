@@ -1,5 +1,5 @@
-[ClinX] C.R.S. 6-1-112(1) and (2), read from https://olls.info/crs/crs2026-title-06.htm on 2026-12-23.
-[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out. Subsections (1) and (2) are kept whole; the saved page breaks off inside subsection (3), so subsections (3) and (4) are not here.
+[ClinX] C.R.S. 6-1-112, read from https://olls.info/crs/crs2026-title-06.htm on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
 
 6-1-112. Civil penalties -
 definition.
@@ -90,3 +90,16 @@ cy pres doctrine within two years after receipt by the attorney general.
 (2) For
 accounting purposes, a fine or penalty received by the state under this article
 1 is a damage award.
+
+(3) The
+attorney general or district attorney shall transmit any civil penalty
+collected in accordance with this section for a violation described in section
+38-12-1106 and enforced under section 6-1-105 (1)(z) to the state treasurer for
+deposit in the mobile home park water quality fund created in section
+25-8-1006.
+
+(4) The
+attorney general or district attorney shall transmit any civil penalty
+collected in accordance with this section for a violation described in section
+6-1-105 (1)(iiii) to the state treasurer for deposit in the Colorado state
+veterans trust fund created in section 28-5-709.

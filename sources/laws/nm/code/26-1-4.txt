@@ -1,0 +1,8 @@
+[ClinX] NMSA 1978, 26-1-4, read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+26-1-4. Power to enjoin violations.
+
+In addition to the remedies provided the board is authorized to apply to the district court for, and the court shall have jurisdication [jurisdiction] upon hearing and for cause shown, to grant a temporary or permanent injunction restraining any other person from violating any provision of Section 3 [26-1-3 NMSA 1978] of the New Mexico Drug and Cosmetic Act [New Mexico Drug Device and Cosmetic Act], irrespective of whether or not there exists an adequate remedy at law.
+
+History: 1953 Comp., § 54-6-29, enacted by Laws 1967, ch. 23, § 4.

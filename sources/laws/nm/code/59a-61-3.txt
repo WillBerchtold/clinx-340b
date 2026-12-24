@@ -1,0 +1,30 @@
+[ClinX] NMSA 1978, 59A-61-3 (as SB 415 of 2019 printed it), read from https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0415.pdf on 2026-12-23.
+[ClinX] The section's own words as SB 415 of 2019 (Laws 2019, ch. 269, sec. 2), which amended it, printed them; the page labels are taken off. A later change would not show here.
+
+59A-61-3. LICENSURE--INITIAL APPLICATION--ANNUAL RENEWAL REQUIRED--REVOCATION.--
+
+A. A person shall not operate as a pharmacy benefits manager unless licensed by the superintendent in accordance with the Pharmacy Benefits Manager Regulation Act and applicable federal and state laws. A licensee shall renew the licensee's pharmacy benefits manager license annually.
+
+B. An initial application and a renewal application for licensure as a pharmacy benefits manager shall be made on a form and in a manner provided for by the superintendent, but at a minimum shall require:
+
+(1) the identity of the pharmacy benefits manager;
+
+(2) the name and business address of the contact person for the pharmacy benefits manager;
+
+(3) where applicable, the federal employer identification number for the pharmacy benefits manager; and
+
+(4) any other information specified in rules promulgated by the superintendent.
+
+C. The superintendent shall enforce and promulgate rules to implement the provisions of the Pharmacy Benefits Manager Regulation Act and may suspend or revoke a license issued to a pharmacy benefits manager or deny an application for a license or renewal of a license if:
+
+(1) the pharmacy benefits manager is operating in contravention of its application;
+
+(2) the pharmacy benefits manager has failed to continuously meet or comply with the requirements for issuance or maintenance of a license; or
+
+(3) the pharmacy benefits manager has failed to comply with applicable state or federal laws or rules.
+
+D. If the license of a pharmacy benefits manager is revoked, the manager shall proceed, immediately following the effective date of the order of revocation, to conclude its affairs, notify each pharmacy in its network and conduct no further pharmacy benefits management services in the state, except as may be essential to the orderly conclusion of its affairs. The superintendent may permit further operation of the pharmacy benefits manager if the superintendent finds it to be in the best interest of patients.
+
+E. A person whose pharmacy benefits manager license has been denied, suspended or revoked may seek review of the denial, suspension or revocation pursuant to the provisions of Chapter 59A, Article 4 NMSA 1978.
+
+F. Nothing in the Pharmacy Benefits Manager Regulation Act shall be construed to authorize a pharmacy benefits manager to transact the business of insurance.

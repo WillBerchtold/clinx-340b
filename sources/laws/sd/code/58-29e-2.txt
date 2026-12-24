@@ -1,0 +1,5 @@
+[ClinX] SDCL 58-29E-2, read from https://sdlegislature.gov/api/Statutes/58-29E.html on 2026-12-23.
+[ClinX] The page of the whole chapter. The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+58-29E-2. Licensure requirement--Pharmacy benefit manager.
+A person may not act as a pharmacy benefit manager in this state without a license to operate as a third party administrator pursuant to chapter 58-29D. Sections 58-29D-26, 58-29D-27, and 58-29D-29 do not apply to pharmacy benefits managers.

@@ -1,0 +1,6 @@
+[ClinX] O.C.G.A. 51-1-6, read from https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t51-(v39)-2017-pdf.pdf on 2026-12-23.
+[ClinX] The section's own words as the 2017 edition of the code printed them; history lines and notes are left out.
+
+51-1-6. Recovery of damages upon breach of legal duty.
+
+When the law requires a person to perform an act for the benefit of another or to refrain from doing an act which may injure another, although no cause of action is given in express terms, the injured party may recover for the breach of such legal duty if he suffers damage thereby.

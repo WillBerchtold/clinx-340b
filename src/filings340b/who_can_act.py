@@ -7,8 +7,7 @@ carries its section, words copied from that section and the saved file they stan
 
 The file is the law's own saved text, or a section of the state code under
 ``sources/laws/<state>/code/``. ``laws/code-sections.csv`` lists those sections with their
-addresses. A section is saved whole, or with the subsections its name lists; a cell that
-rests on a section that is not saved says so with the words "not read".
+addresses. A section is saved whole, or with the subsections its name lists.
 
 What an agency can do names the section that gives the power. Words in quotation marks in
 a cell stand in a saved text of the same state.
@@ -61,7 +60,8 @@ WHO_COLUMNS = [
 ]
 CODE_COLUMNS = ["state", "section", "url", "text", "sha256", "read_on"]
 
-# The four answers. "not said" is not a "no": the text gives no right to sue and bars none.
+# The four answers. "not said" is not a "no": neither the law nor the laws it sends a breach to
+# give or bar a suit. "not settled": the words can be read two ways, or a general law may give one.
 ANSWERS = ("yes", "no", "not said", "not settled")
 
 # Columns that hold more than one entry, joined with this mark, in the same order.
@@ -74,7 +74,6 @@ TOGETHER = (
 _IN_OUR_WORDS = ("sue_for", "agency_can", "penalty", "complaint_note", "open_point")
 _SENTENCES = ("sue_for", "complaint_note", "open_point")
 
-NOT_READ = "not read"
 _NAMES_A_SECTION = re.compile(r"\([^()]*\d.*\)")
 _IN_QUOTATION_MARKS = re.compile(r'"([^"]+)"')
 
@@ -97,8 +96,13 @@ def load_code_sections(root: Path) -> Table:
         content = path.read_bytes()
         if hashlib.sha256(content).hexdigest() != row["sha256"]:
             raise DataError(f"{where}: {row['text']} is not the file whose SHA-256 the row names")
-        opening = f"{HEADER_MARK}{row['section']}, read from {row['url']} on {row['read_on']}.\n"
-        if not content.decode("utf-8").startswith(opening + HEADER_MARK):
+        # The address is the page the section stands on, or a state's page that links to its code.
+        places = (row["url"], f"the code that {row['url']} links to,")
+        openings = tuple(
+            f"{HEADER_MARK}{row['section']}, read from {place} on {row['read_on']}.\n{HEADER_MARK}"
+            for place in places
+        )
+        if not content.decode("utf-8").startswith(openings):
             raise DataError(f"{where}: {row['text']} does not open with its ClinX header")
     order = [(r["state"], r["text"]) for r in listed]
     if order != sorted(set(order)):
@@ -167,8 +171,8 @@ def _check_answers(row: dict[str, str]) -> None:
         if row[column] and not row[column].endswith("."):
             raise DataError(f"{law}: {column} is a full sentence")
     for power in _entries(row["agency_can"]):
-        if not _NAMES_A_SECTION.search(power) and NOT_READ not in power:
-            raise DataError(f"{law}: agency_can names the section, or says it was not read")
+        if not _NAMES_A_SECTION.search(power):
+            raise DataError(f"{law}: agency_can names the section that gives the power")
         if not power.endswith("."):
             raise DataError(f"{law}: agency_can is a full sentence")
     if _a_date(row["read_on"], f"{law} read_on") is None:

@@ -1,0 +1,30 @@
+[ClinX] Act 205 of 1974, sections 7 to 13, read from https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1974/0/0205..HTM on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+Section 7. Power of Commissioner.--The commissioner may examine and investigate the affairs of every person engaged in the business of insurance in this State in order to determine whether such person has been or is engaged in any unfair method of competition or in any unfair or deceptive act or practice prohibited by this act.
+
+Section 8. Administrative Hearing.--(a) If, as a result of investigation, the commissioner has good cause to believe that any person is violating any provision of this act, the commissioner shall send notice of the violation by certified mail to the person believed to be in violation. The notice shall state the time and place for hearing which shall not be less than thirty days from the date of such notice.
+
+(b) At the time and place fixed for the hearing in the notice, the person shall have an opportunity to be heard and to show cause why an order should not be made by the commissioner to cease and desist from acts constituting a violation of this act and why administrative penalties should not be assessed.
+
+(c) Upon good cause shown, the commissioner shall permit any person to intervene, appear and be heard at the hearing, either in person or by counsel.
+
+(d) The commissioner may administer oaths, examine and cross-examine witnesses, receive oral and documentary evidence and subpoena witnesses, compel their attendance and require the production of books, papers, records or other documents which he deems relevant to the hearing. The commissioner shall cause a record of all evidence and all proceedings at the hearing to be kept.
+
+(e) Following the hearing, the commissioner shall issue a written order resolving the factual issues presented at the hearing and stating what remedial action, if any, is required of the person charged. The commissioner shall send a copy of the order to those persons participating in the hearing.
+
+Section 9. Administrative Penalty.--Upon a determination by hearing that this act has been violated, the commissioner may issue an order requiring the person to cease and desist from engaging in such violation or, if such violation is a method of competition, act or practice defined in section 5 of this act, the commissioner may suspend or revoke the person's license.
+
+Section 10. Injunction.--If the alleged violator fails to comply with an order of the commissioner following hearing to cease and desist from unfair methods of competition or an unfair or deceptive act or practice, the commissioner may cause an action for injunction to be filed in the Commonwealth Court or the court of common pleas of the county in which the violation occurred.
+
+Section 11. Civil Penalties.--In addition to any penalties imposed pursuant to this act, the court may, in an action filed by the commissioner, impose the following civil penalties:
+
+(1) for each method of competition, act or practice defined in section 5 of this act and in violation of this act which the person knew or reasonably should have known was such a violation, a penalty of not more than five thousand dollars ($5,000) for each violation but not to exceed an aggregate penalty of fifty thousand dollars ($50,000) in any six month period;
+
+(2) for each method of competition, act or practice defined in section 5 of this act and in violation of this act which the person did not know nor reasonably should have known was such a violation, a penalty of not more than one thousand dollars ($1,000) for each violation but not to exceed an aggregate penalty of ten thousand dollars ($10,000) in any six month period; and
+
+(3) for each violation of an order issued by the commissioner pursuant to section 9 of this act, while such order is in effect, a penalty of not more than ten thousand dollars ($10,000).
+
+Section 12. Judicial Review.--(12 repealed Apr. 28, 1978, P.L.202, No.53)
+
+Section 13. Provisions of Act Additional to Existing Law.--The powers vested in the commissioner by this act are additional to any other powers to enforce any penalties, fines or forfeitures authorized by law with respect to the methods, acts and practices declared to be unfair and deceptive.

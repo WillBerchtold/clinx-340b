@@ -1,0 +1,6 @@
+[ClinX] 18 V.S.A. 8, read from https://legislature.vermont.gov/statutes/section/18/001/00008 on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§ 8. Prosecutions; penalties
+
+The State’s Attorney to whom the Commissioner of Health reports a violation of this title shall cause proceedings to be commenced and prosecution in the proper court without delay for the enforcement of penalties as in such case provided.

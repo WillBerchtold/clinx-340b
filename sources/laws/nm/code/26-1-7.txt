@@ -1,0 +1,8 @@
+[ClinX] NMSA 1978, 26-1-7, read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+26-1-7. Attorney general or district attorney to institute prosecutions.
+
+It is the duty of the attorney general or the various district attorneys of this state to whom the board reports any violation of the New Mexico Drug, Device and Cosmetic Act to cause appropriate proceedings to be instituted in the proper courts without delay and to be prosecuted in the manner required by law.
+
+History: 1953 Comp., § 54-6-32, enacted by Laws 1967, ch. 23, § 7; 2005, ch. 152, § 2.
