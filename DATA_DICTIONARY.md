@@ -324,7 +324,7 @@ Who can act when a law is broken: one row for each row of `state-laws.csv`, in t
 | Column | Meaning |
 |---|---|
 | `law_id` | The law, as in `state-laws.csv` |
-| `clinic_can_sue` | Whether a covered entity can sue over a breach: `yes`, `no`, `not said` or `not settled`. `not said` means that neither the law nor the laws it sends a breach to give or bar a suit; it does not mean no. `not settled` means that the words can be read two ways, or that a general law of the state may give a suit |
+| `clinic_can_sue` | Whether a covered entity can sue over a breach: `yes`, `no`, `not said` or `not settled`. `no` means that the law itself says that a breach gives no private suit. `not said` means that neither the law nor the laws it sends a breach to give or bar a suit; it does not mean no. `not settled` means that the words can be read two ways, or that a general law of the state may give a suit |
 | `pharmacy_can_sue` | The same for the covered entity's contract pharmacy |
 | `sue_for` | What a court may give. Blank unless one of the two answers is `yes` |
 | `sue_section` | The section the answer rests on. Blank where both answers are `not said`. For `not settled`, the words that leave the question open |

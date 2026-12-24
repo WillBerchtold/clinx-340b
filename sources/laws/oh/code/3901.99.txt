@@ -1,0 +1,10 @@
+[ClinX] R.C. 3901.99(A) to (D) (as H.B. 940 of the 136th General Assembly printed it), read from https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb940/00_IN/pdf/ on 2026-12-23.
+[ClinX] Divisions (A) to (D) as H.B. 940 of the 2025-2026 session, as introduced, printed them, without a mark of change; division (E) is the bill's own addition and is left out, and so are its line numbers. A later change would not show here.
+
+Sec. 3901.99. (A) Whoever violates section 3901.09 of the Revised Code shall be fined not less than twenty-five nor more than five hundred dollars.
+
+(B) Whoever violates any law relating to the superintendent of insurance, or any law of this state relating to insurance as defined in division (A)(1) of section 3901.04 of the Revised Code, for the violation of which no penalty is otherwise provided in the Revised Code, shall be fined not more than twenty-five thousand dollars, imprisoned not more than six months, or both.
+
+(C) Whoever violates section 3901.54 of the Revised Code is guilty of a felony of the fifth degree.
+
+(D) Whoever violates division (J)(2) of section 3901.07 of the Revised Code is guilty of a misdemeanor of the first degree.

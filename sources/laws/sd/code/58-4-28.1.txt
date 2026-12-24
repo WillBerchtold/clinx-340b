@@ -1,0 +1,6 @@
+[ClinX] SDCL 58-4-28.1, read from https://sdlegislature.gov/api/Statutes/58-4-28.1.html on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+58-4-28.1. Money penalty in lieu of license suspension or other action--Hearing.
+In any case in which the director has the power to deny an application or registration, or to revoke, refuse to renew, or suspend the license of any insurance producer, administrator, licensee, or entity required to be registered under this title, or the certificate of authority of any insurance company or health maintenance organization, the director may impose a specified money penalty to be paid within a specified time in lieu of a license suspension or other permitted action. No penalty may be imposed under this section prior to a hearing conducted pursuant to chapter 1-26 unless the applicant, licensee, or registrant agrees to the penalty in writing.
+The money penalty may not exceed five thousand dollars for an insurance producer or twenty-five thousand dollars for an insurer, administrator, health maintenance organization, licensee, or registrant for each offense.
