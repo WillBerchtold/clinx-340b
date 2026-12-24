@@ -1,0 +1,6 @@
+[ClinX] Va. Code 38.2-221, read from https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-221/ on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§ 38.2-221. Enforcement of penalties.
+
+The Commission may impose, enter judgment for, and enforce any civil penalty or other penalty pronounced against any person for violating any of the provisions of this title, subject to the hearing provisions of § 12.1-28. The power and authority conferred upon the Commission by this section shall be in addition to and not in substitution for the power and authority conferred upon the courts by general law to impose civil penalties for violations of the laws of this Commonwealth.

@@ -56,9 +56,9 @@ How to read it:
 - **Every link goes to a legislature's or a state office's own site.** [`laws/hosts.csv`](laws/hosts.csv) lists them. No row was taken from a tracker or from someone else's summary.
 - **A blank means the official page does not print it.** A signing date, an effective date, a bill number or an act number is filled only where a saved page prints it. Montana's code, for one, prints the chapter of an act and not its bill number.
 - **Each law has one or more of seven kinds**: contract pharmacy access, payer and PBM non-discrimination, reporting, Medicaid, use of savings, study, and other 340B provisions. [`laws/kinds.csv`](laws/kinds.csv) says what each means.
-- **"Not said" is not "no".** In the table on who can act, `not said` means the texts that were read give no right to sue and bar none. `not settled` means a section was not read or its words do not decide it, and the row says which.
+- **"Not said" is not "no".** In the table on who can act, `not said` means that neither the law nor the laws it sends a breach to give or bar a suit. `not settled` means that the words can be read two ways, or that a general law of the state may give a suit; `open_point` says which.
 - **No row for a state means none was found, not that none exists.** No law is listed for Alaska, the District of Columbia, Florida, Kansas, Massachusetts, New Jersey, New York, South Carolina, Wisconsin or Wyoming. Alaska, Florida, Kansas, New York and South Carolina have entries in the not-listed file, each with what was read and why it is not a row. If you know of a law that is missing, open an issue with the link to the state's page.
-- **It is a list of what was enacted.** It does not follow court cases about these laws, bills that have not passed, or how a law is enforced in practice. The summaries are plain-words descriptions; the law's own text is the record. None of it is legal advice.
+- **It is a list of what was enacted.** It does not follow court cases about these laws beyond the rulings named in the table on who can act, bills that have not passed, or how a law is enforced in practice. The summaries are plain-words descriptions; the law's own text is the record. None of it is legal advice.
 
 [METHODS.md](METHODS.md) section 10 says how each law was found, read and checked.
 

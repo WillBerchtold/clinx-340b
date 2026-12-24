@@ -1,0 +1,8 @@
+[ClinX] R.I. Gen. Laws 5-19.3-8, read from https://webserver.rilegislature.gov/Statutes/TITLE5/5-19.3/5-19.3-8.htm on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§ 5-19.3-8. Violations.
+
+(a) A violation of chapter 13.1 of title 6 (“deceptive trade practices”) shall occur each time a prohibited act is committed.
+
+(b) The commission of any act prohibited by this chapter is considered a violation of chapter 13 of title 6 (“unfair sales practices”), as may be amended from time to time, and subject to any penalties thereunder.

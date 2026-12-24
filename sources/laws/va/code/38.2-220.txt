@@ -1,0 +1,6 @@
+[ClinX] Va. Code 38.2-220, read from https://law.lis.virginia.gov/vacode/title38.2/chapter2/section38.2-220/ on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§ 38.2-220. Injunctions.
+
+The Commission shall have the jurisdiction and powers of a court of equity to issue temporary and permanent injunctions restraining acts which violate or attempt to violate provisions of this title and to enforce the injunctions by civil penalty or imprisonment.

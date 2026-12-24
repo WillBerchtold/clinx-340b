@@ -1,0 +1,10 @@
+[ClinX] NMSA 1978, 26-1-2(A), read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. Of the section's definitions, only A, the meaning of "board", is kept, with its opening words and its history line; the site's menus and notes are left out.
+
+26-1-2. Definitions.
+
+As used in the New Mexico Drug, Device and Cosmetic Act:
+
+A. "board" means the board of pharmacy or its duly authorized agent;
+
+History: 1953 Comp., § 54-6-27, enacted by Laws 1967, ch. 23, § 2; 1971, ch. 245, § 2; 1972, ch. 84, § 43; 1977, ch. 117, § 1; 1987, ch. 270, § 2; 1997, ch. 240, § 1; 1997, ch. 244, § 1; 1997, ch. 253, § 2; 1999, ch. 298, § 1; 2001, ch. 50, § 1; 2002, ch. 100, § 1; 2005, ch. 152, § 1; 2008, ch. 9, § 3; 2008, ch. 44, § 4; 2009, ch. 102, § 1; 2011, ch. 113, § 1; 2013, ch. 157, § 1; 2015, ch. 131, § 6; 2017, ch. 48, § 1; 2019, ch. 11, § 1; 2019, ch. 244, § 14.

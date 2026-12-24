@@ -1,0 +1,22 @@
+[ClinX] Tenn. Code Ann. 1-3-119, read from the code that https://tncourts.gov/node/254609 links to, on 2026-12-23.
+[ClinX] The state's free public copy of its code, hosted by LexisNexis, opened by hand in a browser and current through the 2026 Regular Session and the 2026 2nd Extraordinary Session. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+1-3-119. Express language required to create or confer a private right of action.
+
+(a) In order for legislation enacted by the general assembly to create or confer a private right of action, the legislation must contain express language creating or conferring the right.
+
+(b) In the absence of the express language required by subsection (a), no court of this state, licensing board or administrative agency shall construe or interpret a statute to impliedly create or confer a private right of action except as otherwise provided in this section.
+
+(c) Nothing in this section shall be construed in any way to impair the ability of a court to:
+
+(1) Recognize a private right of action that was recognized before July 1, 2012, by the courts of this state as arising under a statute, unless the statute is amended after July 1, 2012, to expressly bar the private right of action;
+
+(2) Create or confer a private right of action in the absence of a controlling statute on each cause of action contained in the complaint if such action is based on the common law;
+
+(3) Utilize the doctrine of negligence per se; or
+
+(4) Recognize a private right of action commenced by a state or local governmental entity to collect any fees owed for a governmental service or to recover such fees from a party that is obligated to bill and collect fees owed others for a governmental service.
+
+(d) Nothing in this section shall be construed in any way to impair the ability of a state or local regulatory or licensing agency to enforce rules pursuant to the Uniform Administrative Procedures Act, compiled in title 4, chapter 5, if such rules were duly enacted through the rulemaking authority granted to any such agency by statute.
+
+History: Acts 2012, ch. 759, § 1.

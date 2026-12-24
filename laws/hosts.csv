@@ -4,7 +4,9 @@ aldoi.gov,AL,Alabama Department of Insurance
 alison.legislature.state.al.us,AL,Alabama Legislature
 arkleg.state.ar.us,AR,Arkansas General Assembly
 insurance.arkansas.gov,AR,Arkansas Insurance Department
+portal.insurance.arkansas.gov,AR,Arkansas Insurance Department
 www.azleg.gov,AZ,Arizona State Legislature
+downloads.leginfo.legislature.ca.gov,CA,California Legislature
 leginfo.legislature.ca.gov,CA,California Legislature
 vig.cdn.sos.ca.gov,CA,California Secretary of State
 leg.colorado.gov,CO,Colorado General Assembly
@@ -49,6 +51,7 @@ governor.nebraska.gov,NE,Office of the Governor of Nebraska
 nebraskalegislature.gov,NE,Nebraska Legislature
 www.nebraskalegislature.gov,NE,Nebraska Legislature
 gc.nh.gov,NH,New Hampshire General Court
+nmonesource.com,NM,New Mexico Compilation Commission
 www.nmlegis.gov,NM,New Mexico Legislature
 www.osi.state.nm.us,NM,New Mexico Office of Superintendent of Insurance
 www.leg.state.nv.us,NV,Nevada Legislature
@@ -64,12 +67,14 @@ www.oregonlegislature.gov,OR,Oregon State Legislature
 www.legis.state.pa.us,PA,Pennsylvania General Assembly
 www.pa.gov,PA,Commonwealth of Pennsylvania
 www.palegis.us,PA,Pennsylvania General Assembly
+rules.sos.ri.gov,RI,Rhode Island Department of State
 webserver.rilegislature.gov,RI,Rhode Island General Assembly
 www.scstatehouse.gov,SC,South Carolina Legislature
 dlr.sd.gov,SD,South Dakota Department of Labor and Regulation
 mylrc.sdlegislature.gov,SD,South Dakota Legislature
 sdlegislature.gov,SD,South Dakota Legislature
 publications.tnsosfiles.com,TN,Tennessee Secretary of State
+tncourts.gov,TN,Tennessee State Courts
 wapp.capitol.tn.gov,TN,Tennessee General Assembly
 capitol.texas.gov,TX,Texas Legislature Online
 insurance.utah.gov,UT,Utah Insurance Department
@@ -80,5 +85,6 @@ legacylis.virginia.gov,VA,"Virginia General Assembly, Legislative Information Sy
 legislature.vermont.gov,VT,Vermont General Assembly
 app.leg.wa.gov,WA,Washington State Legislature
 lawfilesext.leg.wa.gov,WA,Washington State Legislature
+apps.sos.wv.gov,WV,West Virginia Secretary of State
 code.wvlegislature.gov,WV,West Virginia Legislature
 www.wvlegislature.gov,WV,West Virginia Legislature

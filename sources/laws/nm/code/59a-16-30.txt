@@ -1,0 +1,14 @@
+[ClinX] NMSA 1978, 59A-16-30, read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+59A-16-30. Private right of action.
+
+Any person covered by Chapter 59A, Article 16 NMSA 1978 who has suffered damages as a result of a violation of that article by an insurer or agent is granted a right to bring an action in district court to recover actual damages. Costs shall be allowed to the prevailing party unless the court otherwise directs. The court may award attorneys' fees to the prevailing party if:
+
+A. the party complaining of the violation of that article has brought an action that he knew to be groundless; or
+
+B. the party charged with the violation of that article has willfully engaged in the violation.
+
+The relief provided in this section is in addition to remedies otherwise available against the same conduct under the common law or other statutes of this state; provided, however, that the Workers' Compensation Act [Chapter 52, Article 1 NMSA 1978] and the New Mexico Occupational Disease Disablement Law provide exclusive remedies.
+
+History: Laws 1984, ch. 127, § 296.1; 1990 (2nd S.S.), ch. 2, § 91.

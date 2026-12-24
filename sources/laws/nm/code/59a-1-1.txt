@@ -1,0 +1,8 @@
+[ClinX] NMSA 1978, 59A-1-1, read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18562/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+59A-1-1. Short title.
+
+Chapter 59A NMSA 1978 [except for 59A-30A-1 to 59A-30A-18 NMSA 1978, and 59A-42A-1 to 59A-42A-9 NMSA 1978] shall be known and may be cited as the New Mexico Insurance Code and, in this chapter, may also be referred to as the "Insurance Code".
+
+History: 1978 Comp., § 59A-1-1, enacted by Laws 1993, ch. 320, § 1.

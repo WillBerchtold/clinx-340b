@@ -1,0 +1,14 @@
+[ClinX] R.C. 5167.01(A), (J) and (W), read from https://codes.ohio.gov/ohio-revised-code/chapter-5167 on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser. Of the section's definitions, only (A), (J) and (W) are kept. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+Section 5167.01 | Definitions.
+
+As used in this chapter:
+
+(A) "340B grantee" means an entity described in section 340B(a)(4)(A)-(K) of the "Public Health Service Act," 42 U.S.C. 256b(a)(4)(A)-(K) that is designated as an active (A)-(K) entity under the health resources and services administration covered entity daily report, and includes any pharmacy under contract with the entity to dispense drugs on behalf of the entity.
+
+(J) "Medicaid managed care organization" means a managed care organization under contract with the department of medicaid pursuant to section 5167.10 of the Revised Code.
+
+(W) "Third-party administrator" means any person who adjusts or settles claims on behalf of an insuring entity in connection with life, dental, health, prescription drugs, or disability insurance or self-insurance programs and includes a pharmacy benefit manager.
+
+Effective: September 30, 2025. Latest Legislation: House Bill 96 - 136th General Assembly.

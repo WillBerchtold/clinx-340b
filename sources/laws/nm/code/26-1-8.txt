@@ -1,0 +1,8 @@
+[ClinX] NMSA 1978, 26-1-8, read from https://nmonesource.com/nmos/nmsa-unanno/en/item/18526/index.do on 2026-12-23.
+[ClinX] The page of the whole chapter, opened by hand in a browser; the section is found there by its number. The section's own words and its history line are kept; the site's menus and notes are left out.
+
+26-1-8. Minor violations of act; warnings authorized.
+
+Nothing in the New Mexico Drug and Cosmetic Act [New Mexico Drug, Device and Cosmetic Act] shall be construed as requiring the board to report for the institution of proceedings, minor violations of the New Mexico Drug and Cosmetic Act [New Mexico Drug, Device and Cosmetic Act], whenever the board believes that the public interest will be adequately served in the circumstances by a suitable written notice or warning.
+
+History: 1953 Comp., § 54-6-33, enacted by Laws 1967, ch. 23, § 8.

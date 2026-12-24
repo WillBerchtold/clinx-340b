@@ -1,0 +1,6 @@
+[ClinX] KRS 446.070, read from https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=19395 on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+446.070 Penalty no bar to civil recovery.
+
+A person injured by the violation of any statute may recover from the offender such damages as he sustained by reason of the violation, although a penalty or forfeiture is imposed for such violation.

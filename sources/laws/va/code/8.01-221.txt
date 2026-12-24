@@ -1,0 +1,6 @@
+[ClinX] Va. Code 8.01-221, read from https://law.lis.virginia.gov/vacode/title8.01/chapter3/section8.01-221/ on 2026-12-23.
+[ClinX] The section's own words as the page printed them; the site's menus, history lines and notes are left out.
+
+§ 8.01-221. Damages from violation of statute, remedy therefor and penalty.
+
+Any person injured by the violation of any statute may recover from the offender such damages as he may sustain by reason of the violation, even though a penalty or forfeiture for such violation be thereby imposed, unless such penalty or forfeiture be expressly mentioned to be in lieu of such damages. And the damages so sustained together with any penalty or forfeiture imposed for the violation of the statute may be recovered in a single action when the same person is entitled to both damages and penalty; but nothing herein contained shall affect the existing statutes of limitation applicable to the foregoing causes of action respectively.
