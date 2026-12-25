@@ -2,6 +2,26 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.13.0 (December 2026)
+
+Adds three Ohio reports for calendar year 2025 that the Department of Health put on its list after the first 241 were read. No figure, filing, entity or law row that was already in the dataset changes.
+
+### Added (Ohio 2025)
+
+- `oh-2025-ch056820` (CH056820) and `oh-2025-chc33659` (CHC33659), which the Department posted on 17 November 2026, and `oh-2025-rwiid43215` (RWIID43215), which it posted on 15 December 2026. All three were read on 25 December 2026. Ohio now has 244 filings, 245 entities and 41,738 rows, 503 more than before.
+- HRSA's list of 11 November 2026 names the three as Community Action Agency Of Columbiana County, Inc. (DBA LISBON COMMUNITY HEALTH CENTER), My Community Health Center (My Community Health Center - Canton), and Ohio Department of Health (OHDAP).
+- `discrepancies.csv`: four differences in `oh-2025-chc33659`. In the administered drugs table the total payments cells for commercial insurance, Medicaid, the uninsured and all payers hold amounts, and the actual and estimated payments cells they should add up from hold 0.
+- `oh-2025-ch056820`: six cells of the administered drugs table are withheld under the small-count rule: two prescription counts of 1 to 5, two counts beside them that would give them away, and the two percentages in the same columns.
+
+### Checks
+
+- All 244 workbooks were read again by both programs. The reads agree on 41,735 of the 41,738 rows, and the three `adjudicated` rows are the same as before. The files for the first 241 workbooks came out unchanged.
+
+### Changed (documents)
+
+- `README.md`, `DATA_DICTIONARY.md` and `METHODS.md`: the counts of Ohio workbooks, entities, rows, cells, withheld cells and differences. `METHODS.md` section 8 says that a release that adds reports to a year already held is a minor release. Section 6 says that `workbook-objects.csv` leaves out the preview picture six files carry.
+- `dataset_version` in both JSON files is 0.13.0.
+
 ## 0.12.0 (tagged `v0.12.0`, December 2026)
 
 Fills in the table of who can act when a state law is broken. In 0.11.0, 36 of its 78 rows named a section that was still to be opened; every one of those sections was read for this release, most of them where the state's page is open to an automated reader and 27 opened by hand. The general penalty sections of the insurance codes in Ohio and South Dakota were read too, and those of Montana and North Carolina, saved in 0.11.0, are now applied to one more law each. No figure, filing, entity, line item or discrepancy changes, and no law is added or taken out.

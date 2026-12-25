@@ -28,7 +28,7 @@ This repository turns them into one open dataset that anyone can open in a sprea
 | **Maine** | The Maine Health Data Organization's first report under Title 22, § 1728 of the Maine statutes, *1st Annual 340B Drug Program Transparency Report* (2 April 2026): every total and both tables of drugs it prints, for 27 hospitals added together. It names no hospital's figures | Fiscal 2024 |
 | **Indiana** | The Department of Health's first statewide report under Indiana Code 16-40-6, *Annual 340B Report* (15 November 2026): every cell of its nine tables, for 70 hospital reports added together. It names no hospital | Calendar 2025 |
 | **Minnesota, earlier year** | The same Department's earlier report, *340B Covered Entity Report* (25 November 2024): Appendix Tables 5 and 6, one row for each of the 26 entities Table 5 names, and the Table 6 totals by grouping and payer. An entity named in both years is one entity with two records | Calendar 2023 |
-| **Ohio** | The 241 covered entity reports on the Department of Health's reporting template (ORC 3701.88), each an Excel workbook, posted by the Department. They print a 340B ID and no name; names are HRSA's, kept apart. A prescription count of 1 to 5 is not republished | Calendar 2025 |
+| **Ohio** | The 244 covered entity reports on the Department of Health's reporting template (ORC 3701.88), each an Excel workbook, posted by the Department. They print a 340B ID and no name; names are HRSA's, kept apart. A prescription count of 1 to 5 is not republished | Calendar 2025 |
 
 Six notes on reading across states:
 
@@ -95,7 +95,7 @@ A row is published only after three separate checks. The build refuses a row tha
 
 Both reads are made by software, each as a separate job; [METHODS.md](METHODS.md) section 3 says exactly how, and what the limits are. The PDFs, both reads and the code are all here, so anyone can repeat every check.
 
-How it came out: the two reads agreed on every one of Rhode Island's 2,989 rows, Vermont's 157, Minnesota's 70 for 2024 data and 145 for 2023 data, Idaho's 105, Maine's 284 and Indiana's 314. Ohio's workbooks have no page to picture, so two different programs read each cell; they agreed on 41,232 of the 41,235 rows, and the other three are marked `adjudicated` with a note. Where a filing's own figures do not add up, that is the filing's, and it is listed in `discrepancies.csv`, not fixed.
+How it came out: the two reads agreed on every one of Rhode Island's 2,989 rows, Vermont's 157, Minnesota's 70 for 2024 data and 145 for 2023 data, Idaho's 105, Maine's 284 and Indiana's 314. Ohio's workbooks have no page to picture, so two different programs read each cell; they agreed on 41,735 of the 41,738 rows, and the other three are marked `adjudicated` with a note. Where a filing's own figures do not add up, that is the filing's, and it is listed in `discrepancies.csv`, not fixed.
 
 ## What the dataset will and will not do
 

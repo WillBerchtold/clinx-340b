@@ -1,0 +1,303 @@
+sheet,cell,value
+Main Report,B1,Ohio Department of Health
+Main Report,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+Main Report,B4,Reporting Period:
+Main Report,C4,"January 1, 2025 - December 31, 2025"
+Main Report,B5,Primary Contact Name:
+Main Report,C5,[contact detail withheld]
+Main Report,B6,Email:
+Main Report,C6,[contact detail withheld]
+Main Report,B7,Phone Number:
+Main Report,C7,[contact detail withheld]
+Main Report,A8,Data Element
+Main Report,B8,HRSA 340B ID:
+Main Report,C8,CH056820
+Main Report,D9,Lettered Prefix:
+Main Report,E9,Number:
+Main Report,A10,1
+Main Report,D10,CH
+Main Report,E10,056820
+Main Report,C12,NPI1
+Main Report,D12,NPI2
+Main Report,E12,NPI3
+Main Report,F12,NPI4
+Main Report,G12,NPI5
+Main Report,H12,NPI6
+Main Report,I12,NPI7
+Main Report,J12,NPI8
+Main Report,K12,NPI9
+Main Report,L12,NPI10
+Main Report,M12,NPI11
+Main Report,N12,NPI12
+Main Report,O12,NPI13
+Main Report,P12,NPI14
+Main Report,Q12,NPI15
+Main Report,R12,NPI16
+Main Report,S12,NPI17
+Main Report,T12,NPI18
+Main Report,U12,NPI19
+Main Report,V12,NPI20
+Main Report,A13,2
+Main Report,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+Main Report,C13,1689484511
+Main Report,D13,1982163853
+Main Report,E13,1821041401
+Main Report,F13,1356064414
+Main Report,G13,1508114893
+Main Report,H13,1689148108
+Main Report,I13,1841780863
+Main Report,J13,-
+Main Report,K13,-
+Main Report,L13,-
+Main Report,M13,-
+Main Report,N13,-
+Main Report,O13,-
+Main Report,P13,-
+Main Report,Q13,-
+Main Report,R13,-
+Main Report,S13,-
+Main Report,T13,-
+Main Report,U13,-
+Main Report,V13,-
+Main Report,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+Main Report,C16,Commercial Insurance/Private Insurance:
+Main Report,D16,Medicare:
+Main Report,E16,Medicaid (all states):
+Main Report,F16,Other Third-Party Payor:
+Main Report,G16,Uninsured/Self-Pay:
+Main Report,H16,TOTAL:
+Main Report,A17,3
+Main Report,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+Main Report,C17,65177.35
+Main Report,D17,169384.88
+Main Report,E17,189360.22999999998
+Main Report,F17,0
+Main Report,G17,6715.06
+Main Report,H17,430637.51999999996
+Main Report,A18,4
+Main Report,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+Main Report,C18,163406.95000000001
+Main Report,D18,422950.55
+Main Report,E18,456484.67000000004
+Main Report,F18,0
+Main Report,G18,19261.760000000002
+Main Report,H18,1062103.93
+Main Report,A19,5
+Main Report,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+Main Report,C19,1267
+Main Report,D19,1676
+Main Report,E19,2536
+Main Report,F19,0
+Main Report,G19,1009
+Main Report,H19,6488
+Main Report,A20,6
+Main Report,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+Main Report,C20,1267
+Main Report,D20,1676
+Main Report,E20,2536
+Main Report,F20,0
+Main Report,G20,1009
+Main Report,H20,6488
+Main Report,A21,7
+Main Report,B21,Percentage of total prescriptions that were 340B
+Main Report,C21,100
+Main Report,D21,100
+Main Report,E21,100
+Main Report,F21,#DIV/0!
+Main Report,G21,100
+Main Report,H21,100
+Main Report,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+Main Report,A25,8
+Main Report,C25,Commercial Insurance/Private Insurance:
+Main Report,D25,Medicare:
+Main Report,E25,Medicaid (all states):
+Main Report,F25,Other Third-Party Payor:
+Main Report,G25,Uninsured/Self-Pay:
+Main Report,H25,Indeterminate (Explain)
+Main Report,I25,TOTAL:
+Main Report,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Main Report,C26,155113.16
+Main Report,D26,306492.45
+Main Report,E26,0
+Main Report,F26,0
+Main Report,G26,1132.5
+Main Report,H26,0
+Main Report,I26,462738.11
+Main Report,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Main Report,C27,315715.23
+Main Report,D27,773475.15
+Main Report,E27,0
+Main Report,F27,0
+Main Report,G27,3506.79
+Main Report,H27,0
+Main Report,I27,1092697.17
+Main Report,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+Main Report,C28,1398
+Main Report,D28,2311
+Main Report,E28,0
+Main Report,F28,0
+Main Report,G28,589
+Main Report,H28,0
+Main Report,I28,4298
+Main Report,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+Main Report,C29,1398
+Main Report,D29,2311
+Main Report,E29,0
+Main Report,F29,0
+Main Report,G29,589
+Main Report,H29,0
+Main Report,I29,4298
+Main Report,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+Main Report,C30,100
+Main Report,D30,100
+Main Report,E30,#DIV/0!
+Main Report,F30,#DIV/0!
+Main Report,G30,100
+Main Report,H30,#DIV/0!
+Main Report,I30,100
+Main Report,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+Main Report,I32,-
+Main Report,B33,Section 3: Administered Drugs
+Main Report,D34,Commercial Insurance/Private Insurance:
+Main Report,E34,Medicare:
+Main Report,F34,Medicaid (all states):
+Main Report,G34,Other Third-Party Payor:
+Main Report,H34,Uninsured/Self-Pay:
+Main Report,I34,TOTAL:
+Main Report,A35,9
+Main Report,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+Main Report,D35,11848.7
+Main Report,E35,809.86
+Main Report,F35,13024.06
+Main Report,G35,0.48
+Main Report,H35,80.34
+Main Report,I35,25763.440000000002
+Main Report,A36,10
+Main Report,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+Main Report,C36,Actual Payments
+Main Report,D36,24805.42
+Main Report,E36,109.53
+Main Report,F36,17785.84
+Main Report,G36,0
+Main Report,H36,60.04
+Main Report,I36,42760.829999999994
+Main Report,C37,Estimated Payments*
+Main Report,D37,2.85
+Main Report,E37,388.27
+Main Report,F37,1133.3699999999999
+Main Report,G37,0
+Main Report,H37,0
+Main Report,I37,1524.4899999999998
+Main Report,C38,TOTAL
+Main Report,D38,24808.269999999997
+Main Report,E38,497.79999999999995
+Main Report,F38,18919.21
+Main Report,G38,0
+Main Report,H38,60.04
+Main Report,I38,44285.32
+Main Report,A39,11
+Main Report,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+Main Report,D39,279
+Main Report,E39,146
+Main Report,F39,308
+Main Report,G39,[withheld: fewer_than_6]
+Main Report,H39,[withheld: beside_small]
+Main Report,I39,766
+Main Report,A40,12
+Main Report,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+Main Report,D40,224
+Main Report,E40,99
+Main Report,F40,242
+Main Report,G40,[withheld: fewer_than_6]
+Main Report,H40,[withheld: beside_small]
+Main Report,I40,591
+Main Report,A41,13
+Main Report,B41,Percentage of total prescriptions that were 340B
+Main Report,D41,80.286738351254485
+Main Report,E41,67.808219178082197
+Main Report,F41,78.571428571428569
+Main Report,G41,[withheld: reveals_small]
+Main Report,H41,[withheld: reveals_small]
+Main Report,I41,77.154046997389031
+Main Report,B43,Section 4: Administrative Costs of the 340B Program
+Main Report,B45,Payments to External Entities:
+Main Report,A46,14
+Main Report,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+Main Report,C46,180437.25
+Main Report,A47,15
+Main Report,B47,Total Payments to 340B Third Party Administrators:
+Main Report,C47,141289.57999999999
+Main Report,A48,16
+Main Report,B48,Total Payments to 340B Consulting Entities (including audit support):
+Main Report,C48,15694.6
+Main Report,A49,17
+Main Report,B49,340B Software and Information Technology Costs:
+Main Report,C49,17760
+Main Report,A50,18
+Main Report,B50,Other Payments to External Entities:
+Main Report,C50,-
+Main Report,B52,Internal Costs to Administer the 340B Program
+Main Report,A53,19
+Main Report,B53,Staffing Costs (340B dedicated):
+Main Report,C53,405171.54
+Main Report,A54,20
+Main Report,B54,Information Technology Costs:
+Main Report,C54,-
+Main Report,A55,21
+Main Report,B55,Other internal costs:
+Main Report,C55,-
+Main Report,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+Main Report,A59,22
+Main Report,B59,Covered Entity's total number of Contract Pharmacies:
+Main Report,C59,7
+Main Report,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+Main Report,C63,Detailed Description of Item:
+Main Report,D63,Expenditures from 340B funds:
+Main Report,A64,23
+Main Report,B64,Programs or Services funded/purchased with 340B funds:
+Main Report,B65,Program/Service 1:
+Main Report,C65,-
+Main Report,D65,-
+Main Report,B66,Program/Service 2:
+Main Report,C66,-
+Main Report,D66,-
+Main Report,B67,Program/Service 3:
+Main Report,C67,-
+Main Report,D67,-
+Main Report,B68,Program/Service 4:
+Main Report,C68,-
+Main Report,D68,-
+Main Report,B69,Program/Service 5:
+Main Report,C69,-
+Main Report,D69,-
+Main Report,B71,Equipment purchased with 340B Funds:
+Main Report,B72,Item 1:
+Main Report,C72,-
+Main Report,D72,-
+Main Report,B73,Item 2:
+Main Report,C73,-
+Main Report,D73,-
+Main Report,B74,Item 3:
+Main Report,C74,-
+Main Report,D74,-
+Main Report,B75,Item 4:
+Main Report,C75,-
+Main Report,D75,-
+Main Report,B76,Item 5:
+Main Report,C76,-
+Main Report,D76,-
+Main Report,B78,Other uses of 340B funds not otherwise listed above:
+Main Report,C78,-
+Main Report,D78,-
+Main Report,B80,(Narrative) Provide additional detail/context as necessary:
+Main Report,C80,-
+Main Report,A82,24
+Main Report,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+Main Report,C82,"Community Action Agency of Columbiana County’s Health, Behavioral Health, and Dental Centers serves Columbiana County and the surrounding communities through seven locations and a mobile unit. We are located in Lisbon, Salineville, East Liverpool, Salem, and United Local School District. In 2025, our Health Centers provided 39642 visits to over 10413 patients, 7415 of them with incomes below 200% of poverty. We assisted 2568 uninsured patients with treatment and served 72 homeless patients. Our Dental Centers conducted 3312 oral exams, with 2011 restorative services and over 854 oral surgeries. Our Behavioral Health Centers provided mental health services through 13,723 visits.
+
+Community Health Centers are eligible for the federal 340B Drug Pricing Program. Established in 1992 by Congress, the 340B Drug Pricing Program provides certain safety net providers, referred to as covered entities, access to prescription drugs at reduced prices. Drug Manufacturers participating in Medicaid/Medicare are required to provide outpatient drugs to 340B covered entities at significantly reduced prices. When creating the Program in 1992, Congress stated it intended eligible safety net providers to use the savings to “to stretch scarce Federal resources as far as possible, reaching eligible patients and providing more comprehensive services.” By purchasing medications at a lower cost, covered entities pass the savings along to their patients through reduced drug prices, and can then use any additional savings to support their mission to expand access to services, and improve health outcomes with their patients, and for their communities. 
+
+The 340B Drug Pricing Program has provided our Health Centers with an affordable option for necessary medications for our patients. It has enabled our clinics to keep medication costs to a minimum and helped our clients in following their medication and healthcare regimens. With the funds we are able to save using the 340B Drug Pricing Program, we are able to redistribute savings back into our clinics and assist more clients in the rural Appalachian community. For example, we were able to utilize some of our savings to support our most rural health center operations in Salineville, Ohio and to expand our office locations to Salem, Ohio to provide primary care, lab, woman’s health, behavioral health and medication management to this community. 340B savings is also used to support our mobile unit that provides dental exams to HeadStart children and behavioral health services to East Liverpool City Schools. In 2025, this accounted for 493 visits. 
+
+Because of the poverty-stricken area that we serve, and our limited funding as a non-profit agency, it is of paramount importance that we are able to acquire medications at an affordable cost to provide to our patients. 
+"

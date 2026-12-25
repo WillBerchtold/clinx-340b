@@ -214,12 +214,12 @@ def test_masking_uses_the_patterns_of_the_text_extractor() -> None:
 
 
 def test_ohio_has_a_filing_for_every_workbook(ohio: tuple[Filing, ...]) -> None:
-    assert len(ohio) == 241
+    assert len(ohio) == 244
     assert form_of(OH_FORM).workbook
     assert all(f.meta.record_kind == "filing" and f.source.page_count == 1 for f in ohio)
-    assert len({f.source.file_name for f in ohio}) == 241
+    assert len({f.source.file_name for f in ohio}) == 244
     entities = {r["entity_id"] for r in _rows("entities.csv") if r["state"] == "OH"}
-    assert len(entities) == 242
+    assert len(entities) == 245
 
 
 def test_a_workbook_that_names_two_ids_is_one_filing_for_both(ohio: tuple[Filing, ...]) -> None:
