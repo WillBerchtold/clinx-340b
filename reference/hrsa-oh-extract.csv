@@ -46,6 +46,7 @@ oh-ch052900,CH052900.xlsx,1,CH052900,CH052900,exact,CH052900,COMMUNITY ACTION CO
 oh-ch053086,CH053086.xlsx,1,CH053086,CH053086,not in HRSA's list,,,,,,
 oh-ch0537630,CH0537630.xlsx,1,CH0537630,CH0537630,exact,CH0537630,MUSKINGUM VALLEY HEALTH CENTERS,Muskingum Valley Health Centers,CH,Malta,true
 oh-ch056440,CH056440.xlsx,1,CH056440,CH056440,exact,CH056440,"OHIO NORTH EAST HEALTH SYSTEMS, INC.",Youngstown Community Health Center,CH,Youngstown,true
+oh-ch056820,CH056820.xlsx,1,CH056820,CH056820,exact,CH056820,"Community Action Agency Of Columbiana County, Inc.",DBA LISBON COMMUNITY HEALTH CENTER,CH,Lisbon,true
 oh-ch057110,CH057110.xlsx,1,CH057110,CH057110,exact,CH057110,THIRD STREET COMMUNITY CLINIC,"Third Street Community Clinic, Inc",CH,Mansfield,true
 oh-ch057270,CH057270.xlsx,1,CH057270,CH057270,exact,CH057270,"Axess Family Services, Inc.",AxessPointe Community Health Center/Akron,CH,Akron,true
 oh-ch058470,CH058470.xlsx,1,CH058470,CH 058470,exact,CH058470,"COLUMBUS NEIGHBORHOOD HEALTH CENTER, INC.",PrimaryOne Health 3433 Agler Road,CH,COLUMBUS,true
@@ -71,6 +72,7 @@ oh-chc30716-00,CHC3071600.xlsx,1,CHC3071600,CHC30716-00,exact,CHC30716-00,County
 oh-chc30718-00,CHC30718.xlsx,1,CHC30718,CHC30718,with or without the 00 ending,CHC30718-00,"SIGNATURE HEALTH, INC.","Signature Health, Inc. Administrative Location",CH,Willoughby,true
 oh-chc33657-00,CHC3365700.xlsx,1,CHC3365700,CHC33657-00,exact,CHC33657-00,HIGHLAND HEALTH PROVIDERS CORP,Highland Health Providers - Lynchburg Medical Center,CH,Lynchburg,true
 oh-chc33658-00,CHC3365800.xlsx,1,CHC3365800,CHC33658-00,exact,CHC33658-00,"MEDINA, COUNTY OF",Medina County,CH,Medina,true
+oh-chc33659-00,CHC33659.xlsx,1,CHC33659,CHC 33659,with or without the 00 ending,CHC33659-00,My Community Health Center,My Community Health Center - Canton,CH,Canton,true
 oh-chc33660-00,CHC33660.xlsx,1,CHC33660,CHC33660,with or without the 00 ending,CHC33660-00,"OHIO STATE UNIVERSITY, THE",Ohio State University Total Health Care Center (THCC),CH,Columbus,false
 oh-chc43215-00,CHC4321500.xlsx,1,CHC4321500,CHC-43215-00,exact,CHC43215-00,LUTHERAN SOCIAL SERVICES OF CENTRAL OHIO,Faith Mission,CH,COLUMBUS,true
 oh-dsh360003,DSH360003.xlsx,1,DSH360003,,exact,DSH360003,University of Cincinnati Medical Center LLC,,DSH,CINCINNATI,true
@@ -188,6 +190,7 @@ oh-rw424823,RW424823.xlsx,1,RW424823,RW424823,exact,RW424823,University Hospital
 oh-rwi43210,RWI43210.xlsx,1,RWI43210,RWI43210,exact,RWI43210,The Ohio State University,"Department of Internal Medicine, Division of Infectious Diseases",RWI,Columbus,true
 oh-rwi441061,RWI441061.xlsx,1,RWI441061,RWI441061,exact,RWI441061,UNIVERSITY HOSPITALS CLEVELAND MEDICAL CENTER,JOHN T CAREY SPEC IMM UNIT,RWI,CLEVELAND,true
 oh-rwii44102,RWII44102.xlsx,1,RWII44102,RWII44102,exact,RWII44102,Nueva Luz Urban Resource Center,,RWII,Cleveland,true
+oh-rwiid43215,RWIID43215.xlsx,1,RWIID43215,RWIID43215,exact,RWIID43215,Ohio Department of Health,OHDAP,RWIID,Columbus,true
 oh-sch360040-00,SCH36004000.xlsx,1,SCH36004000,SCH360040,exact,SCH360040-00,KNOX COMMUNITY HOSPITAL,,SCH,Mount Vernon,true
 oh-sch360197-00,SCH36019700.xlsx,1,SCH36019700,SCH36019700,exact,SCH360197-00,MARY RUTAN HOSPITAL,,SCH,BELLEFONTAINE,true
 oh-std42304,STD42304.xlsx,1,STD42304,STD42304,exact,STD42304,Central Outreach Wellness Center,Central Outreach Wellness Center Columbus,STD,Columbus,true
