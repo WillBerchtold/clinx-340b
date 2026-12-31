@@ -15,7 +15,9 @@ ignores) and never committed. This tool reads them and writes what the dataset k
 
 Run ``tools/extract_hrsa_oh.py`` first (the entity of a filing is named from its extract),
 then this tool, then ``tools/oh_second_read.py``, then ``filings340b seal``. The counts of 1 to
-5 are in the files until ``seal`` moves them out: commit nothing before it has run.
+5 are in the files until ``seal`` moves them out: commit nothing before it has run. This tool
+writes the cells of the template sheet only, so run ``tools/oh_other_sheets.py`` last: it adds
+the cells and rows of the other filled sheets.
 
 Usage:
     python tools/oh_transcribe.py <downloaded manifest .csv> [--root <repository>]

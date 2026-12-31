@@ -1,297 +1,332 @@
 sheet,cell,value
-Jonathans Report,B1,Ohio Department of Health
-Jonathans Report,B2,ORC 3701.88 340B Covered Entity Reporting Template 
-Jonathans Report,B4,Reporting Period:
-Jonathans Report,C4,"January 1, 2025 - December 31, 2025"
-Jonathans Report,B5,Primary Contact Name:
-Jonathans Report,C5,[contact detail withheld]
-Jonathans Report,B6,Email:
-Jonathans Report,C6,[contact detail withheld]
-Jonathans Report,B7,Phone Number:
-Jonathans Report,C7,[contact detail withheld]
-Jonathans Report,A8,Data Element
-Jonathans Report,B8,HRSA 340B ID:
-Jonathans Report,C8,CAH361309
-Jonathans Report,D9,Lettered Prefix:
-Jonathans Report,E9,Number:
-Jonathans Report,A10,1
-Jonathans Report,D10,CAH
-Jonathans Report,E10,361309
-Jonathans Report,C12,NPI1
-Jonathans Report,D12,NPI2
-Jonathans Report,E12,NPI3
-Jonathans Report,F12,NPI4
-Jonathans Report,G12,NPI5
-Jonathans Report,H12,NPI6
-Jonathans Report,I12,NPI7
-Jonathans Report,J12,NPI8
-Jonathans Report,K12,NPI9
-Jonathans Report,L12,NPI10
-Jonathans Report,M12,NPI11
-Jonathans Report,N12,NPI12
-Jonathans Report,O12,NPI13
-Jonathans Report,P12,NPI14
-Jonathans Report,Q12,NPI15
-Jonathans Report,R12,NPI16
-Jonathans Report,S12,NPI17
-Jonathans Report,T12,NPI18
-Jonathans Report,U12,NPI19
-Jonathans Report,V12,NPI20
-Jonathans Report,A13,2
-Jonathans Report,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
-Jonathans Report,C13,1407880909
-Jonathans Report,D13,-
-Jonathans Report,E13,-
-Jonathans Report,F13,-
-Jonathans Report,G13,-
-Jonathans Report,H13,-
-Jonathans Report,I13,-
-Jonathans Report,J13,-
-Jonathans Report,K13,-
-Jonathans Report,L13,-
-Jonathans Report,M13,-
-Jonathans Report,N13,-
-Jonathans Report,O13,-
-Jonathans Report,P13,-
-Jonathans Report,Q13,-
-Jonathans Report,R13,-
-Jonathans Report,S13,-
-Jonathans Report,T13,-
-Jonathans Report,U13,-
-Jonathans Report,V13,-
-Jonathans Report,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
-Jonathans Report,C16,Commercial Insurance/Private Insurance:
-Jonathans Report,D16,Medicare:
-Jonathans Report,E16,Medicaid (all states):
-Jonathans Report,F16,Other Third-Party Payor:
-Jonathans Report,G16,Uninsured/Self-Pay:
-Jonathans Report,H16,TOTAL:
-Jonathans Report,A17,3
-Jonathans Report,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
-Jonathans Report,C17,0
-Jonathans Report,D17,0
-Jonathans Report,E17,0
-Jonathans Report,F17,0
-Jonathans Report,G17,0
-Jonathans Report,H17,0
-Jonathans Report,A18,4
-Jonathans Report,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
-Jonathans Report,C18,0
-Jonathans Report,D18,0
-Jonathans Report,E18,0
-Jonathans Report,F18,0
-Jonathans Report,G18,0
-Jonathans Report,H18,0
-Jonathans Report,A19,5
-Jonathans Report,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
-Jonathans Report,C19,0
-Jonathans Report,D19,0
-Jonathans Report,E19,0
-Jonathans Report,F19,0
-Jonathans Report,G19,0
-Jonathans Report,H19,0
-Jonathans Report,A20,6
-Jonathans Report,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
-Jonathans Report,C20,0
-Jonathans Report,D20,0
-Jonathans Report,E20,0
-Jonathans Report,F20,0
-Jonathans Report,G20,0
-Jonathans Report,H20,0
-Jonathans Report,A21,7
-Jonathans Report,B21,Percentage of total prescriptions that were 340B
-Jonathans Report,C21,#DIV/0!
-Jonathans Report,D21,#DIV/0!
-Jonathans Report,E21,#DIV/0!
-Jonathans Report,F21,#DIV/0!
-Jonathans Report,G21,#DIV/0!
-Jonathans Report,H21,#DIV/0!
-Jonathans Report,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
-Jonathans Report,A25,8
-Jonathans Report,C25,Commercial Insurance/Private Insurance:
-Jonathans Report,D25,Medicare:
-Jonathans Report,E25,Medicaid (all states):
-Jonathans Report,F25,Other Third-Party Payor:
-Jonathans Report,G25,Uninsured/Self-Pay:
-Jonathans Report,H25,Indeterminate (Explain)
-Jonathans Report,I25,TOTAL:
-Jonathans Report,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
-Jonathans Report,C26,283684.93
-Jonathans Report,D26,125315.5
-Jonathans Report,E26,0
-Jonathans Report,F26,1283.52
-Jonathans Report,G26,42648.12
-Jonathans Report,H26,0
-Jonathans Report,I26,452932.07
-Jonathans Report,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
-Jonathans Report,C27,661501.56999999995
-Jonathans Report,D27,344561.53
-Jonathans Report,E27,0
-Jonathans Report,F27,3109.4
-Jonathans Report,G27,122573.93
-Jonathans Report,H27,0
-Jonathans Report,I27,1131746.43
-Jonathans Report,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
-Jonathans Report,C28,101895
-Jonathans Report,D28,34002
-Jonathans Report,E28,22801
-Jonathans Report,F28,733
-Jonathans Report,G28,12374
-Jonathans Report,H28,0
-Jonathans Report,I28,171805
-Jonathans Report,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
-Jonathans Report,C29,742
-Jonathans Report,D29,354
-Jonathans Report,E29,0
-Jonathans Report,F29,[withheld: fewer_than_6]
-Jonathans Report,G29,[withheld: beside_small]
-Jonathans Report,H29,0
-Jonathans Report,I29,1221
-Jonathans Report,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
-Jonathans Report,C30,0.7282005986554787
-Jonathans Report,D30,1.0411152285159697
-Jonathans Report,E30,0
-Jonathans Report,F30,[withheld: reveals_small]
-Jonathans Report,G30,[withheld: reveals_small]
-Jonathans Report,H30,#DIV/0!
-Jonathans Report,I30,0.7106894444282762
-Jonathans Report,H32,"(Required if ""Indeterminate"" used above) Explanation:"
-Jonathans Report,I32,-
-Jonathans Report,B33,Section 3: Administered Drugs
-Jonathans Report,D34,Commercial Insurance/Private Insurance:
-Jonathans Report,E34,Medicare:
-Jonathans Report,F34,Medicaid (all states):
-Jonathans Report,G34,Other Third-Party Payor:
-Jonathans Report,H34,Uninsured/Self-Pay:
-Jonathans Report,I34,TOTAL:
-Jonathans Report,A35,9
-Jonathans Report,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
-Jonathans Report,D35,417958.11
-Jonathans Report,E35,642566.89
-Jonathans Report,F35,0
-Jonathans Report,G35,1558.87
-Jonathans Report,H35,5392.31
-Jonathans Report,I35,1067476.1800000002
-Jonathans Report,A36,10
-Jonathans Report,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
-Jonathans Report,C36,Actual Payments
-Jonathans Report,D36,0
-Jonathans Report,E36,0
-Jonathans Report,F36,0
-Jonathans Report,G36,0
-Jonathans Report,H36,0
-Jonathans Report,I36,0
-Jonathans Report,C37,Estimated Payments*
-Jonathans Report,D37,695302
-Jonathans Report,E37,1239272
-Jonathans Report,F37,0
-Jonathans Report,G37,9440
-Jonathans Report,H37,4394
-Jonathans Report,I37,1948408
-Jonathans Report,C38,TOTAL
-Jonathans Report,D38,695302
-Jonathans Report,E38,1239272
-Jonathans Report,F38,0
-Jonathans Report,G38,9440
-Jonathans Report,H38,4394
-Jonathans Report,I38,1948408
-Jonathans Report,A39,11
-Jonathans Report,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
-Jonathans Report,D39,14215
-Jonathans Report,E39,35798
-Jonathans Report,F39,4543
-Jonathans Report,G39,417
-Jonathans Report,H39,1230
-Jonathans Report,I39,56203
-Jonathans Report,A40,12
-Jonathans Report,B40,Total number of Prescriptions administered by the Covered Entity (340B)
-Jonathans Report,D40,11928
-Jonathans Report,E40,22131
-Jonathans Report,F40,0
-Jonathans Report,G40,305
-Jonathans Report,H40,1219
-Jonathans Report,I40,35583
-Jonathans Report,A41,13
-Jonathans Report,B41,Percentage of total prescriptions that were 340B
-Jonathans Report,D41,83.911361238128734
-Jonathans Report,E41,61.821889491033019
-Jonathans Report,F41,0
-Jonathans Report,G41,73.141486810551555
-Jonathans Report,H41,99.105691056910572
-Jonathans Report,I41,63.311566998202942
-Jonathans Report,C42,"Attestation for Estimated Payments:  We used the Outpatient pharmacy revenue, adjusted them for contractual allowances and adjusted them for the 340B utilization percentage.  "
-Jonathans Report,B43,Section 4: Administrative Costs of the 340B Program
-Jonathans Report,B45,Payments to External Entities:
-Jonathans Report,A46,14
-Jonathans Report,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
-Jonathans Report,C46,167659
-Jonathans Report,A47,15
-Jonathans Report,B47,Total Payments to 340B Third Party Administrators:
-Jonathans Report,C47,51099.15
-Jonathans Report,A48,16
-Jonathans Report,B48,Total Payments to 340B Consulting Entities (including audit support):
-Jonathans Report,C48,6500
-Jonathans Report,A49,17
-Jonathans Report,B49,340B Software and Information Technology Costs:
-Jonathans Report,C49,-
-Jonathans Report,A50,18
-Jonathans Report,B50,Other Payments to External Entities:
-Jonathans Report,C50,-
-Jonathans Report,B52,Internal Costs to Administer the 340B Program
-Jonathans Report,A53,19
-Jonathans Report,B53,Staffing Costs (340B dedicated):
-Jonathans Report,C53,48090
-Jonathans Report,A54,20
-Jonathans Report,B54,Information Technology Costs:
-Jonathans Report,C54,-
-Jonathans Report,A55,21
-Jonathans Report,B55,Other internal costs:
-Jonathans Report,C55,-
-Jonathans Report,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
-Jonathans Report,A59,22
-Jonathans Report,B59,Covered Entity's total number of Contract Pharmacies:
-Jonathans Report,C59,4
-Jonathans Report,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
-Jonathans Report,C63,Detailed Description of Item:
-Jonathans Report,D63,Expenditures from 340B funds:
-Jonathans Report,A64,23
-Jonathans Report,B64,Programs or Services funded/purchased with 340B funds:
-Jonathans Report,B65,Program/Service 1:
-Jonathans Report,C65,Specialty Clinics Loss 
-Jonathans Report,D65,2000000
-Jonathans Report,B66,Program/Service 2:
-Jonathans Report,C66,Emergency Care Loss
-Jonathans Report,D66,1800000
-Jonathans Report,B67,Program/Service 3:
-Jonathans Report,C67,Primary & Pediatric Care Loss
-Jonathans Report,D67,1600000
-Jonathans Report,B68,Program/Service 4:
-Jonathans Report,C68,Respiratory Therapy Loss
-Jonathans Report,D68,600000
-Jonathans Report,B69,Program/Service 5:
-Jonathans Report,C69,Urgent Care Loss
-Jonathans Report,D69,300000
-Jonathans Report,B71,Equipment purchased with 340B Funds:
-Jonathans Report,B72,Item 1:
-Jonathans Report,C72,-
-Jonathans Report,D72,-
-Jonathans Report,B73,Item 2:
-Jonathans Report,C73,-
-Jonathans Report,D73,-
-Jonathans Report,B74,Item 3:
-Jonathans Report,C74,-
-Jonathans Report,D74,-
-Jonathans Report,B75,Item 4:
-Jonathans Report,C75,-
-Jonathans Report,D75,-
-Jonathans Report,B76,Item 5:
-Jonathans Report,C76,-
-Jonathans Report,D76,-
-Jonathans Report,B78,Other uses of 340B funds not otherwise listed above:
-Jonathans Report,C78,-
-Jonathans Report,D78,-
-Jonathans Report,B80,(Narrative) Provide additional detail/context as necessary:
-Jonathans Report,C80,Services are being provided by this safety net provider locally to residents at a loss greater than the revenue of the 340B program.
-Jonathans Report,A82,24
-Jonathans Report,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
-Jonathans Report,C82,-
+[name withheld] Report,B1,Ohio Department of Health
+[name withheld] Report,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+[name withheld] Report,B4,Reporting Period:
+[name withheld] Report,C4,"January 1, 2025 - December 31, 2025"
+[name withheld] Report,B5,Primary Contact Name:
+[name withheld] Report,C5,[contact detail withheld]
+[name withheld] Report,B6,Email:
+[name withheld] Report,C6,[contact detail withheld]
+[name withheld] Report,B7,Phone Number:
+[name withheld] Report,C7,[contact detail withheld]
+[name withheld] Report,A8,Data Element
+[name withheld] Report,B8,HRSA 340B ID:
+[name withheld] Report,C8,CAH361309
+[name withheld] Report,D9,Lettered Prefix:
+[name withheld] Report,E9,Number:
+[name withheld] Report,A10,1
+[name withheld] Report,D10,CAH
+[name withheld] Report,E10,361309
+[name withheld] Report,C12,NPI1
+[name withheld] Report,D12,NPI2
+[name withheld] Report,E12,NPI3
+[name withheld] Report,F12,NPI4
+[name withheld] Report,G12,NPI5
+[name withheld] Report,H12,NPI6
+[name withheld] Report,I12,NPI7
+[name withheld] Report,J12,NPI8
+[name withheld] Report,K12,NPI9
+[name withheld] Report,L12,NPI10
+[name withheld] Report,M12,NPI11
+[name withheld] Report,N12,NPI12
+[name withheld] Report,O12,NPI13
+[name withheld] Report,P12,NPI14
+[name withheld] Report,Q12,NPI15
+[name withheld] Report,R12,NPI16
+[name withheld] Report,S12,NPI17
+[name withheld] Report,T12,NPI18
+[name withheld] Report,U12,NPI19
+[name withheld] Report,V12,NPI20
+[name withheld] Report,A13,2
+[name withheld] Report,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+[name withheld] Report,C13,1407880909
+[name withheld] Report,D13,-
+[name withheld] Report,E13,-
+[name withheld] Report,F13,-
+[name withheld] Report,G13,-
+[name withheld] Report,H13,-
+[name withheld] Report,I13,-
+[name withheld] Report,J13,-
+[name withheld] Report,K13,-
+[name withheld] Report,L13,-
+[name withheld] Report,M13,-
+[name withheld] Report,N13,-
+[name withheld] Report,O13,-
+[name withheld] Report,P13,-
+[name withheld] Report,Q13,-
+[name withheld] Report,R13,-
+[name withheld] Report,S13,-
+[name withheld] Report,T13,-
+[name withheld] Report,U13,-
+[name withheld] Report,V13,-
+[name withheld] Report,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+[name withheld] Report,C16,Commercial Insurance/Private Insurance:
+[name withheld] Report,D16,Medicare:
+[name withheld] Report,E16,Medicaid (all states):
+[name withheld] Report,F16,Other Third-Party Payor:
+[name withheld] Report,G16,Uninsured/Self-Pay:
+[name withheld] Report,H16,TOTAL:
+[name withheld] Report,A17,3
+[name withheld] Report,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+[name withheld] Report,C17,0
+[name withheld] Report,D17,0
+[name withheld] Report,E17,0
+[name withheld] Report,F17,0
+[name withheld] Report,G17,0
+[name withheld] Report,H17,0
+[name withheld] Report,A18,4
+[name withheld] Report,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+[name withheld] Report,C18,0
+[name withheld] Report,D18,0
+[name withheld] Report,E18,0
+[name withheld] Report,F18,0
+[name withheld] Report,G18,0
+[name withheld] Report,H18,0
+[name withheld] Report,A19,5
+[name withheld] Report,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+[name withheld] Report,C19,0
+[name withheld] Report,D19,0
+[name withheld] Report,E19,0
+[name withheld] Report,F19,0
+[name withheld] Report,G19,0
+[name withheld] Report,H19,0
+[name withheld] Report,A20,6
+[name withheld] Report,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+[name withheld] Report,C20,0
+[name withheld] Report,D20,0
+[name withheld] Report,E20,0
+[name withheld] Report,F20,0
+[name withheld] Report,G20,0
+[name withheld] Report,H20,0
+[name withheld] Report,A21,7
+[name withheld] Report,B21,Percentage of total prescriptions that were 340B
+[name withheld] Report,C21,#DIV/0!
+[name withheld] Report,D21,#DIV/0!
+[name withheld] Report,E21,#DIV/0!
+[name withheld] Report,F21,#DIV/0!
+[name withheld] Report,G21,#DIV/0!
+[name withheld] Report,H21,#DIV/0!
+[name withheld] Report,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+[name withheld] Report,A25,8
+[name withheld] Report,C25,Commercial Insurance/Private Insurance:
+[name withheld] Report,D25,Medicare:
+[name withheld] Report,E25,Medicaid (all states):
+[name withheld] Report,F25,Other Third-Party Payor:
+[name withheld] Report,G25,Uninsured/Self-Pay:
+[name withheld] Report,H25,Indeterminate (Explain)
+[name withheld] Report,I25,TOTAL:
+[name withheld] Report,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+[name withheld] Report,C26,283684.93
+[name withheld] Report,D26,125315.5
+[name withheld] Report,E26,0
+[name withheld] Report,F26,1283.52
+[name withheld] Report,G26,42648.12
+[name withheld] Report,H26,0
+[name withheld] Report,I26,452932.07
+[name withheld] Report,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+[name withheld] Report,C27,661501.56999999995
+[name withheld] Report,D27,344561.53
+[name withheld] Report,E27,0
+[name withheld] Report,F27,3109.4
+[name withheld] Report,G27,122573.93
+[name withheld] Report,H27,0
+[name withheld] Report,I27,1131746.43
+[name withheld] Report,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+[name withheld] Report,C28,101895
+[name withheld] Report,D28,34002
+[name withheld] Report,E28,22801
+[name withheld] Report,F28,733
+[name withheld] Report,G28,12374
+[name withheld] Report,H28,0
+[name withheld] Report,I28,171805
+[name withheld] Report,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+[name withheld] Report,C29,742
+[name withheld] Report,D29,354
+[name withheld] Report,E29,0
+[name withheld] Report,F29,[withheld: fewer_than_6]
+[name withheld] Report,G29,[withheld: beside_small]
+[name withheld] Report,H29,0
+[name withheld] Report,I29,1221
+[name withheld] Report,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+[name withheld] Report,C30,0.7282005986554787
+[name withheld] Report,D30,1.0411152285159697
+[name withheld] Report,E30,0
+[name withheld] Report,F30,[withheld: reveals_small]
+[name withheld] Report,G30,[withheld: reveals_small]
+[name withheld] Report,H30,#DIV/0!
+[name withheld] Report,I30,0.7106894444282762
+[name withheld] Report,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+[name withheld] Report,I32,-
+[name withheld] Report,B33,Section 3: Administered Drugs
+[name withheld] Report,D34,Commercial Insurance/Private Insurance:
+[name withheld] Report,E34,Medicare:
+[name withheld] Report,F34,Medicaid (all states):
+[name withheld] Report,G34,Other Third-Party Payor:
+[name withheld] Report,H34,Uninsured/Self-Pay:
+[name withheld] Report,I34,TOTAL:
+[name withheld] Report,A35,9
+[name withheld] Report,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+[name withheld] Report,D35,417958.11
+[name withheld] Report,E35,642566.89
+[name withheld] Report,F35,0
+[name withheld] Report,G35,1558.87
+[name withheld] Report,H35,5392.31
+[name withheld] Report,I35,1067476.1800000002
+[name withheld] Report,A36,10
+[name withheld] Report,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+[name withheld] Report,C36,Actual Payments
+[name withheld] Report,D36,0
+[name withheld] Report,E36,0
+[name withheld] Report,F36,0
+[name withheld] Report,G36,0
+[name withheld] Report,H36,0
+[name withheld] Report,I36,0
+[name withheld] Report,C37,Estimated Payments*
+[name withheld] Report,D37,695302
+[name withheld] Report,E37,1239272
+[name withheld] Report,F37,0
+[name withheld] Report,G37,9440
+[name withheld] Report,H37,4394
+[name withheld] Report,I37,1948408
+[name withheld] Report,C38,TOTAL
+[name withheld] Report,D38,695302
+[name withheld] Report,E38,1239272
+[name withheld] Report,F38,0
+[name withheld] Report,G38,9440
+[name withheld] Report,H38,4394
+[name withheld] Report,I38,1948408
+[name withheld] Report,A39,11
+[name withheld] Report,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+[name withheld] Report,D39,14215
+[name withheld] Report,E39,35798
+[name withheld] Report,F39,4543
+[name withheld] Report,G39,417
+[name withheld] Report,H39,1230
+[name withheld] Report,I39,56203
+[name withheld] Report,A40,12
+[name withheld] Report,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+[name withheld] Report,D40,11928
+[name withheld] Report,E40,22131
+[name withheld] Report,F40,0
+[name withheld] Report,G40,305
+[name withheld] Report,H40,1219
+[name withheld] Report,I40,35583
+[name withheld] Report,A41,13
+[name withheld] Report,B41,Percentage of total prescriptions that were 340B
+[name withheld] Report,D41,83.911361238128734
+[name withheld] Report,E41,61.821889491033019
+[name withheld] Report,F41,0
+[name withheld] Report,G41,73.141486810551555
+[name withheld] Report,H41,99.105691056910572
+[name withheld] Report,I41,63.311566998202942
+[name withheld] Report,C42,"Attestation for Estimated Payments:  We used the Outpatient pharmacy revenue, adjusted them for contractual allowances and adjusted them for the 340B utilization percentage.  "
+[name withheld] Report,B43,Section 4: Administrative Costs of the 340B Program
+[name withheld] Report,B45,Payments to External Entities:
+[name withheld] Report,A46,14
+[name withheld] Report,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+[name withheld] Report,C46,167659
+[name withheld] Report,A47,15
+[name withheld] Report,B47,Total Payments to 340B Third Party Administrators:
+[name withheld] Report,C47,51099.15
+[name withheld] Report,A48,16
+[name withheld] Report,B48,Total Payments to 340B Consulting Entities (including audit support):
+[name withheld] Report,C48,6500
+[name withheld] Report,A49,17
+[name withheld] Report,B49,340B Software and Information Technology Costs:
+[name withheld] Report,C49,-
+[name withheld] Report,A50,18
+[name withheld] Report,B50,Other Payments to External Entities:
+[name withheld] Report,C50,-
+[name withheld] Report,B52,Internal Costs to Administer the 340B Program
+[name withheld] Report,A53,19
+[name withheld] Report,B53,Staffing Costs (340B dedicated):
+[name withheld] Report,C53,48090
+[name withheld] Report,A54,20
+[name withheld] Report,B54,Information Technology Costs:
+[name withheld] Report,C54,-
+[name withheld] Report,A55,21
+[name withheld] Report,B55,Other internal costs:
+[name withheld] Report,C55,-
+[name withheld] Report,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+[name withheld] Report,A59,22
+[name withheld] Report,B59,Covered Entity's total number of Contract Pharmacies:
+[name withheld] Report,C59,4
+[name withheld] Report,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+[name withheld] Report,C63,Detailed Description of Item:
+[name withheld] Report,D63,Expenditures from 340B funds:
+[name withheld] Report,A64,23
+[name withheld] Report,B64,Programs or Services funded/purchased with 340B funds:
+[name withheld] Report,B65,Program/Service 1:
+[name withheld] Report,C65,Specialty Clinics Loss 
+[name withheld] Report,D65,2000000
+[name withheld] Report,B66,Program/Service 2:
+[name withheld] Report,C66,Emergency Care Loss
+[name withheld] Report,D66,1800000
+[name withheld] Report,B67,Program/Service 3:
+[name withheld] Report,C67,Primary & Pediatric Care Loss
+[name withheld] Report,D67,1600000
+[name withheld] Report,B68,Program/Service 4:
+[name withheld] Report,C68,Respiratory Therapy Loss
+[name withheld] Report,D68,600000
+[name withheld] Report,B69,Program/Service 5:
+[name withheld] Report,C69,Urgent Care Loss
+[name withheld] Report,D69,300000
+[name withheld] Report,B71,Equipment purchased with 340B Funds:
+[name withheld] Report,B72,Item 1:
+[name withheld] Report,C72,-
+[name withheld] Report,D72,-
+[name withheld] Report,B73,Item 2:
+[name withheld] Report,C73,-
+[name withheld] Report,D73,-
+[name withheld] Report,B74,Item 3:
+[name withheld] Report,C74,-
+[name withheld] Report,D74,-
+[name withheld] Report,B75,Item 4:
+[name withheld] Report,C75,-
+[name withheld] Report,D75,-
+[name withheld] Report,B76,Item 5:
+[name withheld] Report,C76,-
+[name withheld] Report,D76,-
+[name withheld] Report,B78,Other uses of 340B funds not otherwise listed above:
+[name withheld] Report,C78,-
+[name withheld] Report,D78,-
+[name withheld] Report,B80,(Narrative) Provide additional detail/context as necessary:
+[name withheld] Report,C80,Services are being provided by this safety net provider locally to residents at a loss greater than the revenue of the 340B program.
+[name withheld] Report,A82,24
+[name withheld] Report,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+[name withheld] Report,C82,-
+Use of 340B Funds,C3,340B 
+Use of 340B Funds,D3,[contact detail withheld]
+Use of 340B Funds,E3,Ohio Department of Health       ORC 3701.88 340B Covered Entity Reporting Template
+Use of 340B Funds,C5,Income 
+Use of 340B Funds,D5,8. Column I
+Use of 340B Funds,E5,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Use of 340B Funds,F5,1131746.43
+Use of 340B Funds,D6,10. Column I
+Use of 340B Funds,E6,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+Use of 340B Funds,F6,1948408
+Use of 340B Funds,E8,TOTAL INCOME
+Use of 340B Funds,F8,3080154.4299999997
+Use of 340B Funds,C10,Expenses
+Use of 340B Funds,D10,9. Column I
+Use of 340B Funds,E10,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+Use of 340B Funds,F10,1067476.18
+Use of 340B Funds,D11,8. I 26 - Column I
+Use of 340B Funds,E11,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Use of 340B Funds,F11,452932.07
+Use of 340B Funds,D12,14. Column C
+Use of 340B Funds,E12,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+Use of 340B Funds,F12,167659
+Use of 340B Funds,D13,15.  Column C
+Use of 340B Funds,E13,Total Payments to 340B Third Party Administrators:
+Use of 340B Funds,F13,51099.15
+Use of 340B Funds,D14,16. Column C
+Use of 340B Funds,E14,Total Payments to 340B Consulting Entities (including audit support):
+Use of 340B Funds,F14,6500
+Use of 340B Funds,D15,19. Column C
+Use of 340B Funds,E15,Staffing Costs (340B dedicated):
+Use of 340B Funds,F15,48090
+Use of 340B Funds,E17,TOTAL EXPENSES
+Use of 340B Funds,F17,1793756.4
+Use of 340B Funds,E19,NET TO BE USED
+Use of 340B Funds,F19,1286398.0299999998

@@ -38,8 +38,8 @@ from filings340b.ohio_transcribe import (
     ids_in_file_name,
     match_hrsa,
 )
-from filings340b.sealing import _workbook_withheld, read_private
-from filings340b.textcheck import check_filing, text_file_for
+from filings340b.sealing import read_private, workbook_withheld
+from filings340b.textcheck import check_filing, template_cells, text_file_for
 from filings340b.workbook import Cell, Sheet, read_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,7 +56,9 @@ def _published() -> list[Path]:
         *sorted((ROOT / "verification" / "oh").glob("*/*")),
         ROOT / "reference" / "hrsa-oh-extract.csv",
         ROOT / "reference" / "discrepancy_notes.csv",
+        ROOT / "reference" / "oh-other-sheets.csv",
         *(ROOT / "data" / n for n in ("line_items.csv", "entities.csv", "filings.csv")),
+        *(ROOT / "data" / n for n in ("other_sheets.csv", "other_sheet_cells.csv")),
         ROOT / "data" / "discrepancies.csv",
         ROOT / "data" / "340b-state-filings.json",
     ]
@@ -331,17 +333,14 @@ def test_a_withheld_cell_is_a_marker_in_the_cells_file() -> None:
         if not filing_id.startswith("oh-"):
             continue
         stem = names[filing_id].removesuffix(".xlsx")
-        with (OHIO / "cells" / f"{stem}.csv").open(newline="", encoding="utf-8") as handle:
-            cells = {r["cell"]: r["value"] for r in csv.DictReader(handle)}
+        cells = template_cells(OHIO / "cells" / f"{stem}.csv")
         assert marker.match(cells[sources[(filing_id, schedule, line)]]), (filing_id, line)
         checked += 1
     assert checked > 100
 
 
 def _cells(source_file: str) -> dict[str, str]:
-    path = OHIO / "cells" / f"{source_file.removesuffix('.xlsx')}.csv"
-    with path.open(newline="", encoding="utf-8") as handle:
-        return {r["cell"]: r["value"] for r in csv.DictReader(handle)}
+    return template_cells(OHIO / "cells" / f"{source_file.removesuffix('.xlsx')}.csv")
 
 
 def test_no_filled_cell_is_lost(ohio: tuple[Filing, ...]) -> None:
@@ -384,7 +383,7 @@ def test_a_blank_a_dash_and_the_template_are_not_lost_cells() -> None:
 
 
 def test_other_sheets_that_hold_something_are_the_ones_the_methods_name() -> None:
-    """A workbook's other sheets are not copied, so each filled one is named in METHODS.md."""
+    """Each filled sheet beside a template sheet is named in METHODS.md."""
     with (OHIO / "workbook-contents.csv").open(newline="", encoding="utf-8") as handle:
         sheets = [
             (r["file_name"].removesuffix(".xlsx"), r["sheet_name"])
@@ -554,7 +553,7 @@ def test_a_pharmacy_with_a_small_count_has_all_its_counts_withheld(count: str, s
             rows.append(_workbook_row("contract_rx_340b", line, value))
             rows.append(_workbook_row("contract_rx_pct", line, value))
             rows.append(_workbook_row("contract_acquisition_cost", line, "5"))
-    found = _workbook_withheld(tuple(rows))
+    found = workbook_withheld(tuple(rows))
     if not small:
         assert found == {}
         return

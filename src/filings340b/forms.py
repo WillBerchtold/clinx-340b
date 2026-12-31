@@ -578,6 +578,9 @@ for _line in ("other_uses_description", "narrative", "alternative_narrative"):
 _OH_FIXED[(OH_USES_SCHEDULE, "other_uses_amount")] = USD
 OH_LINES: dict[tuple[str, str], str] = dict(_OH_FIXED)
 OH_OTHER_SCHEDULE = "other_cells"
+# A sheet a filer added to the workbook that lists dollar figures of income and expenses: a cell
+# that holds a figure is the line ``cell_<address>`` of this schedule.
+OH_INCOME_SCHEDULE = "income_and_expenses"
 _OH_EXTRA = re.compile(r"^cell_[A-Z]{1,3}$")
 _OH_OTHER_CELL = re.compile(r"^cell_[A-Z]{1,3}[1-9][0-9]*$")
 _OH_NPI = re.compile(r"^npi_[1-9][0-9]{0,2}$")
@@ -606,9 +609,13 @@ def oh_unit(schedule: str, line: str) -> str | None:
         return _OH_BLOCK_LINES.get((schedule, column))
     if schedule in OH_TABLE_UNITS and _OH_EXTRA.match(line):
         return OH_TABLE_UNITS[schedule]
-    words = {OH_OTHER_SCHEDULE: _OH_OTHER_CELL, OH_IDENTITY_SCHEDULE: _OH_NPI}.get(schedule)
-    if words is not None and words.match(line):
-        return NO_FIGURE
+    pattern = {
+        OH_OTHER_SCHEDULE: _OH_OTHER_CELL,
+        OH_INCOME_SCHEDULE: _OH_OTHER_CELL,
+        OH_IDENTITY_SCHEDULE: _OH_NPI,
+    }.get(schedule)
+    if pattern is not None and pattern.match(line):
+        return USD if schedule == OH_INCOME_SCHEDULE else NO_FIGURE
     if schedule == OH_USES_SCHEDULE and _OH_LISTED_USE.match(line):
         return USD if line.endswith("_amount") else NO_FIGURE
     return None

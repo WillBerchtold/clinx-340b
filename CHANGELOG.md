@@ -25,6 +25,10 @@ Adds the drug lists that one Rhode Island filing carries behind its Schedule G, 
 - Twelve more laws in nine states give the office that takes a complaint, its page, and who may use it: `co-2022-hb22-1122`, `mi-2022-hb4348`, `mi-2022-hb4351`, `mn-2019-sf278`, `mo-2026-sb878`, `nh-2024-ch171`, `ri-2025-s114`, `tn-2021-hb1398`, `va-2022-hb1162`, `vt-2021-h439`, `vt-2022-h353` and `vt-2024-h233`. Each page was read on December 31, 2026. Of the 80 laws, 42 now have one.
 - `laws/hosts.csv`: eight more official sites, for these pages.
 
+### Corrected (Ohio 2025)
+
+- One sheet of `CAH361309.xlsx` was named after a member of staff. `workbook-contents.csv` and `cells/CAH361309.csv` now print `[name withheld] Report`. No figure changes.
+
 ### Checks
 
 - Rhode Island: every line was read twice, from the PDF's text and from pictures of the pages, and compared. The figures of 3,205 lines agree, and two lines are marked `adjudicated`. `filings340b textcheck` reads every line again from the saved page text.
@@ -34,9 +38,9 @@ Adds the drug lists that one Rhode Island filing carries behind its Schedule G, 
 
 ### Changed (documents)
 
-- `README.md`, `DATA_DICTIONARY.md` and `METHODS.md` describe the new table and say which added pages are transcribed.
-- `dataset_version` in both JSON files is 0.15.0.
+- `README.md`, `DATA_DICTIONARY.md` and `METHODS.md` describe `drug_lists.csv` and say which added pages are transcribed.
 - `METHODS.md` (sections 3, 6 and 9), `README.md` and `DATA_DICTIONARY.md` say where the other sheets are. Cell comments, page headers and footers, and words inside pictures are still not held.
+- `dataset_version` in both JSON files is 0.15.0.
 
 ## 0.14.0 (December 2026)
 

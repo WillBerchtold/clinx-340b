@@ -191,7 +191,8 @@ class Transcribed:
 STAFF_NAME_CELLS: dict[str, frozenset[str]] = {"CH053086": frozenset({"D59"})}
 
 
-def _contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:
+def contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:
+    """Return the text of the contact cells, to find copies of it elsewhere."""
     values = []
     for ref in sorted(refs):
         text = " ".join(workbook_cells.get(ref, "").split())
@@ -220,7 +221,8 @@ def column_of(schedule: str, unit: str) -> str:
     return "claims" if schedule in OH_COUNT_SCHEDULES else "amount"
 
 
-def _row(line: OhioLine, contacts: list[str]) -> dict[str, str]:
+def row_of(line: OhioLine, contacts: list[str]) -> dict[str, str]:
+    """Return one line of a template sheet as a row of a transcription."""
     cell = line.cell
     value = scrub(cell.value, contacts)
     notes = []
@@ -246,6 +248,15 @@ def _row(line: OhioLine, contacts: list[str]) -> dict[str, str]:
     return row
 
 
+#: Sheets that a filer named after a member of staff, with the title given here in its place.
+STAFF_NAMED_SHEETS = {("CAH361309", 2): "[name withheld] Report"}
+
+
+def title_of(stem: str, number: int, name: str, contacts: list[str]) -> str:
+    """Return a sheet's name without a staff member's name."""
+    return STAFF_NAMED_SHEETS.get((stem, number), scrub(name, contacts))
+
+
 def transcribe(stem: str, workbook: Workbook) -> Transcribed:
     """Read one workbook's template sheet into rows, cells and contents."""
     position = template_sheet(workbook.sheets)
@@ -255,18 +266,24 @@ def transcribe(stem: str, workbook: Workbook) -> Transcribed:
     layout = map_sheet(sheet)
     by_ref = {cell.ref: cell.value for cell in sheet.cells}
     named = STAFF_NAME_CELLS.get(stem, frozenset())
-    contacts = _contact_values(by_ref, layout.contact_refs | named)
-    rows = tuple(_row(line, contacts) for line in layout.lines)
+    contacts = contact_values(by_ref, layout.contact_refs | named)
+    rows = tuple(row_of(line, contacts) for line in layout.lines)
     cells = tuple(
         (
-            sheet.name,
+            title_of(stem, position, sheet.name, contacts),
             cell.ref,
             CONTACT_MARKER if cell.ref in layout.contact_refs else scrub(cell.value, contacts),
         )
         for cell in sheet.cells
     )
     contents = tuple(
-        (number, scrub(each.name, contacts), each.state, len(each.cells), number == position)
+        (
+            number,
+            title_of(stem, number, each.name, contacts),
+            each.state,
+            len(each.cells),
+            number == position,
+        )
         for number, each in enumerate(workbook.sheets, start=1)
     )
     identity = {

@@ -40,14 +40,20 @@ def withheld_marker(reason: str) -> str:
 
 
 def _mask_cells(path: Path, refs: dict[str, str]) -> int:
-    """Put the marker in place of each named cell of a cells file; return how many changed."""
+    """Put the marker in place of each named cell of a cells file; return how many changed.
+
+    The cells are the template sheet's, the first sheet of the file. The same addresses on a
+    further sheet are other cells and are left alone.
+    """
     with path.open(newline="", encoding="utf-8") as handle:
         old = handle.read()
     rows = list(csv.reader(io.StringIO(old, newline="")))
     header = rows[0]
-    at = {name: header.index(name) for name in ("cell", "value")}
+    at = {name: header.index(name) for name in ("sheet", "cell", "value")}
     changed = 0
     for record in rows[1:]:
+        if record[at["sheet"]] != rows[1][at["sheet"]]:
+            break
         reason = refs.get(record[at["cell"]])
         if reason and record[at["value"]] != withheld_marker(reason):
             record[at["value"]] = withheld_marker(reason)

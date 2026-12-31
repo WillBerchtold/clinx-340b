@@ -46,6 +46,7 @@ from filings340b.ohio_transcribe import (
     scrub,
     transcribe_file,
 )
+from filings340b.textcheck import template_cells
 
 FILTER = "csv:Text - txt - csv (StarCalc):44,34,76,1,,0,false,false,false,false,false,{sheet}"
 BATCH = 40
@@ -55,7 +56,7 @@ RECALCULATED = (
 )
 
 
-def _convert(soffice: str, work: Path, files: list[Path], sheet: int) -> None:
+def convert(soffice: str, work: Path, files: list[Path], sheet: int) -> None:
     """Have LibreOffice save sheet number ``sheet`` of each file as a CSV file in ``work/out``."""
     command = [
         soffice,
@@ -71,7 +72,7 @@ def _convert(soffice: str, work: Path, files: list[Path], sheet: int) -> None:
     subprocess.run(command, check=True, capture_output=True, timeout=900)  # noqa: S603
 
 
-def _as_stored(stored: str, seen: str) -> str:
+def as_stored(stored: str, seen: str) -> str:
     """Turn a percentage LibreOffice saved (``46.75%``) back into the number the file stores.
 
     LibreOffice writes a number whose format is a percentage with its percent sign. When the
@@ -87,7 +88,7 @@ def _as_stored(stored: str, seen: str) -> str:
     return seen
 
 
-def _grid(path: Path) -> dict[str, str]:
+def read_grid(path: Path) -> dict[str, str]:
     """Return the filled cells of a saved CSV, by address."""
     cells: dict[str, str] = {}
     with path.open(newline="", encoding="utf-8") as handle:
@@ -106,7 +107,8 @@ def _address(column: int, row: int) -> str:
     return f"{letters}{row}"
 
 
-def _output_for(work: Path, stem: str, sheet_name: str) -> Path:
+def output_for(work: Path, stem: str, sheet_name: str) -> Path:
+    """Return the CSV file LibreOffice wrote for a sheet of a workbook."""
     exact = work / "out" / f"{stem}-{sheet_name}.csv"
     if exact.exists():
         return exact
@@ -132,8 +134,7 @@ def _compare_cells(
     folder: Path, path: Path, one: Transcribed, grid: dict[str, str], totals: Totals
 ) -> list[str]:
     """Compare every filled cell of the template sheet with the second read."""
-    with (folder / "cells" / f"{path.stem}.csv").open(newline="", encoding="utf-8") as handle:
-        first_read = {r["cell"]: r["value"] for r in csv.DictReader(handle)}
+    first_read = template_cells(folder / "cells" / f"{path.stem}.csv")
     contacts = list(one.contacts)
     formulas = {line.ref for line in one.layout.lines if line.cell.formula}
     problems = []
@@ -141,7 +142,7 @@ def _compare_cells(
         if cell in one.layout.contact_refs:
             continue
         totals.cells += 1
-        seen = scrub(_as_stored(value, grid.get(cell, "")), contacts)
+        seen = scrub(as_stored(value, grid.get(cell, "")), contacts)
         if not same_cell(value, seen):
             if cell in formulas:
                 totals.recalculated_cells += 1
@@ -169,7 +170,7 @@ def _compare_rows(
     problems = []
     for row in rows:
         stored = row["amount_as_filed"] or row["claims_as_filed"] or row["answer_as_filed"]
-        seen = scrub(_as_stored(stored, grid.get(row["source_cell"], "")), contacts)
+        seen = scrub(as_stored(stored, grid.get(row["source_cell"], "")), contacts)
         unit = oh_unit(row["schedule"], row["line"])
         record = dict.fromkeys(READ_COLUMNS, "")
         record.update(page=row["page"], schedule=row["schedule"], line=row["line"])
@@ -224,11 +225,11 @@ def main() -> int:
         by_sheet.setdefault(number, []).append(path)
     for number, group in sorted(by_sheet.items()):
         for start in range(0, len(group), BATCH):
-            _convert(args.soffice, work, group[start : start + BATCH], number)
+            convert(args.soffice, work, group[start : start + BATCH], number)
     totals = Totals()
     problems: list[str] = []
     for path, one in done.items():
-        grid = _grid(_output_for(work, path.stem, one.sheet_name))
+        grid = read_grid(output_for(work, path.stem, one.sheet_name))
         problems.extend(_compare_cells(folder, path, one, grid, totals))
         problems.extend(_compare_rows(root, path, one, grid, totals))
     for line in problems[:60]:
