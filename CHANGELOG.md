@@ -21,7 +21,7 @@ Corrects Indiana's row on contracts with pharmacy benefit managers and adds two 
 - `wv-2019-sb489`, `wv-2021-hb2263` and `wv-2022-hb4112`: the Insurance Commissioner's page that takes complaints about pharmacy benefit managers is given.
 - Six more laws give the page where their office takes complaints, each opened on December 31, 2026: one each in Connecticut, Delaware, Georgia and Maryland, and two in Utah.
 - Two rows are added, one for each new law.
-- `state-laws-not-listed.csv`: Alaska's HB 226 of 2024 has now been read, and it does not name 340B. New York's section 367-a was read again on December 31, 2026, and its reason adds that Medicaid pays administrative costs too where a pharmacy dispenses the drug.
+- `state-laws-not-listed.csv`: Alaska's HB 226 of 2024 has now been read, and it does not name 340B. New York's section 367-a was read again on December 31, 2026, and its reason adds that Medicaid pays administrative costs too where a pharmacy dispenses the drug, and that the wording runs until March 31, 2029.
 - The `source_note` of `tx-2013-sb213` says the same in fewer words.
 - `dataset_version` in both JSON files is 0.14.0.
 
