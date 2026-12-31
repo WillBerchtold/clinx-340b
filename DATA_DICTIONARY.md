@@ -230,9 +230,37 @@ Each of the 244 workbooks is one filing on the form `oh-odh-340b-report` (the Oh
 
 One workbook, `oh-2025-dsh360003`, uses an earlier layout that has a block of rows for each contract pharmacy in place of one table. Its rows in the five contract pharmacy schedules have the lines `pharmacy_<n>_<payer>`, where `<n>` is the block's place in the workbook, 1 to 11, and `name_as_filed` is the pharmacy. There is one `total` row for each pharmacy and none for all of them: add the `row_kind` `total` rows of the schedule to get the entity's total. No other Ohio filing has more than one `total` row in a schedule.
 
+The other filled sheets of eleven workbooks are not in `line_items.csv`. They are in `other_sheets.csv` and `other_sheet_cells.csv`, below.
+
 The three contact cells (name, e-mail address, telephone number) are never copied into any file; the cells files show `[contact detail withheld]` in their place, and any e-mail address or telephone number anywhere is replaced by a marker.
 
 A withheld Ohio cell has an empty `amount_as_filed`, `amount`, `claims_as_filed` and `claims` and a `claims_withheld` reason: `fewer_than_6` (the count is 1 to 5, or a fraction above 0 and below 6), `beside_small` (a count or total withheld so that a small count cannot be worked out from the printed sums, or any other count of a contract pharmacy that has a small one, in the workbook that lists them one by one) or `reveals_small` (a percentage that would give a withheld count away; its figure is the percentage, in `amount`, and is empty). Rows that print words keep them.
+
+## other_sheets.csv
+
+One row for each filled sheet of an Ohio workbook beside the sheet its filing is read from: 14 sheets of 11 workbooks. [METHODS.md](METHODS.md) section 6 says what each one is.
+
+| Column | Meaning |
+|---|---|
+| `filing_id` | The filing whose workbook holds the sheet |
+| `sheet_number` | The sheet's place in the workbook, from 1 |
+| `sheet_name` | The sheet's name, as the workbook has it |
+| `kind` | `words`: the filer's own text. `income_and_expenses`: dollar figures of income and expenses, set out by the filer. `template_copy`: the State's template, filled in once more |
+| `relation` | What the sheet is to the filing's own rows. `adds_words`: text that the filing's rows do not hold; an amount in it stays in the sentence it is in. `restates_figures`: figures the filed sheet holds too, and sums of them. `part_of_filed_sheet`: one part (a site or a pharmacy arrangement) of the filed sheet, so its figures are already in the filing's, except where `note` says they differ. `other_340b_id`: a report made out to another 340B ID |
+| `filled_cells` | The number of filled cells on the sheet |
+| `row_count` | The number of its rows in `other_sheet_cells.csv`. The template's own labels and the contact cells have no row |
+| `note` | What the figures show: what adds up to the filed sheet and each place that does not, with both figures |
+
+## other_sheet_cells.csv
+
+One row for each filled cell of those sheets. These rows are not line items: do not add them to a filing's figures.
+
+| Column | Meaning |
+|---|---|
+| `filing_id`, `sheet_number` | The sheet, as in `other_sheets.csv` |
+| `schedule`, `line` | On a `template_copy`, Ohio's keys, the same as in `line_items.csv`: the filed sheet's cell for the same line has the same `filing_id`, `schedule` and `line` there. On the other kinds, `line` is `cell_<address>` and `schedule` is `income_and_expenses` for a dollar figure on an `income_and_expenses` sheet and `other_cells` for everything else |
+| `source_cell` | The address of the cell |
+| `row_kind`, `label_as_filed`, `description_as_filed`, `amount_as_filed`, `amount`, `unit`, `claims_as_filed`, `claims`, `claims_withheld`, `answer_as_filed`, `verification`, `note` | As in `line_items.csv`. On an `income_and_expenses` sheet `label_as_filed` is the text beside the figure and `description_as_filed` the filer's reference to the template's row and column |
 
 ## discrepancies.csv
 
@@ -360,7 +388,9 @@ These are not part of the published data, but they are in the repository.
 
 - `transcriptions/<state>/<year>/<filing_id>.csv`: the columns are those of the transcription, in the order the file has them. A file that leaves out any claim count has a last column, `claims_withheld`, with the same values as in `line_items.csv`. On such a row `claims_as_filed` is empty. A file with no left-out count has no such column.
 - `verification/oh/2025/<filing_id>.file-read.csv`: for an Ohio workbook, the second read (made by a different program) in the layout of an image read: `page`, `schedule`, `line`, `amount`, `claims`, `answer`, and the same last column when a cell is withheld.
-- `sources/oh/2025/manifest.csv`, `cells/<name>.csv` (`sheet`, `cell`, `value`: every filled cell of the template sheet, contact cells masked and withheld cells marked), `workbook-contents.csv` (every sheet of every workbook by name, state and number of filled cells) and `workbook-objects.csv` (every picture, drawing, embedded object, macro or link found inside a workbook). The workbooks themselves are not committed.
+- `sources/oh/2025/manifest.csv`, `cells/<name>.csv` (`sheet`, `cell`, `value`: every filled cell of the template sheet and then of the workbook's other sheets, contact cells masked and withheld cells marked), `workbook-contents.csv` (every sheet of every workbook by name, state and number of filled cells) and `workbook-objects.csv` (every picture, drawing, embedded object, macro or link found inside a workbook). The workbooks themselves are not committed.
+- `transcriptions/oh/2025/<filing_id>.sheet-<n>.csv` and `verification/oh/2025/<filing_id>.sheet-<n>.file-read.csv`: the two reads of sheet `<n>` of a workbook, for the 14 sheets of `other_sheets.csv`, in the layouts above. `page` is the sheet's number.
+- `reference/oh-other-sheets.csv`: `filing_id`, `sheet_number`, `kind`, `relation` and `note` of those sheets, kept by hand.
 - `reference/hrsa-oh-extract.csv` and `.source.toml`: what HRSA's list holds for each Ohio ID, with the day of the list and the size and SHA-256 of the export it was made from.
 - `verification/<state>/<year>/<filing_id>.image-read.csv`: `page`, `schedule`, `line`, `amount`, `claims`, `answer`, and the same last column `claims_withheld` when a row is left out. On such a row `claims` is empty.
 - `verification/<state>/<year>/claim-sums.csv`: `filing_id`, `schedule`, and `claim_sum`, the sum of the claim counts of the schedule's rows, not counting the printed total. It has a row for each filing and schedule that has a left-out count.

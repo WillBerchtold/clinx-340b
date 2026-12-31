@@ -2,6 +2,27 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## Unreleased
+
+Adds what 14 other sheets in 11 of Ohio's 2025 workbooks hold. The filings' own rows were read from one sheet of each workbook, and these were left out. No figure, filing, entity, line item or discrepancy that was already in the dataset changes.
+
+### Added (Ohio 2025, other sheets)
+
+- `other_sheets.csv`: one row for each of the 14 sheets, with what it is to the filed sheet and a note on what its figures show. Seven hold words, one sets out income and expenses, and six are further filled copies of the template.
+- `other_sheet_cells.csv`: 1,027 rows, one for each filled cell, with its address. They are kept apart from `line_items.csv` so that no figure is counted twice.
+- Where a further copy differs from the filed sheet, both figures are given. In `oh-2025-ch052900` one part fills in the administered drugs table (total acquisition cost 6,345,098.30) and the filed sheet gives 0, and payments to contract pharmacies on the parts add to 401,479.71 against 411,151.37 filed. In `oh-2025-chc2268110` the two parts add up to the filed sheet except in four cells.
+- 30 cells of five of the sheets are withheld under the small-count rule, 9 of them counts of 1 to 5.
+- `340b-state-filings.json` holds both tables.
+
+### Checks
+
+- Both programs read every one of the 1,027 rows. They agree on 992; the other 35 are one sheet's broken references (`#REF!`), marked `adjudicated`.
+- `filings340b textcheck` checks the 14 sheets, and the build stops when a workbook has a filled sheet that `reference/oh-other-sheets.csv` does not list.
+
+### Changed (documents)
+
+- `METHODS.md` (sections 3, 6 and 9), `README.md` and `DATA_DICTIONARY.md` say where the other sheets are. Cell comments, page headers and footers, and words inside pictures are still not held.
+
 ## 0.14.0 (December 2026)
 
 Corrects Indiana's row on contracts with pharmacy benefit managers and adds two state laws, each read on 31 December 2026. No figure, filing, entity, line item or discrepancy changes.
