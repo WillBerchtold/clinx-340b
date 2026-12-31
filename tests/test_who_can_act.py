@@ -208,7 +208,7 @@ def test_the_real_table_has_every_law_and_only_the_four_answers() -> None:
     laws, _ = load_laws(ROOT)
     rows = load_who_can_act(ROOT, laws)
     assert [r["law_id"] for r in rows] == [r["law_id"] for r in laws]
-    assert len(rows) == 78
+    assert len(rows) == 80
     assert {r[c] for r in rows for c in ("clinic_can_sue", "pharmacy_can_sue")} == set(ANSWERS)
     hawaii = next(r for r in rows if r["law_id"] == "hi-2025-hb712")
     assert (hawaii["clinic_can_sue"], hawaii["pharmacy_can_sue"]) == ("yes", "no")
