@@ -15,7 +15,7 @@ Adds the drug lists that one Rhode Island filing carries behind its Schedule G, 
 ### Added (Ohio 2025, other sheets)
 
 - `other_sheets.csv`: one row for each of the 14 sheets, with what it is to the filed sheet and a note on what its figures show. Seven hold words, one sets out income and expenses, and six are further filled copies of the template.
-- `other_sheet_cells.csv`: 1,027 rows, one for each filled cell, with its address. They are kept apart from `line_items.csv` so that no figure is counted twice.
+- `other_sheet_cells.csv`: 1,027 rows, one for each filled cell except the template's own labels and the contact cells, with its address. They are kept apart from `line_items.csv` so that no figure is counted twice.
 - Where a further copy differs from the filed sheet, both figures are given. In `oh-2025-ch052900` one part fills in the administered drugs table (total acquisition cost 6,345,098.30) and the filed sheet gives 0, and payments to contract pharmacies on the parts add to 401,479.71 against 411,151.37 filed. In `oh-2025-chc2268110` the two parts add up to the filed sheet except in four cells.
 - 30 cells of five of the sheets are withheld under the small-count rule, 9 of them counts of 1 to 5.
 - `340b-state-filings.json` holds both tables.
