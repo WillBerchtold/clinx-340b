@@ -121,7 +121,7 @@ _ANCHOR_ROWS = tuple(row for row, _ in ANCHORS)
 _SECTION_HEADERS = {16: 17, 25: 26, 34: 35}  # header row -> first row below it
 
 # Cells whose rows are the contact person's: never copied, never transcribed.
-_CONTACT_LABELS = ("primary contact", "email", "e-mail", "phone")
+CONTACT_LABELS = ("primary contact", "email", "e-mail", "phone")
 
 # Where a header of section 6 begins a run of cells.
 _EQUIPMENT = "equipment purchased"
@@ -262,7 +262,7 @@ def _contacts(cells: dict[str, Cell]) -> frozenset[str]:
         for ref, cell in cells.items()
         if ref.startswith("B")
         and 3 <= row_number(ref) <= 12
-        and _norm(cell.value).startswith(_CONTACT_LABELS)
+        and _norm(cell.value).startswith(CONTACT_LABELS)
     }
     return frozenset(ref for ref in cells if row_number(ref) in rows and column_number(ref) >= 3)
 
@@ -434,7 +434,7 @@ def _pharmacies(cells: dict[str, Cell], found: dict[int, int]) -> list[OhioLine]
     heading_row = starts[0] - 1
     spec = _columns(cells, heading_row, _PAYER_COLUMNS_ADMIN, "I", indeterminate=False)
     named = {"A", "B", "C"} | {column for column, _, _ in spec}
-    template = _structural({ref: cell.value for ref, cell in cells.items()})
+    template = structural({ref: cell.value for ref, cell in cells.items()})
     lines: list[OhioLine] = []
     for number, start in enumerate(starts, start=1):
         block = f"pharmacy_{number}_"
@@ -676,7 +676,7 @@ def _uses(  # noqa: PLR0912
     return lines
 
 
-def _structural(cells: dict[str, str]) -> frozenset[str]:
+def structural(cells: dict[str, str]) -> frozenset[str]:
     """Addresses of cells that only repeat the template (its labels, headings and row numbers)."""
     out: set[str] = set()
     for ref, value in cells.items():
@@ -696,7 +696,7 @@ def unread_cells(cells: dict[str, str], cited: set[str]) -> list[str]:
     filing's rows name. Contact cells, the title rows, the template's labels and headings, its
     row numbers and a cell that holds only a blank or a dash are accounted for.
     """
-    template = _structural(cells)
+    template = structural(cells)
     return [
         ref
         for ref, value in cells.items()
@@ -712,7 +712,7 @@ def _others(
     cells: dict[str, Cell], lines: list[OhioLine], contacts: frozenset[str], sheet: Sheet
 ) -> list[OhioLine]:
     """Give every other cell that holds something a line of the schedule ``other_cells``."""
-    template = _structural({ref: cell.value for ref, cell in cells.items()})
+    template = structural({ref: cell.value for ref, cell in cells.items()})
     taken = {ln.ref for ln in lines} | contacts | template
     out: list[OhioLine] = []
     for cell in sheet.cells:

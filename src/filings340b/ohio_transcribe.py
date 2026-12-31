@@ -191,7 +191,8 @@ class Transcribed:
 STAFF_NAME_CELLS: dict[str, frozenset[str]] = {"CH053086": frozenset({"D59"})}
 
 
-def _contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:
+def contact_values(workbook_cells: dict[str, str], refs: frozenset[str]) -> list[str]:
+    """Return the text of the contact cells, to find copies of it elsewhere."""
     values = []
     for ref in sorted(refs):
         text = " ".join(workbook_cells.get(ref, "").split())
@@ -220,7 +221,8 @@ def column_of(schedule: str, unit: str) -> str:
     return "claims" if schedule in OH_COUNT_SCHEDULES else "amount"
 
 
-def _row(line: OhioLine, contacts: list[str]) -> dict[str, str]:
+def row_of(line: OhioLine, contacts: list[str]) -> dict[str, str]:
+    """Return one line of a template sheet as a row of a transcription."""
     cell = line.cell
     value = scrub(cell.value, contacts)
     notes = []
@@ -255,8 +257,8 @@ def transcribe(stem: str, workbook: Workbook) -> Transcribed:
     layout = map_sheet(sheet)
     by_ref = {cell.ref: cell.value for cell in sheet.cells}
     named = STAFF_NAME_CELLS.get(stem, frozenset())
-    contacts = _contact_values(by_ref, layout.contact_refs | named)
-    rows = tuple(_row(line, contacts) for line in layout.lines)
+    contacts = contact_values(by_ref, layout.contact_refs | named)
+    rows = tuple(row_of(line, contacts) for line in layout.lines)
     cells = tuple(
         (
             sheet.name,

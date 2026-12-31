@@ -201,7 +201,10 @@ def read_meta(path: Path, manifest: dict[str, SourceFile] | None = None) -> Fili
     )
 
 
-def _row(filing_id: str, number: int, record: dict[str, str], page_count: int, form: Form) -> Row:
+def make_row(
+    filing_id: str, number: int, record: dict[str, str], page_count: int, form: Form
+) -> Row:
+    """Check one record of a transcription and return it as a row."""
     where = f"{filing_id} row {number}"
     if not form.knows(record["schedule"], record["line"]):
         raise DataError(
@@ -274,7 +277,7 @@ def read_rows(path: Path, filing_id: str, page_count: int, form: Form) -> tuple[
                 f"with or without a last column {MARKER}"
             )
         rows = tuple(
-            _row(filing_id, number, record, page_count, form)
+            make_row(filing_id, number, record, page_count, form)
             for number, record in enumerate(reader, start=2)
         )
     seen: set[tuple[str, str]] = set()

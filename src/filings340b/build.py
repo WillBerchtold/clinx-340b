@@ -29,6 +29,13 @@ from filings340b.laws import (
 from filings340b.load import load_filings
 from filings340b.model import PUBLISHABLE, Filing
 from filings340b.money import plain
+from filings340b.other_sheets import (
+    CELL_COLUMNS,
+    SHEET_COLUMNS,
+    cells_table,
+    load_other_sheets,
+    sheets_table,
+)
 from filings340b.sealing import withheld_for
 from filings340b.smallcounts import REVEALS_SMALL
 from filings340b.tieout import checks, measures
@@ -464,7 +471,13 @@ def build_outputs(root: Path) -> dict[str, bytes]:
         "measures": _measures(filings, categories),
         "vendors": vendors,
     }
-    outputs = {f"{name}.csv": _csv_bytes(tables[name], COLUMNS[name]) for name in COLUMNS}
+    columns = dict(COLUMNS)
+    further = load_other_sheets(root, filings)
+    if further:
+        # The other filled sheets of Ohio's workbooks: two tables of their own, never line items.
+        tables |= {"other_sheets": sheets_table(further), "other_sheet_cells": cells_table(further)}
+        columns |= {"other_sheets": SHEET_COLUMNS, "other_sheet_cells": CELL_COLUMNS}
+    outputs = {f"{name}.csv": _csv_bytes(tables[name], columns[name]) for name in columns}
     document = {"dataset_version": __version__, "license": "CC-BY-4.0", **tables}
     outputs.update(charts(_bars(filings)))
     outputs["340b-state-filings.json"] = _json_rows_bytes(document)

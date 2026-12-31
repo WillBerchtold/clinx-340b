@@ -280,3 +280,577 @@ Totals,C80,-
 Totals,A82,24
 Totals,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
 Totals,C82,-
+Columbus,B1,Ohio Department of Health
+Columbus,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+Columbus,B4,Reporting Period:
+Columbus,C4,"January 1, 2025 - December 31, 2025"
+Columbus,B5,Primary Contact Name:
+Columbus,C5,[contact detail withheld]
+Columbus,B6,Email:
+Columbus,C6,[contact detail withheld]
+Columbus,B7,Phone Number:
+Columbus,C7,[contact detail withheld]
+Columbus,A8,Data Element
+Columbus,B8,HRSA 340B ID:
+Columbus,C8,CHC-22681-10
+Columbus,D9,Lettered Prefix:
+Columbus,E9,Number:
+Columbus,A10,1
+Columbus,D10,-
+Columbus,E10,-
+Columbus,C12,NPI1
+Columbus,D12,NPI2
+Columbus,E12,NPI3
+Columbus,F12,NPI4
+Columbus,G12,NPI5
+Columbus,H12,NPI6
+Columbus,I12,NPI7
+Columbus,J12,NPI8
+Columbus,K12,NPI9
+Columbus,L12,NPI10
+Columbus,M12,NPI11
+Columbus,N12,NPI12
+Columbus,O12,NPI13
+Columbus,P12,NPI14
+Columbus,Q12,NPI15
+Columbus,R12,NPI16
+Columbus,S12,NPI17
+Columbus,T12,NPI18
+Columbus,U12,NPI19
+Columbus,V12,NPI20
+Columbus,A13,2
+Columbus,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+Columbus,C13,-
+Columbus,D13,-
+Columbus,E13,-
+Columbus,F13,-
+Columbus,G13,-
+Columbus,H13,-
+Columbus,I13,-
+Columbus,J13,-
+Columbus,K13,-
+Columbus,L13,-
+Columbus,M13,-
+Columbus,N13,-
+Columbus,O13,-
+Columbus,P13,-
+Columbus,Q13,-
+Columbus,R13,-
+Columbus,S13,-
+Columbus,T13,-
+Columbus,U13,-
+Columbus,V13,-
+Columbus,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+Columbus,C16,Commercial Insurance/Private Insurance:
+Columbus,D16,Medicare:
+Columbus,E16,Medicaid (all states):
+Columbus,F16,Other Third-Party Payor:
+Columbus,G16,Uninsured/Self-Pay:
+Columbus,H16,TOTAL:
+Columbus,A17,3
+Columbus,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+Columbus,C17,954998.51
+Columbus,D17,2956631.22
+Columbus,E17,4684586.57
+Columbus,F17,N/A
+Columbus,G17,35926.769999999997
+Columbus,H17,8632143.0700000003
+Columbus,A18,4
+Columbus,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+Columbus,C18,2027323.29
+Columbus,D18,6578827.6799999997
+Columbus,E18,9820841.7899999991
+Columbus,F18,N/A
+Columbus,G18,64024.53
+Columbus,H18,18491017.289999999
+Columbus,A19,5
+Columbus,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+Columbus,C19,10064
+Columbus,D19,31942
+Columbus,E19,56573
+Columbus,F19,N/A
+Columbus,G19,9858
+Columbus,H19,108437
+Columbus,A20,6
+Columbus,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+Columbus,C20,7469
+Columbus,D20,19346
+Columbus,E20,40815
+Columbus,F20,N/A
+Columbus,G20,7192
+Columbus,H20,74822
+Columbus,A21,7
+Columbus,B21,Percentage of total prescriptions that were 340B
+Columbus,C21,74.215023847376798
+Columbus,D21,60.566025921983588
+Columbus,E21,72.145723224859921
+Columbus,F21,#VALUE!
+Columbus,G21,72.95597484276729
+Columbus,H21,69.000433431393347
+Columbus,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+Columbus,A25,8
+Columbus,C25,Commercial Insurance/Private Insurance:
+Columbus,D25,Medicare:
+Columbus,E25,Medicaid (all states):
+Columbus,F25,Other Third-Party Payor:
+Columbus,G25,Uninsured/Self-Pay:
+Columbus,H25,Indeterminate (Explain)
+Columbus,I25,TOTAL:
+Columbus,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Columbus,C26,N/A
+Columbus,D26,N/A
+Columbus,E26,N/A
+Columbus,F26,N/A
+Columbus,G26,N/A
+Columbus,H26,N/A
+Columbus,I26,0
+Columbus,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Columbus,C27,N/A
+Columbus,D27,N/A
+Columbus,E27,N/A
+Columbus,F27,N/A
+Columbus,G27,N/A
+Columbus,H27,N/A
+Columbus,I27,0
+Columbus,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+Columbus,C28,N/A
+Columbus,D28,N/A
+Columbus,E28,N/A
+Columbus,F28,N/A
+Columbus,G28,N/A
+Columbus,H28,N/A
+Columbus,I28,0
+Columbus,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+Columbus,C29,N/A
+Columbus,D29,N/A
+Columbus,E29,N/A
+Columbus,F29,N/A
+Columbus,G29,N/A
+Columbus,H29,N/A
+Columbus,I29,0
+Columbus,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+Columbus,C30,#VALUE!
+Columbus,D30,#VALUE!
+Columbus,E30,#VALUE!
+Columbus,F30,#VALUE!
+Columbus,G30,#VALUE!
+Columbus,H30,#VALUE!
+Columbus,I30,#DIV/0!
+Columbus,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+Columbus,I32,Other 3rd party payers like coupons not billed as primary insurance; no contracted pharmacies on file
+Columbus,B33,Section 3: Administered Drugs
+Columbus,D34,Commercial Insurance/Private Insurance:
+Columbus,E34,Medicare:
+Columbus,F34,Medicaid (all states):
+Columbus,G34,Other Third-Party Payor:
+Columbus,H34,Uninsured/Self-Pay:
+Columbus,I34,TOTAL:
+Columbus,A35,9
+Columbus,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+Columbus,D35,676677.65
+Columbus,E35,2084865.06
+Columbus,F35,2902498.57
+Columbus,G35,N/A
+Columbus,H35,4067.43
+Columbus,I35,5668108.709999999
+Columbus,A36,10
+Columbus,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+Columbus,C36,Actual Payments
+Columbus,D36,1414981.17
+Columbus,E36,4536423.88
+Columbus,F36,5949628.2599999998
+Columbus,G36,N/A
+Columbus,H36,10568.83
+Columbus,I36,11911602.139999999
+Columbus,C37,Estimated Payments*
+Columbus,D37,0
+Columbus,E37,0
+Columbus,F37,0
+Columbus,G37,0
+Columbus,H37,0
+Columbus,I37,0
+Columbus,C38,TOTAL
+Columbus,D38,0
+Columbus,E38,0
+Columbus,F38,0
+Columbus,G38,0
+Columbus,H38,0
+Columbus,I38,0
+Columbus,A39,11
+Columbus,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+Columbus,D39,642
+Columbus,E39,2031
+Columbus,F39,2487
+Columbus,G39,N/A
+Columbus,H39,[withheld: beside_small]
+Columbus,I39,[withheld: beside_small]
+Columbus,A40,12
+Columbus,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+Columbus,D40,551
+Columbus,E40,1677
+Columbus,F40,1834
+Columbus,G40,N/A
+Columbus,H40,[withheld: beside_small]
+Columbus,I40,[withheld: beside_small]
+Columbus,A41,13
+Columbus,B41,Percentage of total prescriptions that were 340B
+Columbus,D41,85.82554517133957
+Columbus,E41,82.570162481536187
+Columbus,F41,73.743466023321275
+Columbus,G41,#VALUE!
+Columbus,H41,[withheld: reveals_small]
+Columbus,I41,[withheld: reveals_small]
+Columbus,B43,Section 4: Administrative Costs of the 340B Program
+Columbus,B45,Payments to External Entities:
+Columbus,A46,14
+Columbus,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+Columbus,C46,-
+Columbus,A47,15
+Columbus,B47,Total Payments to 340B Third Party Administrators:
+Columbus,C47,-
+Columbus,A48,16
+Columbus,B48,Total Payments to 340B Consulting Entities (including audit support):
+Columbus,C48,-
+Columbus,A49,17
+Columbus,B49,340B Software and Information Technology Costs:
+Columbus,A50,18
+Columbus,B50,Other Payments to External Entities:
+Columbus,B52,Internal Costs to Administer the 340B Program
+Columbus,A53,19
+Columbus,B53,Staffing Costs (340B dedicated):
+Columbus,C53,1647111
+Columbus,A54,20
+Columbus,B54,Information Technology Costs:
+Columbus,C54,11830
+Columbus,A55,21
+Columbus,B55,Other internal costs:
+Columbus,C55,857959
+Columbus,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+Columbus,A59,22
+Columbus,B59,Covered Entity's total number of Contract Pharmacies:
+Columbus,C59,0
+Columbus,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+Columbus,C63,Detailed Description of Item:
+Columbus,D63,Expenditures from 340B funds:
+Columbus,A64,23
+Columbus,B64,Programs or Services funded/purchased with 340B funds:
+Columbus,B65,Program/Service 1:
+Columbus,C65,FQHC Services
+Columbus,D65,2936790
+Columbus,B66,Program/Service 2:
+Columbus,C66,Behavioral Health Services
+Columbus,D66,4405184
+Columbus,B67,Program/Service 3:
+Columbus,C67,-
+Columbus,D67,-
+Columbus,B68,Program/Service 4:
+Columbus,C68,-
+Columbus,D68,-
+Columbus,B69,Program/Service 5:
+Columbus,C69,-
+Columbus,D69,-
+Columbus,B71,Equipment purchased with 340B Funds:
+Columbus,B72,Item 1:
+Columbus,C72,-
+Columbus,D72,-
+Columbus,B73,Item 2:
+Columbus,C73,-
+Columbus,D73,-
+Columbus,B74,Item 3:
+Columbus,C74,-
+Columbus,D74,-
+Columbus,B75,Item 4:
+Columbus,C75,-
+Columbus,D75,-
+Columbus,B76,Item 5:
+Columbus,C76,-
+Columbus,D76,-
+Columbus,B78,Other uses of 340B funds not otherwise listed above:
+Columbus,C78,-
+Columbus,D78,-
+Columbus,B80,(Narrative) Provide additional detail/context as necessary:
+Columbus,C80,-
+Columbus,A82,24
+Columbus,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+Columbus,C82,-
+St. C,B1,Ohio Department of Health
+St. C,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+St. C,B4,Reporting Period:
+St. C,C4,"January 1, 2025 - December 31, 2025"
+St. C,B5,Primary Contact Name:
+St. C,C5,[contact detail withheld]
+St. C,B6,Email:
+St. C,C6,[contact detail withheld]
+St. C,B7,Phone Number:
+St. C,C7,[contact detail withheld]
+St. C,A8,Data Element
+St. C,B8,HRSA 340B ID:
+St. C,C8,CHC-22681-10
+St. C,D9,Lettered Prefix:
+St. C,E9,Number:
+St. C,A10,1
+St. C,D10,-
+St. C,E10,-
+St. C,C12,NPI1
+St. C,D12,NPI2
+St. C,E12,NPI3
+St. C,F12,NPI4
+St. C,G12,NPI5
+St. C,H12,NPI6
+St. C,I12,NPI7
+St. C,J12,NPI8
+St. C,K12,NPI9
+St. C,L12,NPI10
+St. C,M12,NPI11
+St. C,N12,NPI12
+St. C,O12,NPI13
+St. C,A13,2
+St. C,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+St. C,C13,-
+St. C,D13,-
+St. C,E13,-
+St. C,F13,-
+St. C,G13,-
+St. C,H13,-
+St. C,I13,-
+St. C,J13,-
+St. C,K13,-
+St. C,L13,-
+St. C,M13,-
+St. C,N13,-
+St. C,O13,-
+St. C,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+St. C,C16,Commercial Insurance/Private Insurance:
+St. C,D16,Medicare:
+St. C,E16,Medicaid (all states):
+St. C,F16,Other Third-Party Payor:
+St. C,G16,Uninsured/Self-Pay:
+St. C,H16,TOTAL:
+St. C,A17,3
+St. C,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+St. C,C17,622319.17000000004
+St. C,D17,914388.55
+St. C,E17,1160793.81
+St. C,F17,N/A
+St. C,G17,4018.43
+St. C,H17,2701519.9600000004
+St. C,A18,4
+St. C,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+St. C,C18,693723.34
+St. C,D18,1737693.95
+St. C,E18,2350836.87
+St. C,F18,N/A
+St. C,G18,10191.5
+St. C,H18,4792445.66
+St. C,A19,5
+St. C,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+St. C,C19,11626
+St. C,D19,6964
+St. C,E19,18518
+St. C,F19,N/A
+St. C,G19,3470
+St. C,H19,40578
+St. C,A20,6
+St. C,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+St. C,C20,6839
+St. C,D20,3985
+St. C,E20,11679
+St. C,F20,N/A
+St. C,G20,1664
+St. C,H20,24167
+St. C,A21,7
+St. C,B21,Percentage of total prescriptions that were 340B
+St. C,C21,58.825047307758474
+St. C,D21,57.222860425043073
+St. C,E21,63.068365914245597
+St. C,F21,#VALUE!
+St. C,G21,47.95389048991354
+St. C,H21,59.556902755187537
+St. C,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+St. C,A25,8
+St. C,C25,Commercial Insurance/Private Insurance:
+St. C,D25,Medicare:
+St. C,E25,Medicaid (all states):
+St. C,F25,Other Third-Party Payor:
+St. C,G25,Uninsured/Self-Pay:
+St. C,H25,Indeterminate (Explain)
+St. C,I25,TOTAL:
+St. C,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+St. C,C26,N/A
+St. C,D26,N/A
+St. C,E26,N/A
+St. C,F26,N/A
+St. C,G26,N/A
+St. C,H26,N/A
+St. C,I26,0
+St. C,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+St. C,C27,N/A
+St. C,D27,N/A
+St. C,E27,N/A
+St. C,F27,N/A
+St. C,G27,N/A
+St. C,H27,N/A
+St. C,I27,0
+St. C,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+St. C,C28,N/A
+St. C,D28,N/A
+St. C,E28,N/A
+St. C,F28,N/A
+St. C,G28,N/A
+St. C,H28,N/A
+St. C,I28,0
+St. C,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+St. C,C29,N/A
+St. C,D29,N/A
+St. C,E29,N/A
+St. C,F29,N/A
+St. C,G29,N/A
+St. C,H29,N/A
+St. C,I29,0
+St. C,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+St. C,C30,#VALUE!
+St. C,D30,#VALUE!
+St. C,E30,#VALUE!
+St. C,F30,#VALUE!
+St. C,G30,#VALUE!
+St. C,H30,#VALUE!
+St. C,I30,#DIV/0!
+St. C,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+St. C,I32,3rd party payers like coupon cards not used as primary insurance; no contract pharmacies on file
+St. C,B33,Section 3: Administered Drugs
+St. C,D34,Commercial Insurance/Private Insurance:
+St. C,E34,Medicare:
+St. C,F34,Medicaid (all states):
+St. C,G34,Other Third-Party Payor:
+St. C,H34,Uninsured/Self-Pay:
+St. C,I34,TOTAL:
+St. C,A35,9
+St. C,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+St. C,D35,184447.45
+St. C,E35,153029.26
+St. C,F35,495016.6
+St. C,G35,N/A
+St. C,H35,706.96
+St. C,I35,833200.27
+St. C,A36,10
+St. C,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+St. C,C36,Actual Payments
+St. C,D36,417947.23
+St. C,E36,322942.74
+St. C,F36,893078.62
+St. C,G36,N/A
+St. C,H36,1500
+St. C,I36,1635468.5899999999
+St. C,C37,Estimated Payments*
+St. C,D37,0
+St. C,E37,0
+St. C,F37,0
+St. C,G37,0
+St. C,H37,0
+St. C,I37,0
+St. C,C38,TOTAL
+St. C,D38,0
+St. C,E38,0
+St. C,F38,0
+St. C,G38,0
+St. C,H38,0
+St. C,I38,0
+St. C,A39,11
+St. C,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+St. C,D39,230
+St. C,E39,115
+St. C,F39,441
+St. C,G39,N/A
+St. C,H39,[withheld: fewer_than_6]
+St. C,I39,[withheld: beside_small]
+St. C,A40,12
+St. C,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+St. C,D40,218
+St. C,E40,115
+St. C,F40,429
+St. C,G40,N/A
+St. C,H40,[withheld: fewer_than_6]
+St. C,I40,[withheld: beside_small]
+St. C,A41,13
+St. C,B41,Percentage of total prescriptions that were 340B
+St. C,D41,94.782608695652172
+St. C,E41,100
+St. C,F41,97.278911564625844
+St. C,G41,#VALUE!
+St. C,H41,[withheld: reveals_small]
+St. C,I41,[withheld: reveals_small]
+St. C,B43,Section 4: Administrative Costs of the 340B Program
+St. C,B45,Payments to External Entities:
+St. C,A46,14
+St. C,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+St. C,C46,-
+St. C,A47,15
+St. C,B47,Total Payments to 340B Third Party Administrators:
+St. C,C47,-
+St. C,A48,16
+St. C,B48,Total Payments to 340B Consulting Entities (including audit support):
+St. C,C48,-
+St. C,A49,17
+St. C,B49,340B Software and Information Technology Costs:
+St. C,C49,-
+St. C,A50,18
+St. C,B50,Other Payments to External Entities:
+St. C,C50,-
+St. C,B52,Internal Costs to Administer the 340B Program
+St. C,A53,19
+St. C,B53,Staffing Costs (340B dedicated):
+St. C,C53,281513
+St. C,A54,20
+St. C,B54,Information Technology Costs:
+St. C,C54,8900
+St. C,A55,21
+St. C,B55,Other internal costs:
+St. C,C55,10609
+St. C,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+St. C,A59,22
+St. C,B59,Covered Entity's total number of Contract Pharmacies:
+St. C,C59,0
+St. C,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+St. C,C63,Detailed Description of Item:
+St. C,D63,Expenditures from 340B funds:
+St. C,A64,23
+St. C,B64,Programs or Services funded/purchased with 340B funds:
+St. C,B65,Program/Service 1:
+St. C,C65,FQHC Services
+St. C,D65,627278
+St. C,B66,Program/Service 2:
+St. C,C66,BH Services
+St. C,D66,1463648
+St. C,B67,Program/Service 3:
+St. C,C67,-
+St. C,D67,-
+St. C,B68,Program/Service 4:
+St. C,C68,-
+St. C,D68,-
+St. C,B69,Program/Service 5:
+St. C,C69,-
+St. C,D69,-
+St. C,B71,Equipment purchased with 340B Funds:
+St. C,B72,Item 1:
+St. C,C72,-
+St. C,D72,-
+St. C,B73,Item 2:
+St. C,C73,-
+St. C,D73,-
+St. C,B74,Item 3:
+St. C,C74,-
+St. C,D74,-
+St. C,B75,Item 4:
+St. C,C75,-
+St. C,D75,-
+St. C,B76,Item 5:
+St. C,C76,-
+St. C,D76,-
+St. C,B78,Other uses of 340B funds not otherwise listed above:
+St. C,C78,-
+St. C,D78,-
+St. C,B80,(Narrative) Provide additional detail/context as necessary:
+St. C,C80,-
+St. C,A82,24
+St. C,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+St. C,C82,-

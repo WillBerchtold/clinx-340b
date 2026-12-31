@@ -9,6 +9,7 @@ from pathlib import Path
 from filings340b.build import stale_outputs, write_outputs
 from filings340b.errors import DataError
 from filings340b.load import load_filings
+from filings340b.other_sheets import check_other_sheet, load_other_sheets
 from filings340b.seal import seal
 from filings340b.sealing import describe_run
 from filings340b.textcheck import check_filing, text_file_for
@@ -66,6 +67,15 @@ def _textcheck(root: Path, only: str | None = None) -> int:
             print(f"{state} {problem.filing_id} page {problem.page}: {problem.detail}")
         if not problems:
             print(f"ok   {filing.meta.filing_id}")
+    for sheet in load_other_sheets(root, everyone):
+        if only is not None and sheet.filing.meta.filing_id != only:
+            continue
+        problems = check_other_sheet(root, sheet)
+        fatal += len(problems)
+        for problem in problems:
+            print(f"FAIL {problem.filing_id} sheet {problem.page}: {problem.detail}")
+        if not problems:
+            print(f"ok   {sheet.filing.meta.filing_id} sheet {sheet.number}")
     return 1 if fatal else 0
 
 
