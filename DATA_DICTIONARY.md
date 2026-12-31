@@ -359,7 +359,7 @@ Who can act when a law is broken: one row for each row of `state-laws.csv`, in t
 | `agency_can` | What each agency can do, with the section that gives the power in parentheses. Where a court ruling says what an agency can do, the cell names the court, the case, the docket and the date |
 | `penalty` | Each amount or class of offense, what it is counted by, and any condition the section puts on it. Amounts for breaking an order already made are not listed |
 | `penalty_section`, `penalty_quote`, `penalty_text` | For each penalty: its section, its words and the saved file |
-| `complaint_to`, `complaint_url` | The office whose page takes complaints of this kind, and the page. Blank where no such page was read |
+| `complaint_to`, `complaint_url` | The office whose page takes complaints of this kind, and the page. Rhode Island's names two offices, and the page is the regulation that sets out both routes. Blank where no page that fits was read |
 | `complaint_note` | Who may use the page and what it asks for |
 | `open_point` | What the law's words leave open, or what a court has said about it. Blank where there is nothing to say |
 | `read_on` | The day the sections were read, `YYYY-MM-DD` |

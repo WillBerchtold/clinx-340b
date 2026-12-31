@@ -4,7 +4,7 @@ This project follows [semantic versioning](https://semver.org/). A corrected fig
 
 ## 0.15.0 (December 2026)
 
-Adds the drug lists that one Rhode Island filing carries behind its Schedule G. No filing, entity, line item, measure, discrepancy or law that was already in the dataset changes.
+Adds the drug lists that one Rhode Island filing carries behind its Schedule G, and what 14 other sheets in 11 of Ohio's 2025 workbooks hold, and gives twelve more laws the page where a complaint goes. No filing, entity, line item, measure or discrepancy that was already in the dataset changes.
 
 ### Added (Rhode Island 2025)
 
@@ -12,15 +12,31 @@ Adds the drug lists that one Rhode Island filing carries behind its Schedule G. 
 - The small-count rule leaves out 2,243 of its claim counts: 2,076 of 1 to 5, and the counts of 167 drugs that would help to work one out.
 - `attachments.csv`: a last column, `transcribed_in`, names the file that holds a run of added pages. It is `drug_lists.csv` for `ri-2025-wellone` and blank for every other row.
 
+### Added (Ohio 2025, other sheets)
+
+- `other_sheets.csv`: one row for each of the 14 sheets, with what it is to the filed sheet and a note on what its figures show. Seven hold words, one sets out income and expenses, and six are further filled copies of the template.
+- `other_sheet_cells.csv`: 1,027 rows, one for each filled cell, with its address. They are kept apart from `line_items.csv` so that no figure is counted twice.
+- Where a further copy differs from the filed sheet, both figures are given. In `oh-2025-ch052900` one part fills in the administered drugs table (total acquisition cost 6,345,098.30) and the filed sheet gives 0, and payments to contract pharmacies on the parts add to 401,479.71 against 411,151.37 filed. In `oh-2025-chc2268110` the two parts add up to the filed sheet except in four cells.
+- 30 cells of five of the sheets are withheld under the small-count rule, 9 of them counts of 1 to 5.
+- `340b-state-filings.json` holds both tables.
+
+### Added (who can act)
+
+- Twelve more laws in nine states give the office that takes a complaint, its page, and who may use it: `co-2022-hb22-1122`, `mi-2022-hb4348`, `mi-2022-hb4351`, `mn-2019-sf278`, `mo-2026-sb878`, `nh-2024-ch171`, `ri-2025-s114`, `tn-2021-hb1398`, `va-2022-hb1162`, `vt-2021-h439`, `vt-2022-h353` and `vt-2024-h233`. Each page was read on December 31, 2026. Of the 80 laws, 42 now have one.
+- `laws/hosts.csv`: eight more official sites, for these pages.
+
 ### Checks
 
-- Every line was read twice, from the PDF's text and from pictures of the pages, and compared. The figures of 3,205 lines agree, and two lines are marked `adjudicated`. `filings340b textcheck` reads every line again from the saved page text.
+- Rhode Island: every line was read twice, from the PDF's text and from pictures of the pages, and compared. The figures of 3,205 lines agree, and two lines are marked `adjudicated`. `filings340b textcheck` reads every line again from the saved page text.
 - The claim counts of both lists add up to the counts Schedule G prints. The costs of the Wellpartner list add up to its printed total; those of the Walgreens list come to 0.06 away from its. `METHODS.md` section 2 lists each difference.
+- Ohio: both programs read every one of the 1,027 rows. They agree on 992; the other 35 are one sheet's broken references (`#REF!`), marked `adjudicated`.
+- `filings340b textcheck` checks the 14 sheets, and the build stops when a workbook has a filled sheet that `reference/oh-other-sheets.csv` does not list.
 
 ### Changed (documents)
 
 - `README.md`, `DATA_DICTIONARY.md` and `METHODS.md` describe the new table and say which added pages are transcribed.
 - `dataset_version` in both JSON files is 0.15.0.
+- `METHODS.md` (sections 3, 6 and 9), `README.md` and `DATA_DICTIONARY.md` say where the other sheets are. Cell comments, page headers and footers, and words inside pictures are still not held.
 
 ## 0.14.0 (December 2026)
 
