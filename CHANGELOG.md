@@ -2,6 +2,29 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.14.0 (December 2026)
+
+Corrects Indiana's row on contracts with pharmacy benefit managers and adds two state laws, each read on 31 December 2026. No figure, filing, entity, line item or discrepancy changes.
+
+### Corrected (state laws)
+
+- `in-2021-hb1405`: the row said that Indiana's rule also applies to Medicaid managed care organizations. That was so until June 30, 2025. HB 1001 of 2025, section 298, took them out from July 1, 2025, so the rule no longer applies to Medicaid of either kind. `binds`, `summary`, `limits` and `kinds` now say so; the kind `medicaid` is taken off the row.
+
+### Added (state laws)
+
+- `in-2025-hb1001`: Indiana's budget act, sections 119 and 298, in effect July 1, 2025. The state's Medicaid office decides whether drugs prescribed to Medicaid patients by a 340B covered entity get the 340B price or carry the Medicaid drug rebate, and the 2021 rule on contracts leaves out Medicaid managed care. It was in `state-laws-not-listed.csv` as not read.
+- `vt-2021-h439`: Vermont's Act 74 of 2021, section E.227.1, in effect July 1, 2021. Vermont's first payment rule, with an end date that the listed act of 2022 moved to April 1, 2024. It was in `state-laws-not-listed.csv`.
+- The table now has 80 laws in 41 states.
+
+### Changed (who can act)
+
+- `wv-2019-sb489`, `wv-2021-hb2263` and `wv-2022-hb4112`: the Insurance Commissioner's page that takes complaints about pharmacy benefit managers is given.
+- Six more laws give the page where their office takes complaints, each opened on December 31, 2026: one each in Connecticut, Delaware, Georgia and Maryland, and two in Utah.
+- Two rows are added, one for each new law.
+- `state-laws-not-listed.csv`: Alaska's HB 226 of 2024 has now been read, and it does not name 340B. New York's section 367-a was read again on December 31, 2026, and its reason adds that Medicaid pays administrative costs too where a pharmacy dispenses the drug, and that the wording runs until March 31, 2029.
+- The `source_note` of `tx-2013-sb213` says the same in fewer words.
+- `dataset_version` in both JSON files is 0.14.0.
+
 ## 0.13.0 (December 2026)
 
 Adds three Ohio reports for calendar year 2025 that the Department of Health put on its list after the first 241 were read. No figure, filing, entity or law row that was already in the dataset changes.
