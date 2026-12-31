@@ -64,7 +64,7 @@ class SourceFile:
 
 @dataclass(frozen=True, slots=True)
 class Attachment:
-    """Material a filer added to the state form, archived but not transcribed.
+    """Material a filer added to the state form, archived and not part of its rows.
 
     Usually a run of pages inside the filing's own PDF. When ``document`` is set it
     is a separate PDF listed in the same manifest, and the pages are that PDF's.

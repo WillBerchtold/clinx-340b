@@ -62,8 +62,30 @@ A blank is never treated as zero.
 What is not transcribed:
 
 - The signer's name, title and email address on Schedule I. They are in the PDF.
-- Pages a filer added to the form: cover letters, notes, appendices and supplemental listings. Each is listed in `data/attachments.csv` with its page range, so a reader knows it exists and where to find it.
+- Pages a filer added to the form: cover letters, notes and appendices. Each is listed in `data/attachments.csv` with its page range, so a reader knows it exists and where to find it. One filer's added pages are transcribed, in a table of their own: the drug lists described next.
 - Notes a filer printed on a schedule page are kept in the `note` column of the row they sit beside, starting `Printed note:`.
+
+**Drug lists a filer added (Rhode Island, WellOne).** Schedule G of `ri-2025-wellone` names no drug. Its two rows are Walgreens and Wellpartner, each marked "see separate tab", and the lists they point to are on PDF pages 9 to 80 under the title "Tab G Supplemental Detail": pages 9 to 35 for the Walgreens contract and pages 36 to 80 for the Wellpartner contract. From version 0.15.0 they are in `data/drug_lists.csv`, one row for each printed line, in printed order, with its page.
+
+- Each list prints a line for a drug, with a drug cost and a claim count, and under it a line for each NDC of that drug, with its own cost and count. The Walgreens list has 1,183 lines (513 drugs, 667 NDCs and three grand totals). The Wellpartner list has 2,024 (879 drugs, 1,144 NDCs and one grand total). The last drug line and the last NDC line of the Wellpartner list print `(blank)` and no figure, and are kept that way.
+- They are a separate table because they are detail behind figures the dataset already holds. Added to `line_items.csv` they would count the same costs and claims again beside the two Schedule G rows, and each drug twice more, once as a drug and once as its NDCs. No sum, measure, comparison or chart reads `drug_lists.csv`, and it is not in `340b-state-filings.json`.
+- Names, codes and figures are kept as printed. The Walgreens list prints its costs in parentheses, so they are negative in `amount`, except on three lines (one drug and two NDCs) that print no parentheses. Where a name is wider than its cell, the text the PDF holds is kept.
+
+What the lists add up to, beside what the filing prints:
+
+| Lines | Cost added up | Cost printed | Claims added up | Claims printed |
+|---|---|---|---|---|
+| Walgreens, drug lines | -273,031.19 | (273,031.25) | 2,536 | 2,536 |
+| Walgreens, NDC lines | -273,031.31 | (273,031.25) | 2,536 | 2,536 |
+| Wellpartner, drug lines | 3,379,841.85 | 3,379,841.85 | 15,194 | 15,194 |
+| Wellpartner, NDC lines | 3,379,841.85 | 3,379,841.85 | 15,194 | 15,194 |
+
+The differences, all in the Walgreens costs:
+
+- The drug lines and the NDC lines each add up to 0.06 away from the printed grand total, on either side of it. The cost of 28 drugs is 0.01 away from the sum of their NDC lines.
+- The list prints its grand total in parentheses. Schedule G line 1 prints 273,031 without them, and so does the line "Grand Total - all contracts" on page 35, 3,652,873.10, which is 273,031.25 plus 3,379,841.85.
+
+Schedule G is filed in whole dollars, and its two rows (273,031 and 3,379,842) and its total (3,652,873) are the lists' grand totals to the dollar, the sign aside. Its claim counts (2,536, 15,194 and 17,730) are the lists' own. In both lists the claim count of every drug is the sum of its NDC lines. These differences are given here and not in `data/discrepancies.csv`, which covers the rows in `line_items.csv`.
 
 **Vermont.** Each page is transcribed in full: the name printed at the top, the title, the submission line and the draft notice (in `filings.csv`, see DATA_DICTIONARY.md), and the 12 figure rows in printed order. The page prints no line numbers and no schedule letters. So `schedule` and `line` hold keys this dataset assigned (for example `payments` and `total`), and `label_as_filed` holds the label the page prints, unchanged. The keys are listed in DATA_DICTIONARY.md. They are ours: the state does not use them.
 
@@ -140,6 +162,8 @@ In the Minnesota 2024 release a separate reader was given only the page images o
 In the Idaho 2025 release a separate reader was given only the pictures of the seven pages, with no access to the PDF's text or to the transcription, and wrote down every cell of every table, tile and chart, with its row label and column heading, and the running text of each page. `tools/compare_id_image_read.py` pairs each row with the reader's cell on the same page with the same label and heading, compares the two exactly as printed apart from the `$` sign and spaces, lists any cell the reader wrote that no row carries, and keeps a normalised copy in `verification/id/2025/` beside the reader's own cell file (`id-2025-statewide.second-read.csv`). A `page_note` row counts as agreeing only when its exact text is in the reader's running text, is the heading the reader gave a chart, or is the reader's axis labels in order. The two reads agreed on all 105 rows (90 cells and 15 `page_note` rows), and the reader wrote no cell that is not carried. All 105 are marked `text_and_image`. None was adjudicated and none is unreadable.
 
 In the Indiana release a separate reader was given only the pictures of the pages, with no access to the PDF's text or to the transcription, and wrote down every cell of the nine tables with its row label and column heading, and the running text of the pages. `tools/compare_in_image_read.py` pairs each table row with the reader's cell on the same page, in the same table, with the same label and heading, and compares the two exactly as printed. For a figure given in a sentence it looks in the reader's text of that page for the figure with the same words directly beside it, and for a `page_note` row for the whole sentence. It lists any cell the reader wrote that no row carries. The reader's own cell file is kept unchanged as `verification/in/2025/in-2025-statewide.second-read.csv`, beside the normalised copy. The two reads agreed on all 314 rows (269 from the 268 table cells, 18 figures in sentences and 27 `page_note` rows), and the reader wrote no cell that is not carried. All 314 are marked `text_and_image`. None was adjudicated and none is unreadable.
+
+**The drug lists (Rhode Island, WellOne).** The 3,207 lines in `data/drug_lists.csv` were read by two programs, not by a language model. The first read is the PDF's own text (`src/filings340b/druglists.py`). It stops at any printed line it cannot place, so no line is passed over. The second (`tools/read_drug_lists.py`) draws each of the 72 pages as a picture and has the character reader Tesseract read it, with no sight of the text. The two were compared line by line: every cost, every claim count, the withheld ones included, and every NDC. They agreed on 3,205 lines, marked `text_and_image`. On two NDC lines the character reader missed a decimal point; the pictures were looked at again, and the lines are marked `adjudicated` with a note. The names were compared too. In 53 of the 1,392 drug names the character reader took a character for one that looks like it (`O` for `0`, `S` for `5`) or misread the edge of the cell. Each was looked at on the picture, and the PDF's text was right. The second read is kept as `verification/ri/2025/ri-2025-wellone.drug-lists.image-read.csv`, with the names as the character reader wrote them. `filings340b textcheck` reads all 3,207 lines again from the saved page text on every run.
 
 Limits of these checks. Check 2 covers figures and marks: amounts, claim counts, and Schedule I answers. Names and labels come from the PDF's text, and for the scanned filing from one read of the image. Where a drug name is clipped by the form's cell, the dataset keeps the text the PDF holds.
 
@@ -305,7 +329,7 @@ The workbooks print no entity name, only a 340B ID, and the dataset does not put
 
 ## 8. Versions
 
-The dataset follows semantic versioning. A correction to a published figure is a patch release and is listed in the changelog with the filing, schedule and line. A new state or year is a minor release (0.2.0 added Vermont, 0.3.0 added Minnesota, 0.5.0 added Idaho, 0.7.0 added Maine and Minnesota's earlier year, 0.8.0 added Ohio, 0.10.0 added Indiana), and so is a new table (0.6.0 added the state laws, 0.11.0 added who can act when a state law is broken). A release that changes answers in a table and adds the sections behind them is a minor release too (0.12.0), and so is one that adds reports to a year already held (0.13.0) or laws of an earlier session (0.14.0). A change to a column's meaning is a major release.
+The dataset follows semantic versioning. A correction to a published figure is a patch release and is listed in the changelog with the filing, schedule and line. A new state or year is a minor release (0.2.0 added Vermont, 0.3.0 added Minnesota, 0.5.0 added Idaho, 0.7.0 added Maine and Minnesota's earlier year, 0.8.0 added Ohio, 0.10.0 added Indiana), and so is a new table (0.6.0 added the state laws, 0.11.0 added who can act when a state law is broken, 0.15.0 added the drug lists of one filing). A release that changes answers in a table and adds the sections behind them is a minor release too (0.12.0), and so is one that adds reports to a year already held (0.13.0) or laws of an earlier session (0.14.0). A change to a column's meaning is a major release.
 
 ## 9. Small claim counts
 
@@ -329,7 +353,15 @@ The left-out counts are kept in `private/small-counts.csv`: one row for each, wi
 
 After transcribing a new filing with its counts as read, the maintainer runs `uv run filings340b seal`. It moves the small counts into the private file, empties them in the transcription and the image-read file, and writes `claim-sums.csv`. Running it again changes nothing. A test walks every CSV file under `transcriptions/`, `verification/` and `data/` and fails if a claim cell shows a count above 0 and below 6.
 
-In this version the rule leaves out 310 counts as `fewer_than_6` and 0 as `beside_small`. All 310 are Rhode Island Schedule G drug rows (of 2,364 such rows). No Schedule C row has a count of 1 to 5. Every filing with small rows has at least two, and the sum of their counts is more than the number of rows and less than five times that number, so no row is left out under the subtraction case.
+In this version the rule leaves out 310 counts of the filings' own rows as `fewer_than_6` and 0 as `beside_small`, Ohio aside. All 310 are Rhode Island Schedule G drug rows (of 2,364 such rows). No Schedule C row has a count of 1 to 5. Every filing with small rows has at least two, and the sum of their counts is more than the number of rows and less than five times that number, so no row is left out under the subtraction case.
+
+**The drug lists (Rhode Island, WellOne).** The same rule applies to `data/drug_lists.csv`, with these differences, because each list prints a count at two levels, for a drug and for each of its NDCs.
+
+- A drug line or an NDC line whose count is 1 to 5 is `fewer_than_6`.
+- A drug line of 6 or more is `beside_small` whenever an NDC line under it is `fewer_than_6`, because the drug's count less its other NDC lines would give the small one away or narrow it. This holds whatever the small counts are, so the mark tells a reader nothing about them. NDC lines of 6 or more and the grand totals are published.
+- The build plays a reader who has the published lines and the printed grand totals, works out the lowest and highest value each withheld count may still have, and stops if any is left with one.
+
+This leaves out 2,243 counts: 2,076 as `fewer_than_6` and 167 as `beside_small`. They are not in `private/small-counts.csv`. The saved page text is one of the State's public records named above, so `filings340b textcheck` reads each count there again, with or without the private file, and stops if the published marks are not the ones the counts give. No message prints a count.
 
 **Ohio.** The same rule applies to the prescription counts of Ohio's workbooks (total prescriptions and 340B prescriptions, in each payer column, the total and the Indeterminate column), with these differences, because the filers fill in the totals themselves.
 

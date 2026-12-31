@@ -1,6 +1,6 @@
 # Data dictionary
 
-Every file in `data/` is UTF-8 with a header row and `\n` line ends. `340b-state-filings.json` holds the filings tables in one document, with `dataset_version` and `license`; `340b-state-laws.json` does the same for the state laws. Columns ending `_as_filed` are copied from the filing without correction.
+Every file in `data/` is UTF-8 with a header row and `\n` line ends. `340b-state-filings.json` holds the filings tables in one document, with `dataset_version` and `license`, except `drug_lists.csv`, which is a file of its own; `340b-state-laws.json` does the same for the state laws. Columns ending `_as_filed` are copied from the filing without correction.
 
 Seven states are in the dataset (Minnesota with two reports), and each record names the form it was made on (`filings.csv`, column `form`). Rhode Island's form prints schedule letters and line numbers. Vermont's page, Minnesota's tables, Idaho's, Maine's and Indiana's reports and Ohio's workbooks print none, so for those states `schedule` and `line` in `line_items.csv` hold short keys assigned by this dataset (listed under `line_items.csv` below). A column that does not apply to a form is blank for that form's records; a blank is never a zero.
 
@@ -274,7 +274,7 @@ One row per name as filed that has a normalized name.
 
 ## attachments.csv
 
-One row per run of pages a filer added to the form. These pages are archived in the PDF and are not transcribed.
+One row per run of pages a filer added to the form. These pages are archived in the PDF. They are not transcribed, except where `transcribed_in` names a file.
 
 | Column | Meaning |
 |---|---|
@@ -288,6 +288,31 @@ One row per run of pages a filer added to the form. These pages are archived in 
 | `document_cover_page_url` | The state web page that lists it |
 | `document_sha256` | SHA-256 of the archived PDF |
 | `document_bytes` | Size of the PDF. Its page count is `last_page` (`first_page` is 1) |
+| `transcribed_in` | The file in `data/` that holds the pages, line by line: `drug_lists.csv` for `ri-2025-wellone`. Blank for every other row: those pages are not transcribed |
+
+## drug_lists.csv
+
+One row per printed line of the drug lists a filer added to its form. One filing has them, `ri-2025-wellone` (PDF pages 9 to 80), with two lists.
+
+**Do not add these rows to `line_items.csv`, or to each other.** The lists are detail behind the two Schedule G rows of the same filing, whose costs and claims `line_items.csv` already holds. Each drug is in a list twice: on its own line, and again as the NDC lines under it. For one total, keep one list and one `row_kind`. METHODS.md section 2 says what the lists add up to and how that compares with the printed totals.
+
+| Column | Meaning |
+|---|---|
+| `filing_id` | The filing |
+| `list` | `walgreens` (pages 9 to 35) or `wellpartner` (pages 36 to 80) |
+| `list_title_as_filed` | The title printed on the list's pages |
+| `line` | The line's place in its list, from 1, in printed order. Assigned by this dataset |
+| `row_kind` | `drug`: a drug, with its cost and claims. `ndc`: one NDC of the drug above it. `total`: a grand total. The Walgreens list prints three: its own, the Wellpartner list's, and that of all contracts |
+| `label_as_filed` | The first column as printed: a drug name, an NDC or the words of a total. An NDC is printed as eleven digits in the Walgreens list and with dashes in the Wellpartner list. Four NDCs are in the Walgreens list under two drugs each. `(blank)` is what the page prints on one drug line and the NDC line under it |
+| `drug_name_as_filed` | The name on the drug line this line belongs to. Blank on a total |
+| `amount_as_filed` | The drug cost as printed, without the dollar sign. The Walgreens list prints almost every cost in parentheses |
+| `amount` | The same figure as a number, negative where it is printed in parentheses. Schedule G prints the Walgreens total without them |
+| `unit` | `usd` |
+| `claims_as_filed`, `claims` | The claim count as printed, and as a number. Both empty where the count is withheld |
+| `claims_withheld` | `fewer_than_6`: the count is 1 to 5. `beside_small`: the count of a drug is 6 or more, and an NDC line under it is withheld. Empty where the count is published. METHODS.md section 9 |
+| `page` | The PDF page |
+| `verification` | `text_and_image` or `adjudicated`, as in `line_items.csv` |
+| `note` | On an `adjudicated` line, what was seen |
 
 ## state-laws.csv
 
@@ -363,6 +388,8 @@ These are not part of the published data, but they are in the repository.
 - `sources/oh/2025/manifest.csv`, `cells/<name>.csv` (`sheet`, `cell`, `value`: every filled cell of the template sheet, contact cells masked and withheld cells marked), `workbook-contents.csv` (every sheet of every workbook by name, state and number of filled cells) and `workbook-objects.csv` (every picture, drawing, embedded object, macro or link found inside a workbook). The workbooks themselves are not committed.
 - `reference/hrsa-oh-extract.csv` and `.source.toml`: what HRSA's list holds for each Ohio ID, with the day of the list and the size and SHA-256 of the export it was made from.
 - `verification/<state>/<year>/<filing_id>.image-read.csv`: `page`, `schedule`, `line`, `amount`, `claims`, `answer`, and the same last column `claims_withheld` when a row is left out. On such a row `claims` is empty.
+- `transcriptions/ri/2025/ri-2025-wellone.drug-lists.csv`: the first read of the drug lists, with the columns `drug_lists.csv` is built from.
+- `verification/ri/2025/ri-2025-wellone.drug-lists.image-read.csv`: the second read of the same lines, made from pictures of the pages: `page`, `list`, `line`, `label`, `amount`, `claims`, `claims_withheld`. A name is kept as the character reader wrote it.
 - `verification/<state>/<year>/claim-sums.csv`: `filing_id`, `schedule`, and `claim_sum`, the sum of the claim counts of the schedule's rows, not counting the printed total. It has a row for each filing and schedule that has a left-out count.
 - `laws/laws.csv`, `laws/who-can-act.csv`, `laws/not-listed.csv`: the three published laws tables, as kept by hand. `laws/kinds.csv`: `kind`, `label`, `description`. `laws/hosts.csv`: `host`, `state`, `owner`, one row for each official site a law, a code section or a complaint page links to. `laws/code-sections.csv`: `state`, `section`, `url`, `text`, `sha256`, `read_on`; `url` is the page the section was read on or, for sections of the Arkansas and Tennessee codes, the state's page that links to the code.
 - `sources/laws/<state>/<law_id>.txt` and `<law_id>.more.txt`: the saved text of a law's official page and of its second page. `sources/laws/<state>/code/<section>.txt`: a section of the state code that a row of `who-can-act.csv` quotes or names.

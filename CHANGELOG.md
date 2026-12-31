@@ -2,6 +2,26 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## 0.15.0 (December 2026)
+
+Adds the drug lists that one Rhode Island filing carries behind its Schedule G. No filing, entity, line item, measure, discrepancy or law that was already in the dataset changes.
+
+### Added (Rhode Island 2025)
+
+- `drug_lists.csv`: PDF pages 9 to 80 of `ri-2025-wellone`, "Tab G Supplemental Detail", one row for each printed line. 1,183 lines are for the Walgreens contract (pages 9 to 35) and 2,024 for the Wellpartner contract (pages 36 to 80), by drug and, under each drug, by NDC, with the drug cost and claim count of each. It is a file of its own, and not part of `line_items.csv` or `340b-state-filings.json`, because the two Schedule G rows already hold these costs and claims.
+- The small-count rule leaves out 2,243 of its claim counts: 2,076 of 1 to 5, and the counts of 167 drugs that would help to work one out.
+- `attachments.csv`: a last column, `transcribed_in`, names the file that holds a run of added pages. It is `drug_lists.csv` for `ri-2025-wellone` and blank for every other row.
+
+### Checks
+
+- Every line was read twice, from the PDF's text and from pictures of the pages, and compared. The figures of 3,205 lines agree, and two lines are marked `adjudicated`. `filings340b textcheck` reads every line again from the saved page text.
+- The claim counts of both lists add up to the counts Schedule G prints. The costs of the Wellpartner list add up to its printed total; those of the Walgreens list come to 0.06 away from its. `METHODS.md` section 2 lists each difference.
+
+### Changed (documents)
+
+- `README.md`, `DATA_DICTIONARY.md` and `METHODS.md` describe the new table and say which added pages are transcribed.
+- `dataset_version` in both JSON files is 0.15.0.
+
 ## 0.14.0 (December 2026)
 
 Corrects Indiana's row on contracts with pharmacy benefit managers and adds two state laws, each read on 31 December 2026. No figure, filing, entity, line item or discrepancy changes.

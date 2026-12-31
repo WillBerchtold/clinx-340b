@@ -64,14 +64,15 @@ How to read it:
 
 ## Open the data
 
-Everything published is in [`data/`](data/), as CSV files and two JSON files. For the filings, start with these four:
+Everything published is in [`data/`](data/), as CSV files and two JSON files. For the filings, start with the first four of these:
 
 | File | What it is |
 |---|---|
 | [`filings.csv`](data/filings.csv) | One row per filing or report |
 | [`line_items.csv`](data/line_items.csv) | Every row of every filing, each with its page number and its unit |
 | [`measures.csv`](data/measures.csv) | The few calculated measures, each with the lines it was worked out from |
-| [`discrepancies.csv`](data/discrepancies.csv) | Every place a filing's own figures do not agree with each other |
+| [`discrepancies.csv`](data/discrepancies.csv) | Every place the figures in `line_items.csv` do not agree with each other within a filing |
+| [`drug_lists.csv`](data/drug_lists.csv) | The two drug lists that one Rhode Island filing (WellOne) added behind its Schedule G: 3,207 lines, by drug and by NDC. They are detail behind rows that `line_items.csv` already holds, so do not add the two together |
 
 [DATA_DICTIONARY.md](DATA_DICTIONARY.md) describes each column. [METHODS.md](METHODS.md) says how every figure was read, checked and calculated.
 
@@ -95,7 +96,7 @@ A row is published only after three separate checks. The build refuses a row tha
 
 Both reads are made by software, each as a separate job; [METHODS.md](METHODS.md) section 3 says exactly how, and what the limits are. The PDFs, both reads and the code are all here, so anyone can repeat every check.
 
-How it came out: the two reads agreed on every one of Rhode Island's 2,989 rows, Vermont's 157, Minnesota's 70 for 2024 data and 145 for 2023 data, Idaho's 105, Maine's 284 and Indiana's 314. Ohio's workbooks have no page to picture, so two different programs read each cell; they agreed on 41,735 of the 41,738 rows, and the other three are marked `adjudicated` with a note. Where a filing's own figures do not add up, that is the filing's, and it is listed in `discrepancies.csv`, not fixed.
+How it came out: the two reads agreed on every one of Rhode Island's 2,989 rows, Vermont's 157, Minnesota's 70 for 2024 data and 145 for 2023 data, Idaho's 105, Maine's 284 and Indiana's 314. Ohio's workbooks have no page to picture, so two different programs read each cell; they agreed on 41,735 of the 41,738 rows, and the other three are marked `adjudicated` with a note. WellOne's drug lists were read by two programs too, one from the PDF's text and one from pictures of its pages; they agreed on the figures of 3,205 of the 3,207 lines, and the other two are marked the same way. Where a filing's own figures do not add up, that is the filing's, and it is listed in `discrepancies.csv`, not fixed.
 
 ## What the dataset will and will not do
 
