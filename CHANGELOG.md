@@ -2,6 +2,13 @@
 
 This project follows [semantic versioning](https://semver.org/). A corrected figure is a patch release and names the filing, schedule and line.
 
+## Unreleased
+
+### Added (who can act)
+
+- Twelve more laws in nine states give the office that takes a complaint, its page, and who may use it: `co-2022-hb22-1122`, `mi-2022-hb4348`, `mi-2022-hb4351`, `mn-2019-sf278`, `mo-2026-sb878`, `nh-2024-ch171`, `ri-2025-s114`, `tn-2021-hb1398`, `va-2022-hb1162`, `vt-2021-h439`, `vt-2022-h353` and `vt-2024-h233`. Each page was read on December 31, 2026. Of the 80 laws, 42 now have one.
+- `laws/hosts.csv`: eight more official sites, for these pages.
+
 ## 0.14.0 (December 2026)
 
 Corrects Indiana's row on contracts with pharmacy benefit managers and adds two state laws, each read on 31 December 2026. No figure, filing, entity, line item or discrepancy changes.
