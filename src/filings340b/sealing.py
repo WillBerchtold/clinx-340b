@@ -336,7 +336,7 @@ def derived_percentages(rows: Iterable[Row], counts: dict[RowKey, str]) -> dict[
     return out
 
 
-def _workbook_withheld(rows: tuple[Row, ...]) -> dict[RowKey, str]:
+def workbook_withheld(rows: tuple[Row, ...]) -> dict[RowKey, str]:
     """Apply the small-number rule to one workbook filing, then close what it leaves open.
 
     After the rule and the percentages that would give a count away, a reader who knows the
@@ -390,7 +390,7 @@ def withheld_for(filings: Iterable[Filing]) -> dict[RowKey, str]:
             out.update(marks)
             continue
         if form_of(filing.meta.form).workbook:
-            computed = _workbook_withheld(filing.rows)
+            computed = workbook_withheld(filing.rows)
         else:
             computed = withheld_rows(filing.rows)
         for key, reason in marks.items():

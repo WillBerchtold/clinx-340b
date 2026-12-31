@@ -10,6 +10,7 @@ www.azleg.gov,AZ,Arizona State Legislature
 downloads.leginfo.legislature.ca.gov,CA,California Legislature
 leginfo.legislature.ca.gov,CA,California Legislature
 vig.cdn.sos.ca.gov,CA,California Secretary of State
+doi.colorado.gov,CO,Colorado Division of Insurance
 leg.colorado.gov,CO,Colorado General Assembly
 olls.info,CO,Colorado Office of Legislative Legal Services
 portal.ct.gov,CT,Connecticut Insurance Department
@@ -41,7 +42,10 @@ legislature.maine.gov,ME,Maine Legislature
 lldc.mainelegislature.org,ME,"Maine Legislature, Law and Legislative Reference Library"
 www.mainelegislature.org,ME,Maine Legislature
 www.legislature.mi.gov,MI,Michigan Legislature
+www.michigan.gov,MI,State of Michigan
+mn.gov,MN,State of Minnesota
 www.revisor.mn.gov,MN,Minnesota Office of the Revisor of Statutes
+insurance.mo.gov,MO,Missouri Department of Commerce and Insurance
 pr.mo.gov,MO,Missouri Division of Professional Registration
 revisor.mo.gov,MO,Missouri Revisor of Statutes
 www.senate.mo.gov,MO,Missouri Senate
@@ -56,6 +60,7 @@ governor.nebraska.gov,NE,Office of the Governor of Nebraska
 nebraskalegislature.gov,NE,Nebraska Legislature
 www.nebraskalegislature.gov,NE,Nebraska Legislature
 gc.nh.gov,NH,New Hampshire General Court
+www.insurance.nh.gov,NH,New Hampshire Insurance Department
 nmonesource.com,NM,New Mexico Compilation Commission
 www.nmlegis.gov,NM,New Mexico Legislature
 www.osi.state.nm.us,NM,New Mexico Office of Superintendent of Insurance
@@ -82,12 +87,15 @@ sdlegislature.gov,SD,South Dakota Legislature
 publications.tnsosfiles.com,TN,Tennessee Secretary of State
 tncourts.gov,TN,Tennessee State Courts
 wapp.capitol.tn.gov,TN,Tennessee General Assembly
+www.tn.gov,TN,State of Tennessee
 capitol.texas.gov,TX,Texas Legislature Online
 insurance.utah.gov,UT,Utah Insurance Department
 le.utah.gov,UT,Utah State Legislature
 budget.lis.virginia.gov,VA,"Virginia General Assembly, Legislative Information System"
 law.lis.virginia.gov,VA,"Virginia General Assembly, Legislative Information System"
 legacylis.virginia.gov,VA,"Virginia General Assembly, Legislative Information System"
+www.scc.virginia.gov,VA,Virginia State Corporation Commission
+dfr.vermont.gov,VT,Vermont Department of Financial Regulation
 legislature.vermont.gov,VT,Vermont General Assembly
 app.leg.wa.gov,WA,Washington State Legislature
 lawfilesext.leg.wa.gov,WA,Washington State Legislature

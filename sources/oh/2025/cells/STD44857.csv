@@ -294,3 +294,268 @@ STD44857.xlsx,C80,-
 STD44857.xlsx,A82,24
 STD44857.xlsx,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
 STD44857.xlsx,C82,-
+FP448570.xlsx,B1,Ohio Department of Health
+FP448570.xlsx,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+FP448570.xlsx,B4,Reporting Period:  
+FP448570.xlsx,C4,"January 1, 2025 - December 31, 2025"
+FP448570.xlsx,B5,Primary Contact Name:
+FP448570.xlsx,C5,[contact detail withheld]
+FP448570.xlsx,B6,Email:
+FP448570.xlsx,C6,[contact detail withheld]
+FP448570.xlsx,B7,Phone Number:
+FP448570.xlsx,C7,[contact detail withheld]
+FP448570.xlsx,A8,Data Element
+FP448570.xlsx,B8,HRSA 340B ID:
+FP448570.xlsx,C8,FP448570
+FP448570.xlsx,D9,Lettered Prefix:
+FP448570.xlsx,E9,Number:
+FP448570.xlsx,A10,1
+FP448570.xlsx,D10,-
+FP448570.xlsx,E10,-
+FP448570.xlsx,C12,NPI1
+FP448570.xlsx,D12,NPI2
+FP448570.xlsx,E12,NPI3
+FP448570.xlsx,F12,NPI4
+FP448570.xlsx,G12,NPI5
+FP448570.xlsx,H12,NPI6
+FP448570.xlsx,I12,NPI7
+FP448570.xlsx,J12,NPI8
+FP448570.xlsx,K12,NPI9
+FP448570.xlsx,L12,NPI10
+FP448570.xlsx,M12,NPI11
+FP448570.xlsx,N12,NPI12
+FP448570.xlsx,O12,NPI13
+FP448570.xlsx,P12,NPI14
+FP448570.xlsx,Q12,NPI15
+FP448570.xlsx,R12,NPI16
+FP448570.xlsx,S12,NPI17
+FP448570.xlsx,T12,NPI18
+FP448570.xlsx,U12,NPI19
+FP448570.xlsx,V12,NPI20
+FP448570.xlsx,A13,2
+FP448570.xlsx,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+FP448570.xlsx,C13,1619065141
+FP448570.xlsx,D13,-
+FP448570.xlsx,E13,-
+FP448570.xlsx,F13,-
+FP448570.xlsx,G13,-
+FP448570.xlsx,H13,-
+FP448570.xlsx,I13,-
+FP448570.xlsx,J13,-
+FP448570.xlsx,K13,-
+FP448570.xlsx,L13,-
+FP448570.xlsx,M13,-
+FP448570.xlsx,N13,-
+FP448570.xlsx,O13,-
+FP448570.xlsx,P13,-
+FP448570.xlsx,Q13,-
+FP448570.xlsx,R13,-
+FP448570.xlsx,S13,-
+FP448570.xlsx,T13,-
+FP448570.xlsx,U13,-
+FP448570.xlsx,V13,-
+FP448570.xlsx,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+FP448570.xlsx,C16,Commercial Insurance/Private Insurance:
+FP448570.xlsx,D16,Medicare:
+FP448570.xlsx,E16,Medicaid (all states):
+FP448570.xlsx,F16,Other Third-Party Payor:
+FP448570.xlsx,G16,Uninsured/Self-Pay:
+FP448570.xlsx,H16,TOTAL:
+FP448570.xlsx,A17,3
+FP448570.xlsx,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+FP448570.xlsx,A18,4
+FP448570.xlsx,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+FP448570.xlsx,A19,5
+FP448570.xlsx,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+FP448570.xlsx,A20,6
+FP448570.xlsx,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+FP448570.xlsx,A21,7
+FP448570.xlsx,B21,Percentage of total prescriptions that were 340B
+FP448570.xlsx,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+FP448570.xlsx,A25,8
+FP448570.xlsx,C25,Commercial Insurance/Private Insurance:
+FP448570.xlsx,D25,Medicare:
+FP448570.xlsx,E25,Medicaid (all states):
+FP448570.xlsx,F25,Other Third-Party Payor:
+FP448570.xlsx,G25,Uninsured/Self-Pay:
+FP448570.xlsx,H25,Indeterminate (Explain)
+FP448570.xlsx,I25,TOTAL:
+FP448570.xlsx,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+FP448570.xlsx,C26,0
+FP448570.xlsx,D26,0
+FP448570.xlsx,E26,0
+FP448570.xlsx,F26,0
+FP448570.xlsx,G26,0
+FP448570.xlsx,H26,0
+FP448570.xlsx,I26,0
+FP448570.xlsx,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+FP448570.xlsx,C27,0
+FP448570.xlsx,D27,0
+FP448570.xlsx,E27,0
+FP448570.xlsx,F27,0
+FP448570.xlsx,G27,0
+FP448570.xlsx,H27,0
+FP448570.xlsx,I27,0
+FP448570.xlsx,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+FP448570.xlsx,C28,0
+FP448570.xlsx,D28,0
+FP448570.xlsx,E28,0
+FP448570.xlsx,F28,0
+FP448570.xlsx,G28,0
+FP448570.xlsx,H28,0
+FP448570.xlsx,I28,0
+FP448570.xlsx,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+FP448570.xlsx,C29,0
+FP448570.xlsx,D29,0
+FP448570.xlsx,E29,0
+FP448570.xlsx,F29,0
+FP448570.xlsx,G29,0
+FP448570.xlsx,H29,0
+FP448570.xlsx,I29,0
+FP448570.xlsx,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+FP448570.xlsx,C30,0
+FP448570.xlsx,D30,0
+FP448570.xlsx,E30,0
+FP448570.xlsx,F30,0
+FP448570.xlsx,G30,0
+FP448570.xlsx,H30,0
+FP448570.xlsx,I30,0
+FP448570.xlsx,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+FP448570.xlsx,I32,-
+FP448570.xlsx,B33,Section 3: Administered Drugs
+FP448570.xlsx,D34,Commercial Insurance/Private Insurance:
+FP448570.xlsx,E34,Medicare:
+FP448570.xlsx,F34,Medicaid (all states):
+FP448570.xlsx,G34,Other Third-Party Payor:
+FP448570.xlsx,H34,Uninsured/Self-Pay:
+FP448570.xlsx,I34,TOTAL:
+FP448570.xlsx,A35,9
+FP448570.xlsx,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+FP448570.xlsx,D35,0
+FP448570.xlsx,E35,0
+FP448570.xlsx,F35,0
+FP448570.xlsx,G35,0
+FP448570.xlsx,H35,0
+FP448570.xlsx,I35,0
+FP448570.xlsx,A36,10
+FP448570.xlsx,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+FP448570.xlsx,C36,Actual Payments
+FP448570.xlsx,D36,0
+FP448570.xlsx,E36,0
+FP448570.xlsx,F36,0
+FP448570.xlsx,G36,0
+FP448570.xlsx,H36,0
+FP448570.xlsx,I36,0
+FP448570.xlsx,C37,Estimated Payments*
+FP448570.xlsx,D37,0
+FP448570.xlsx,E37,0
+FP448570.xlsx,F37,0
+FP448570.xlsx,G37,0
+FP448570.xlsx,H37,0
+FP448570.xlsx,I37,0
+FP448570.xlsx,C38,TOTAL
+FP448570.xlsx,D38,0
+FP448570.xlsx,E38,0
+FP448570.xlsx,F38,0
+FP448570.xlsx,G38,0
+FP448570.xlsx,H38,0
+FP448570.xlsx,I38,0
+FP448570.xlsx,A39,11
+FP448570.xlsx,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+FP448570.xlsx,D39,0
+FP448570.xlsx,E39,0
+FP448570.xlsx,F39,0
+FP448570.xlsx,G39,0
+FP448570.xlsx,H39,[withheld: fewer_than_6]
+FP448570.xlsx,I39,[withheld: fewer_than_6]
+FP448570.xlsx,A40,12
+FP448570.xlsx,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+FP448570.xlsx,D40,0
+FP448570.xlsx,E40,0
+FP448570.xlsx,F40,0
+FP448570.xlsx,G40,0
+FP448570.xlsx,H40,[withheld: fewer_than_6]
+FP448570.xlsx,I40,[withheld: fewer_than_6]
+FP448570.xlsx,A41,13
+FP448570.xlsx,B41,Percentage of total prescriptions that were 340B
+FP448570.xlsx,D41,0
+FP448570.xlsx,E41,0
+FP448570.xlsx,F41,0
+FP448570.xlsx,G41,0
+FP448570.xlsx,H41,[withheld: reveals_small]
+FP448570.xlsx,I41,[withheld: reveals_small]
+FP448570.xlsx,B43,Section 4: Administrative Costs of the 340B Program
+FP448570.xlsx,B45,Payments to External Entities:
+FP448570.xlsx,A46,14
+FP448570.xlsx,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+FP448570.xlsx,C46,-
+FP448570.xlsx,A47,15
+FP448570.xlsx,B47,Total Payments to 340B Third Party Administrators:
+FP448570.xlsx,C47,-
+FP448570.xlsx,A48,16
+FP448570.xlsx,B48,Total Payments to 340B Consulting Entities (including audit support):
+FP448570.xlsx,C48,-
+FP448570.xlsx,A49,17
+FP448570.xlsx,B49,340B Software and Information Technology Costs:
+FP448570.xlsx,C49,-
+FP448570.xlsx,A50,18
+FP448570.xlsx,B50,Other Payments to External Entities:
+FP448570.xlsx,C50,-
+FP448570.xlsx,B52,Internal Costs to Administer the 340B Program
+FP448570.xlsx,A53,19
+FP448570.xlsx,B53,Staffing Costs (340B dedicated):
+FP448570.xlsx,C53, 
+FP448570.xlsx,A54,20
+FP448570.xlsx,B54,Information Technology Costs:
+FP448570.xlsx,C54,-
+FP448570.xlsx,A55,21
+FP448570.xlsx,B55,Other internal costs:
+FP448570.xlsx,C55,-
+FP448570.xlsx,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+FP448570.xlsx,A59,22
+FP448570.xlsx,B59,Covered Entity's total number of Contract Pharmacies:
+FP448570.xlsx,C59,0
+FP448570.xlsx,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+FP448570.xlsx,C63,Detailed Description of Item:
+FP448570.xlsx,D63,Expenditures from 340B funds:
+FP448570.xlsx,A64,23
+FP448570.xlsx,B64,Programs or Services funded/purchased with 340B funds:
+FP448570.xlsx,B65,Program/Service 1:
+FP448570.xlsx,C65,"FP448570 provides reproductive health care including education, well woman screenings, referrals, STI testing,  and treatment of sexually transmitted diseases to woman and men of childbearing age, as well as postmenopausal and women/men of nonchildbearing ability; certain contraceptive medications and devices for  patients are provided by the  program using stock purchased under the 340B program - typically administered on site at the time of the appointment, except oral contraceptives;  other medications are sent to patients' choice of pharmacy (not associated with HCPH);  "
+FP448570.xlsx,D65," Expenditures include staff time to conduct inventory, reporting, ordering medications , administration and documentation of administration of 340B medications. "
+FP448570.xlsx,B66,Program/Service 2:
+FP448570.xlsx,C66,-
+FP448570.xlsx,D66,-
+FP448570.xlsx,B67,Program/Service 3:
+FP448570.xlsx,C67,-
+FP448570.xlsx,D67,-
+FP448570.xlsx,B68,Program/Service 4:
+FP448570.xlsx,C68,-
+FP448570.xlsx,D68,-
+FP448570.xlsx,B69,Program/Service 5:
+FP448570.xlsx,C69,-
+FP448570.xlsx,D69,-
+FP448570.xlsx,B71,Equipment purchased with 340B Funds:
+FP448570.xlsx,B72,Item 1:
+FP448570.xlsx,C72,-
+FP448570.xlsx,D72,-
+FP448570.xlsx,B73,Item 2:
+FP448570.xlsx,C73,-
+FP448570.xlsx,D73,-
+FP448570.xlsx,B74,Item 3:
+FP448570.xlsx,C74,-
+FP448570.xlsx,D74,-
+FP448570.xlsx,B75,Item 4:
+FP448570.xlsx,C75,-
+FP448570.xlsx,D75,-
+FP448570.xlsx,B76,Item 5:
+FP448570.xlsx,C76,-
+FP448570.xlsx,D76,-
+FP448570.xlsx,B78,Other uses of 340B funds not otherwise listed above:
+FP448570.xlsx,C78,-
+FP448570.xlsx,D78,-
+FP448570.xlsx,B80,(Narrative) Provide additional detail/context as necessary:
+FP448570.xlsx,C80,-
+FP448570.xlsx,A82,24
+FP448570.xlsx,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+FP448570.xlsx,C82,-

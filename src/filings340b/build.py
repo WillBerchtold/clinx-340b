@@ -16,6 +16,9 @@ from pathlib import Path
 
 from filings340b import __version__
 from filings340b.chart import Bar, charts
+from filings340b.druglists import PUBLISHED_COLUMNS, attachment_of
+from filings340b.druglists import TABLE as DRUG_LISTS
+from filings340b.druglists import published as published_drug_lists
 from filings340b.errors import DataError
 from filings340b.forms import RI_FORM, form_of
 from filings340b.laws import COLUMNS as LAW_COLUMNS
@@ -29,6 +32,13 @@ from filings340b.laws import (
 from filings340b.load import load_filings
 from filings340b.model import PUBLISHABLE, Filing
 from filings340b.money import plain
+from filings340b.other_sheets import (
+    CELL_COLUMNS,
+    SHEET_COLUMNS,
+    cells_table,
+    load_other_sheets,
+    sheets_table,
+)
 from filings340b.sealing import withheld_for
 from filings340b.smallcounts import REVEALS_SMALL
 from filings340b.tieout import checks, measures
@@ -175,7 +185,8 @@ def _filings(filings: tuple[Filing, ...]) -> Table:
     ]
 
 
-def _attachments(filings: tuple[Filing, ...]) -> Table:
+def _attachments(root: Path, filings: tuple[Filing, ...]) -> Table:
+    lists = {f.meta.filing_id: attachment_of(root, f) for f in filings}
     return [
         {
             "filing_id": f.meta.filing_id,
@@ -189,6 +200,7 @@ def _attachments(filings: tuple[Filing, ...]) -> Table:
             "document_cover_page_url": a.document.cover_page_url if a.document else "",
             "document_sha256": a.document.sha256 if a.document else "",
             "document_bytes": str(a.document.size_bytes) if a.document else "",
+            "transcribed_in": DRUG_LISTS if a is lists[f.meta.filing_id] else "",
         }
         for f in filings
         for a in f.meta.attachments
@@ -399,6 +411,7 @@ COLUMNS: dict[str, list[str]] = {
         "document_cover_page_url",
         "document_sha256",
         "document_bytes",
+        "transcribed_in",
     ],
     "line_items": [
         "filing_id",
@@ -454,7 +467,7 @@ def build_outputs(root: Path) -> dict[str, bytes]:
     tables: dict[str, Table] = {
         "entities": _entities(filings, _hrsa(root)),
         "filings": _filings(filings),
-        "attachments": _attachments(filings),
+        "attachments": _attachments(root, filings),
         "line_items": _line_items(
             filings,
             _vendor_lookup(vendors),
@@ -464,10 +477,21 @@ def build_outputs(root: Path) -> dict[str, bytes]:
         "measures": _measures(filings, categories),
         "vendors": vendors,
     }
-    outputs = {f"{name}.csv": _csv_bytes(tables[name], COLUMNS[name]) for name in COLUMNS}
+    columns = dict(COLUMNS)
+    further = load_other_sheets(root, filings)
+    if further:
+        # The other filled sheets of Ohio's workbooks: two tables of their own, never line items.
+        tables |= {"other_sheets": sheets_table(further), "other_sheet_cells": cells_table(further)}
+        columns |= {"other_sheets": SHEET_COLUMNS, "other_sheet_cells": CELL_COLUMNS}
+    outputs = {f"{name}.csv": _csv_bytes(tables[name], columns[name]) for name in columns}
     document = {"dataset_version": __version__, "license": "CC-BY-4.0", **tables}
     outputs.update(charts(_bars(filings)))
     outputs["340b-state-filings.json"] = _json_rows_bytes(document)
+    # The per-drug lists a filer added to its form are detail behind rows the tables above
+    # already hold, so they have a file of their own and are not in the document.
+    lists = published_drug_lists(root, filings)
+    if lists:
+        outputs[DRUG_LISTS] = _csv_bytes(lists, PUBLISHED_COLUMNS)
     # The table of state laws is separate from the filings: its own four files.
     laws, kinds = load_laws(root)
     if laws:

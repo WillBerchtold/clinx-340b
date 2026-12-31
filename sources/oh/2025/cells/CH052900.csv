@@ -316,3 +316,880 @@ Submission,C80,-
 Submission,A82,24
 Submission,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
 Submission,C82,"340B Savings are used for expanding Patient Services, Improving Access to Care, Strengthening Operations.  At Valley View Health Centers, a division of Community Action Committee of Pike County, we treat all who come to us regardless of their ability to pay. We provide care to patients who live in an area hit hard with the opioid epidemic and poverty. We strive to address social determinants of health by providing access to care, education, housing, transportation, food security, etc. The 340B Drug Discount Program is a federal government program created in 1992 that requires drug manufacturers to provide outpatient drugs to eligible health care organizations and covered entities to stretch scarce federal resources as far as possible, reaching more eligible patients and providing more comprehensive services. We invest in new facilities and equipment to make accessing health care services easier and provide the best in technology and services. We widen our service area through school-based expansion, offer telehealth and remote services to remove geographical barriers. We expand care options by expanding case management services all at locations. We fight food insecurities through a mobile food pantry, increased case management to assist with housing, transportation, etc. We remove barriers by utilize technology to provide access to care using telehealth to reach our most rural patients who may struggle with transportation. We strive to improve insurance verification and authorization process, appointment scheduling and registration, and work to address the shortage of providers. We strive to improve communication, standardized processes, workflows, and leadership that serves to achieve better outcomes for our patients. We work with community partners to build strong relationships that better serve our patients. We strengthen cash on hand to ensure we don’t experience cash shortages that could negatively impact patient access."
+Omnicell,B1,Ohio Department of Health
+Omnicell,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+Omnicell,B4,Reporting Period:
+Omnicell,C4,"January 1, 2025 - December 31, 2025"
+Omnicell,B5,Primary Contact Name:
+Omnicell,C5,[contact detail withheld]
+Omnicell,B6,Email:
+Omnicell,C6,[contact detail withheld]
+Omnicell,B7,Phone Number:
+Omnicell,C7,[contact detail withheld]
+Omnicell,A8,Data Element
+Omnicell,B8,HRSA 340B ID:
+Omnicell,C8,CH 052900
+Omnicell,D9,Lettered Prefix:
+Omnicell,E9,Number:
+Omnicell,A10,1
+Omnicell,D10,-
+Omnicell,E10,-
+Omnicell,C12,NPI1
+Omnicell,D12,NPI2
+Omnicell,E12,NPI3
+Omnicell,F12,NPI4
+Omnicell,G12,NPI5
+Omnicell,H12,NPI6
+Omnicell,I12,NPI7
+Omnicell,J12,NPI8
+Omnicell,K12,NPI9
+Omnicell,L12,NPI10
+Omnicell,M12,NPI11
+Omnicell,N12,NPI12
+Omnicell,O12,NPI13
+Omnicell,P12,NPI14
+Omnicell,Q12,NPI15
+Omnicell,R12,NPI16
+Omnicell,S12,NPI17
+Omnicell,T12,NPI18
+Omnicell,U12,NPI19
+Omnicell,V12,NPI20
+Omnicell,W12,NPI21
+Omnicell,X12,NPI22
+Omnicell,Y12,NPI23
+Omnicell,Z12,NPI24
+Omnicell,AA12,NPI25
+Omnicell,AB12,NPI26
+Omnicell,AC12,NPI27
+Omnicell,AD12,NPI28
+Omnicell,AE12,NPI29
+Omnicell,AF12,NPI30
+Omnicell,AG12,NPI31
+Omnicell,AH12,NPI32
+Omnicell,A13,2
+Omnicell,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+Omnicell,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+Omnicell,C16,Commercial Insurance/Private Insurance:
+Omnicell,D16,Medicare:
+Omnicell,E16,Medicaid (all states):
+Omnicell,F16,Other Third-Party Payor:
+Omnicell,G16,Uninsured/Self-Pay:
+Omnicell,H16,TOTAL:
+Omnicell,A17,3
+Omnicell,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+Omnicell,C17,11302023.6
+Omnicell,D17,1395175.81
+Omnicell,E17,3744240.01
+Omnicell,F17,12763.51
+Omnicell,G17,62715.37
+Omnicell,H17,16516918.299999999
+Omnicell,A18,4
+Omnicell,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+Omnicell,C18,2184109.4
+Omnicell,D18,3818615.8
+Omnicell,E18,6937008.2400000002
+Omnicell,F18,18140.060000000001
+Omnicell,G18,132757.37
+Omnicell,H18,13090630.869999999
+Omnicell,A19,5
+Omnicell,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+Omnicell,C19,11838
+Omnicell,D19,14676
+Omnicell,E19,22549
+Omnicell,F19,85
+Omnicell,G19,6702
+Omnicell,H19,55850
+Omnicell,A20,6
+Omnicell,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+Omnicell,C20,11838
+Omnicell,D20,14676
+Omnicell,E20,22549
+Omnicell,F20,85
+Omnicell,G20,6702
+Omnicell,H20,55850
+Omnicell,A21,7
+Omnicell,B21,Percentage of total prescriptions that were 340B
+Omnicell,C21,100
+Omnicell,D21,100
+Omnicell,E21,100
+Omnicell,F21,100
+Omnicell,G21,100
+Omnicell,H21,100
+Omnicell,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+Omnicell,A25,8
+Omnicell,C25,Commercial Insurance/Private Insurance:
+Omnicell,D25,Medicare:
+Omnicell,E25,Medicaid (all states):
+Omnicell,F25,Other Third-Party Payor:
+Omnicell,G25,Uninsured/Self-Pay:
+Omnicell,H25,Indeterminate (Explain)
+Omnicell,I25,TOTAL:
+Omnicell,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Omnicell,C26,#REF!
+Omnicell,D26,#REF!
+Omnicell,E26,#REF!
+Omnicell,F26,#REF!
+Omnicell,G26,#REF!
+Omnicell,H26,#REF!
+Omnicell,I26,#REF!
+Omnicell,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Omnicell,C27,#REF!
+Omnicell,D27,#REF!
+Omnicell,E27,#REF!
+Omnicell,F27,#REF!
+Omnicell,G27,#REF!
+Omnicell,H27,#REF!
+Omnicell,I27,#REF!
+Omnicell,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+Omnicell,C28,#REF!
+Omnicell,D28,#REF!
+Omnicell,E28,#REF!
+Omnicell,F28,#REF!
+Omnicell,G28,#REF!
+Omnicell,H28,#REF!
+Omnicell,I28,#REF!
+Omnicell,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+Omnicell,C29,#REF!
+Omnicell,D29,#REF!
+Omnicell,E29,#REF!
+Omnicell,F29,#REF!
+Omnicell,G29,#REF!
+Omnicell,H29,#REF!
+Omnicell,I29,#REF!
+Omnicell,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+Omnicell,C30,#REF!
+Omnicell,D30,#REF!
+Omnicell,E30,#REF!
+Omnicell,F30,#REF!
+Omnicell,G30,#REF!
+Omnicell,H30,#REF!
+Omnicell,I30,#REF!
+Omnicell,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+Omnicell,I32,-
+Omnicell,B33,Section 3: Administered Drugs
+Omnicell,D34,Commercial Insurance/Private Insurance:
+Omnicell,E34,Medicare:
+Omnicell,F34,Medicaid (all states):
+Omnicell,G34,Other Third-Party Payor:
+Omnicell,H34,Uninsured/Self-Pay:
+Omnicell,I34,TOTAL:
+Omnicell,A35,9
+Omnicell,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+Omnicell,D35,1130203.6000000001
+Omnicell,E35,1395175.81
+Omnicell,F35,3744240.01
+Omnicell,G35,12763.51
+Omnicell,H35,62715.37
+Omnicell,I35,6345098.2999999998
+Omnicell,A36,10
+Omnicell,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+Omnicell,C36,Actual Payments
+Omnicell,D36,2184109.4
+Omnicell,E36,3818615.8
+Omnicell,F36,6937008.2400000002
+Omnicell,G36,18140.060000000001
+Omnicell,H36,132757.38
+Omnicell,I36,13090630.880000001
+Omnicell,C37,Estimated Payments*
+Omnicell,D37,0
+Omnicell,E37,0
+Omnicell,F37,0
+Omnicell,G37,0
+Omnicell,H37,0
+Omnicell,I37,0
+Omnicell,C38,TOTAL
+Omnicell,D38,2184109.4
+Omnicell,E38,3818615.8
+Omnicell,F38,6937008.2400000002
+Omnicell,G38,18140.060000000001
+Omnicell,H38,132757.38
+Omnicell,I38,13090630.880000001
+Omnicell,A39,11
+Omnicell,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+Omnicell,D39,11838
+Omnicell,E39,14676
+Omnicell,F39,22549
+Omnicell,G39,85
+Omnicell,H39,6702
+Omnicell,I39,55850
+Omnicell,A40,12
+Omnicell,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+Omnicell,D40,11838
+Omnicell,E40,14676
+Omnicell,F40,22549
+Omnicell,G40,85
+Omnicell,H40,6702
+Omnicell,I40,55850
+Omnicell,A41,13
+Omnicell,B41,Percentage of total prescriptions that were 340B
+Omnicell,D41,100
+Omnicell,E41,100
+Omnicell,F41,100
+Omnicell,G41,100
+Omnicell,H41,100
+Omnicell,I41,100
+Omnicell,B43,Section 4: Administrative Costs of the 340B Program
+Omnicell,B45,Payments to External Entities:
+Omnicell,A46,14
+Omnicell,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+Omnicell,C46,-
+Omnicell,A47,15
+Omnicell,B47,Total Payments to 340B Third Party Administrators:
+Omnicell,C47,-
+Omnicell,A48,16
+Omnicell,B48,Total Payments to 340B Consulting Entities (including audit support):
+Omnicell,C48,-
+Omnicell,A49,17
+Omnicell,B49,340B Software and Information Technology Costs:
+Omnicell,C49,-
+Omnicell,A50,18
+Omnicell,B50,Other Payments to External Entities:
+Omnicell,C50,-
+Omnicell,B52,Internal Costs to Administer the 340B Program
+Omnicell,A53,19
+Omnicell,B53,Staffing Costs (340B dedicated):
+Omnicell,C53,-
+Omnicell,A54,20
+Omnicell,B54,Information Technology Costs:
+Omnicell,C54,-
+Omnicell,A55,21
+Omnicell,B55,Other internal costs:
+Omnicell,C55,-
+Omnicell,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+Omnicell,A59,22
+Omnicell,B59,Covered Entity's total number of Contract Pharmacies:
+Omnicell,C59,-
+Omnicell,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+Omnicell,C63,Detailed Description of Item:
+Omnicell,D63,Expenditures from 340B funds:
+Omnicell,A64,23
+Omnicell,B64,Programs or Services funded/purchased with 340B funds:
+Omnicell,B65,Program/Service 1:
+Omnicell,C65,-
+Omnicell,D65,-
+Omnicell,B66,Program/Service 2:
+Omnicell,C66,-
+Omnicell,D66,-
+Omnicell,B67,Program/Service 3:
+Omnicell,C67,-
+Omnicell,D67,-
+Omnicell,B68,Program/Service 4:
+Omnicell,C68,-
+Omnicell,D68,-
+Omnicell,B69,Program/Service 5:
+Omnicell,C69,-
+Omnicell,D69,-
+Omnicell,B71,Equipment purchased with 340B Funds:
+Omnicell,B72,Item 1:
+Omnicell,C72,-
+Omnicell,D72,-
+Omnicell,B73,Item 2:
+Omnicell,C73,-
+Omnicell,D73,-
+Omnicell,B74,Item 3:
+Omnicell,C74,-
+Omnicell,D74,-
+Omnicell,B75,Item 4:
+Omnicell,C75,-
+Omnicell,D75,-
+Omnicell,B76,Item 5:
+Omnicell,C76,-
+Omnicell,D76,-
+Omnicell,B78,Other uses of 340B funds not otherwise listed above:
+Omnicell,C78,-
+Omnicell,D78,-
+Omnicell,B80,(Narrative) Provide additional detail/context as necessary:
+Omnicell,C80,-
+Omnicell,A82,24
+Omnicell,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+Omnicell,C82,-
+Pillr,B1,Ohio Department of Health
+Pillr,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+Pillr,B4,Reporting Period:
+Pillr,C4,"January 1, 2025 - December 31, 2025"
+Pillr,B5,Primary Contact Name:
+Pillr,C5,[contact detail withheld]
+Pillr,B6,Email:
+Pillr,C6,[contact detail withheld]
+Pillr,B7,Phone Number:
+Pillr,C7,[contact detail withheld]
+Pillr,A8,Data Element
+Pillr,B8,HRSA 340B ID:
+Pillr,C8,-
+Pillr,D9,Lettered Prefix:
+Pillr,E9,Number:
+Pillr,A10,1
+Pillr,D10,-
+Pillr,E10,-
+Pillr,C12,NPI1
+Pillr,D12,NPI2
+Pillr,E12,NPI3
+Pillr,F12,NPI4
+Pillr,G12,NPI5
+Pillr,H12,NPI6
+Pillr,I12,NPI7
+Pillr,J12,NPI8
+Pillr,K12,NPI9
+Pillr,L12,NPI10
+Pillr,M12,NPI11
+Pillr,N12,NPI12
+Pillr,O12,NPI13
+Pillr,P12,NPI14
+Pillr,Q12,NPI15
+Pillr,R12,NPI16
+Pillr,S12,NPI17
+Pillr,T12,NPI18
+Pillr,U12,NPI19
+Pillr,V12,NPI20
+Pillr,A13,2
+Pillr,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+Pillr,C13,-
+Pillr,D13,-
+Pillr,E13,-
+Pillr,F13,-
+Pillr,G13,-
+Pillr,H13,-
+Pillr,I13,-
+Pillr,J13,-
+Pillr,K13,-
+Pillr,L13,-
+Pillr,M13,-
+Pillr,N13,-
+Pillr,O13,-
+Pillr,P13,-
+Pillr,Q13,-
+Pillr,R13,-
+Pillr,S13,-
+Pillr,T13,-
+Pillr,U13,-
+Pillr,V13,-
+Pillr,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+Pillr,C16,Commercial Insurance/Private Insurance:
+Pillr,D16,Medicare:
+Pillr,E16,Medicaid (all states):
+Pillr,F16,Other Third-Party Payor:
+Pillr,G16,Uninsured/Self-Pay:
+Pillr,H16,TOTAL:
+Pillr,A17,3
+Pillr,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+Pillr,C17,0
+Pillr,D17,0
+Pillr,E17,0
+Pillr,F17,0
+Pillr,G17,0
+Pillr,H17,0
+Pillr,A18,4
+Pillr,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+Pillr,C18,0
+Pillr,D18,0
+Pillr,E18,0
+Pillr,F18,0
+Pillr,G18,0
+Pillr,H18,0
+Pillr,A19,5
+Pillr,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+Pillr,C19,0
+Pillr,D19,0
+Pillr,E19,0
+Pillr,F19,0
+Pillr,G19,0
+Pillr,H19,0
+Pillr,A20,6
+Pillr,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+Pillr,C20,0
+Pillr,D20,0
+Pillr,E20,0
+Pillr,F20,0
+Pillr,G20,0
+Pillr,H20,0
+Pillr,A21,7
+Pillr,B21,Percentage of total prescriptions that were 340B
+Pillr,C21,#DIV/0!
+Pillr,D21,#DIV/0!
+Pillr,E21,#DIV/0!
+Pillr,F21,#DIV/0!
+Pillr,G21,#DIV/0!
+Pillr,H21,#DIV/0!
+Pillr,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+Pillr,A25,8
+Pillr,C25,Commercial Insurance/Private Insurance:
+Pillr,D25,Medicare:
+Pillr,E25,Medicaid (all states):
+Pillr,F25,Other Third-Party Payor:
+Pillr,G25,Uninsured/Self-Pay:
+Pillr,H25,Indeterminate (Explain)
+Pillr,I25,TOTAL:
+Pillr,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Pillr,C26,450259.39999999991
+Pillr,D26,313642.64000000007
+Pillr,E26,178854.26
+Pillr,F26,0
+Pillr,G26,0.95
+Pillr,H26,0
+Pillr,I26,942757.25
+Pillr,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+Pillr,C27,865539.24999999988
+Pillr,D27,738247.98999999976
+Pillr,E27,315971.21000000002
+Pillr,F27,0
+Pillr,G27,23.4
+Pillr,H27,0
+Pillr,I27,1919781.8499999996
+Pillr,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+Pillr,C28,4727
+Pillr,D28,3923
+Pillr,E28,341
+Pillr,F28,0
+Pillr,G28,[withheld: fewer_than_6]
+Pillr,H28,0
+Pillr,I28,[withheld: beside_small]
+Pillr,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+Pillr,C29,4727
+Pillr,D29,3923
+Pillr,E29,341
+Pillr,F29,0
+Pillr,G29,[withheld: fewer_than_6]
+Pillr,H29,0
+Pillr,I29,[withheld: beside_small]
+Pillr,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+Pillr,C30,100
+Pillr,D30,100
+Pillr,E30,100
+Pillr,F30,#DIV/0!
+Pillr,G30,[withheld: reveals_small]
+Pillr,H30,#DIV/0!
+Pillr,I30,[withheld: reveals_small]
+Pillr,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+Pillr,I32,-
+Pillr,B33,Section 3: Administered Drugs
+Pillr,D34,Commercial Insurance/Private Insurance:
+Pillr,E34,Medicare:
+Pillr,F34,Medicaid (all states):
+Pillr,G34,Other Third-Party Payor:
+Pillr,H34,Uninsured/Self-Pay:
+Pillr,I34,TOTAL:
+Pillr,A35,9
+Pillr,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+Pillr,D35,0
+Pillr,E35,0
+Pillr,F35,0
+Pillr,G35,0
+Pillr,H35,0
+Pillr,I35,0
+Pillr,A36,10
+Pillr,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+Pillr,C36,Actual Payments
+Pillr,D36,0
+Pillr,E36,0
+Pillr,F36,0
+Pillr,G36,0
+Pillr,H36,0
+Pillr,I36,0
+Pillr,C37,Estimated Payments*
+Pillr,D37,0
+Pillr,E37,0
+Pillr,F37,0
+Pillr,G37,0
+Pillr,H37,0
+Pillr,I37,0
+Pillr,C38,TOTAL
+Pillr,D38,0
+Pillr,E38,0
+Pillr,F38,0
+Pillr,G38,0
+Pillr,H38,0
+Pillr,I38,0
+Pillr,A39,11
+Pillr,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+Pillr,D39,0
+Pillr,E39,0
+Pillr,F39,0
+Pillr,G39,0
+Pillr,H39,0
+Pillr,I39,0
+Pillr,A40,12
+Pillr,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+Pillr,D40,0
+Pillr,E40,0
+Pillr,F40,0
+Pillr,G40,0
+Pillr,H40,0
+Pillr,I40,0
+Pillr,A41,13
+Pillr,B41,Percentage of total prescriptions that were 340B
+Pillr,D41,#DIV/0!
+Pillr,E41,#DIV/0!
+Pillr,F41,#DIV/0!
+Pillr,G41,#DIV/0!
+Pillr,H41,#DIV/0!
+Pillr,I41,#DIV/0!
+Pillr,B43,Section 4: Administrative Costs of the 340B Program
+Pillr,B45,Payments to External Entities:
+Pillr,A46,14
+Pillr,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+Pillr,C46,350289.5
+Pillr,A47,15
+Pillr,B47,Total Payments to 340B Third Party Administrators:
+Pillr,C47,41033
+Pillr,A48,16
+Pillr,B48,Total Payments to 340B Consulting Entities (including audit support):
+Pillr,C48,-
+Pillr,A49,17
+Pillr,B49,340B Software and Information Technology Costs:
+Pillr,C49,-
+Pillr,A50,18
+Pillr,B50,Other Payments to External Entities:
+Pillr,C50,-
+Pillr,B52,Internal Costs to Administer the 340B Program
+Pillr,A53,19
+Pillr,B53,Staffing Costs (340B dedicated):
+Pillr,C53,-
+Pillr,A54,20
+Pillr,B54,Information Technology Costs:
+Pillr,C54,-
+Pillr,A55,21
+Pillr,B55,Other internal costs:
+Pillr,C55,-
+Pillr,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+Pillr,A59,22
+Pillr,B59,Covered Entity's total number of Contract Pharmacies:
+Pillr,C59,18
+Pillr,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+Pillr,C63,Detailed Description of Item:
+Pillr,D63,Expenditures from 340B funds:
+Pillr,A64,23
+Pillr,B64,Programs or Services funded/purchased with 340B funds:
+Pillr,B65,Program/Service 1:
+Pillr,C65,-
+Pillr,D65,-
+Pillr,B66,Program/Service 2:
+Pillr,C66,-
+Pillr,D66,-
+Pillr,B67,Program/Service 3:
+Pillr,C67,-
+Pillr,D67,-
+Pillr,B68,Program/Service 4:
+Pillr,C68,-
+Pillr,D68,-
+Pillr,B69,Program/Service 5:
+Pillr,C69,-
+Pillr,D69,-
+Pillr,B71,Equipment purchased with 340B Funds:
+Pillr,B72,Item 1:
+Pillr,C72,-
+Pillr,D72,-
+Pillr,B73,Item 2:
+Pillr,C73,-
+Pillr,D73,-
+Pillr,B74,Item 3:
+Pillr,C74,-
+Pillr,D74,-
+Pillr,B75,Item 4:
+Pillr,C75,-
+Pillr,D75,-
+Pillr,B76,Item 5:
+Pillr,C76,-
+Pillr,D76,-
+Pillr,B78,Other uses of 340B funds not otherwise listed above:
+Pillr,C78,-
+Pillr,D78,-
+Pillr,B80,(Narrative) Provide additional detail/context as necessary:
+Pillr,C80,-
+Pillr,A82,24
+Pillr,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+Pillr,C82,-
+WP,B1,Ohio Department of Health
+WP,B2,ORC 3701.88 340B Covered Entity Reporting Template 
+WP,B4,Reporting Period:
+WP,C4,"January 1, 2025 - December 31, 2025"
+WP,B5,Primary Contact Name:
+WP,C5,[contact detail withheld]
+WP,B6,Email:
+WP,C6,[contact detail withheld]
+WP,B7,Phone Number:
+WP,C7,[contact detail withheld]
+WP,A8,Data Element
+WP,B8,HRSA 340B ID:
+WP,C8,-
+WP,D9,Lettered Prefix:
+WP,E9,Number:
+WP,A10,1
+WP,D10,-
+WP,E10,-
+WP,C12,NPI1
+WP,D12,NPI2
+WP,E12,NPI3
+WP,F12,NPI4
+WP,G12,NPI5
+WP,H12,NPI6
+WP,I12,NPI7
+WP,J12,NPI8
+WP,K12,NPI9
+WP,L12,NPI10
+WP,M12,NPI11
+WP,N12,NPI12
+WP,O12,NPI13
+WP,P12,NPI14
+WP,Q12,NPI15
+WP,R12,NPI16
+WP,S12,NPI17
+WP,T12,NPI18
+WP,U12,NPI19
+WP,V12,NPI20
+WP,A13,2
+WP,B13,National Provider Identifier(s) associated with this Covered Entity (DO NOT REPORT Contract Pharmacies)
+WP,C13,-
+WP,D13,-
+WP,E13,-
+WP,F13,-
+WP,G13,-
+WP,H13,-
+WP,I13,-
+WP,J13,-
+WP,K13,-
+WP,L13,-
+WP,M13,-
+WP,N13,-
+WP,O13,-
+WP,P13,-
+WP,Q13,-
+WP,R13,-
+WP,S13,-
+WP,T13,-
+WP,U13,-
+WP,V13,-
+WP,B15,Section 1: Dispensed Drugs (billed through in-house Covered Entity Pharmacies)
+WP,C16,Commercial Insurance/Private Insurance:
+WP,D16,Medicare:
+WP,E16,Medicaid (all states):
+WP,F16,Other Third-Party Payor:
+WP,G16,Uninsured/Self-Pay:
+WP,H16,TOTAL:
+WP,A17,3
+WP,B17,Aggregate Acquisition Cost for all 340B drugs dispensed by the Covered Entity
+WP,C17,0
+WP,D17,0
+WP,E17,0
+WP,F17,0
+WP,G17,0
+WP,H17,0
+WP,A18,4
+WP,B18,Aggregate Payments Received for all 340B drugs dispensed by the Covered Entity
+WP,C18,0
+WP,D18,0
+WP,E18,0
+WP,F18,0
+WP,G18,0
+WP,H18,0
+WP,A19,5
+WP,B19,Total number of Prescriptions dispensed by the Covered Entity (340B and non-340B)
+WP,C19,0
+WP,D19,0
+WP,E19,0
+WP,F19,0
+WP,G19,0
+WP,H19,0
+WP,A20,6
+WP,B20,Total number of Prescriptions dispensed by the Covered Entity (340B)
+WP,C20,0
+WP,D20,0
+WP,E20,0
+WP,F20,0
+WP,G20,0
+WP,H20,0
+WP,A21,7
+WP,B21,Percentage of total prescriptions that were 340B
+WP,C21,#DIV/0!
+WP,D21,#DIV/0!
+WP,E21,#DIV/0!
+WP,F21,#DIV/0!
+WP,G21,#DIV/0!
+WP,H21,#DIV/0!
+WP,B23,Section 2: Dispensed Drugs (billed through Contract Pharmacies)
+WP,A25,8
+WP,C25,Commercial Insurance/Private Insurance:
+WP,D25,Medicare:
+WP,E25,Medicaid (all states):
+WP,F25,Other Third-Party Payor:
+WP,G25,Uninsured/Self-Pay:
+WP,H25,Indeterminate (Explain)
+WP,I25,TOTAL:
+WP,B26,Aggregate Acquisition Cost for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+WP,C26,220668.67
+WP,D26,149610.92000000001
+WP,E26,33559.129999999997
+WP,F26,6335.69
+WP,G26,34.24
+WP,H26,0
+WP,I26,410208.65
+WP,B27,Aggregate Payments Received for all 340B drugs dispensed by all Contract Pharmacies on behalf of the Covered Entity above:
+WP,C27,375682.55
+WP,D27,272942.25
+WP,E27,69734.880000000005
+WP,F27,13218.52
+WP,G27,-231.23
+WP,H27,0
+WP,I27,731346.97000000009
+WP,B28,Total number of Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity (340B and non-340B):
+WP,C28,5952
+WP,D28,4782
+WP,E28,11482
+WP,F28,131
+WP,G28,[withheld: beside_small]
+WP,H28,0
+WP,I28,[withheld: beside_small]
+WP,B29,Total number of 340B Prescriptions filled by all Contract Pharmacies on behalf of the Covered Entity:
+WP,C29,347
+WP,D29,210
+WP,E29,55
+WP,F29,19
+WP,G29,[withheld: fewer_than_6]
+WP,H29,0
+WP,I29,[withheld: beside_small]
+WP,B30,Percentage of total Covered-Entity associated prescriptions that were 340B:
+WP,C30,5.82997311827957
+WP,D30,4.3914680050188206
+WP,E30,0.47901062532659816
+WP,F30,14.503816793893129
+WP,G30,[withheld: reveals_small]
+WP,H30,#DIV/0!
+WP,I30,[withheld: reveals_small]
+WP,H32,"(Required if ""Indeterminate"" used above) Explanation:"
+WP,I32,-
+WP,B33,Section 3: Administered Drugs
+WP,D34,Commercial Insurance/Private Insurance:
+WP,E34,Medicare:
+WP,F34,Medicaid (all states):
+WP,G34,Other Third-Party Payor:
+WP,H34,Uninsured/Self-Pay:
+WP,I34,TOTAL:
+WP,A35,9
+WP,B35,Aggregate Acquisition Cost for all 340B drugs administered by the Covered Entity
+WP,D35,0
+WP,E35,0
+WP,F35,0
+WP,G35,0
+WP,H35,0
+WP,I35,0
+WP,A36,10
+WP,B36,Aggregate Payments Received for all 340B drugs administered by the Covered Entity
+WP,C36,Actual Payments
+WP,D36,0
+WP,E36,0
+WP,F36,0
+WP,G36,0
+WP,H36,0
+WP,I36,0
+WP,C37,Estimated Payments*
+WP,D37,0
+WP,E37,0
+WP,F37,0
+WP,G37,0
+WP,H37,0
+WP,I37,0
+WP,C38,TOTAL
+WP,D38,0
+WP,E38,0
+WP,F38,0
+WP,G38,0
+WP,H38,0
+WP,I38,0
+WP,A39,11
+WP,B39,Total number of Prescriptions administered by the Covered Entity (340B and non-340B)
+WP,D39,0
+WP,E39,0
+WP,F39,0
+WP,G39,0
+WP,H39,0
+WP,I39,0
+WP,A40,12
+WP,B40,Total number of Prescriptions administered by the Covered Entity (340B)
+WP,D40,0
+WP,E40,0
+WP,F40,0
+WP,G40,0
+WP,H40,0
+WP,I40,0
+WP,A41,13
+WP,B41,Percentage of total prescriptions that were 340B
+WP,D41,#DIV/0!
+WP,E41,#DIV/0!
+WP,F41,#DIV/0!
+WP,G41,#DIV/0!
+WP,H41,#DIV/0!
+WP,I41,#DIV/0!
+WP,B43,Section 4: Administrative Costs of the 340B Program
+WP,B45,Payments to External Entities:
+WP,A46,14
+WP,B46,Total Payments made to Contract Pharmacies by the Covered Entity (includes dispensing fees and profit sharing arrangements):
+WP,C46,51190.21
+WP,A47,15
+WP,B47,Total Payments to 340B Third Party Administrators:
+WP,C47,60861.87
+WP,A48,16
+WP,B48,Total Payments to 340B Consulting Entities (including audit support):
+WP,C48,-
+WP,A49,17
+WP,B49,340B Software and Information Technology Costs:
+WP,C49,-
+WP,A50,18
+WP,B50,Other Payments to External Entities:
+WP,C50,-
+WP,B52,Internal Costs to Administer the 340B Program
+WP,A53,19
+WP,B53,Staffing Costs (340B dedicated):
+WP,C53,-
+WP,A54,20
+WP,B54,Information Technology Costs:
+WP,C54,-
+WP,A55,21
+WP,B55,Other internal costs:
+WP,C55,-
+WP,B57,Section 5: Information Regarding the Covered Entity's Contract Pharmacies
+WP,A59,22
+WP,B59,Covered Entity's total number of Contract Pharmacies:
+WP,C59,10
+WP,B61,Section 6: Detailed Accounting of Covered Entity's Expenditures from 340B Profits
+WP,C63,Detailed Description of Item:
+WP,D63,Expenditures from 340B funds:
+WP,A64,23
+WP,B64,Programs or Services funded/purchased with 340B funds:
+WP,B65,Program/Service 1:
+WP,C65,-
+WP,D65,-
+WP,B66,Program/Service 2:
+WP,C66,-
+WP,D66,-
+WP,B67,Program/Service 3:
+WP,C67,-
+WP,D67,-
+WP,B68,Program/Service 4:
+WP,C68,-
+WP,D68,-
+WP,B69,Program/Service 5:
+WP,C69,-
+WP,D69,-
+WP,B71,Equipment purchased with 340B Funds:
+WP,B72,Item 1:
+WP,C72,-
+WP,D72,-
+WP,B73,Item 2:
+WP,C73,-
+WP,D73,-
+WP,B74,Item 3:
+WP,C74,-
+WP,D74,-
+WP,B75,Item 4:
+WP,C75,-
+WP,D75,-
+WP,B76,Item 5:
+WP,C76,-
+WP,D76,-
+WP,B78,Other uses of 340B funds not otherwise listed above:
+WP,C78,-
+WP,D78,-
+WP,B80,(Narrative) Provide additional detail/context as necessary:
+WP,C80,-
+WP,A82,24
+WP,B82,"If Covered Entity cannot provide a detailed accounting as requested above, provide a detailed narrative regarding how 340B funds/profits are used."
+WP,C82,-

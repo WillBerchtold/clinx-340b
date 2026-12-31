@@ -168,17 +168,31 @@ def cells_file(root: Path, filing: Filing) -> Path:
     return folder / "cells" / f"{Path(filing.source.file_name).stem}.csv"
 
 
+def read_cells(path: Path) -> dict[str, dict[str, str]]:
+    """Read a cells file: sheet name -> cell -> value. The template sheet always comes first."""
+    sheets: dict[str, dict[str, str]] = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for record in csv.DictReader(handle):
+            sheets.setdefault(record["sheet"], {})[record["cell"]] = record["value"]
+    return sheets
+
+
+def template_cells(path: Path) -> dict[str, str]:
+    """Return the cells of the template sheet, the first sheet of a cells file."""
+    return next(iter(read_cells(path).values()), {})
+
+
 def _check_cells(filing: Filing, path: Path) -> list[Problem]:
     """Compare a workbook filing's rows with the cells file that stands in for its text.
 
     Both questions are asked: every row must hold what its cell holds, and every filled cell
-    must be carried by a row or be the template's own text.
+    must be carried by a row or be the template's own text. A cells file may go on with the
+    workbook's further sheets; ``other_sheets.py`` checks those.
     """
     fid = filing.meta.filing_id
     if not path.exists():
         return [Problem(fid, 0, True, f"no cells file at {path.name}")]
-    with path.open(newline="", encoding="utf-8") as handle:
-        cells = {r["cell"]: r["value"] for r in csv.DictReader(handle)}
+    cells = template_cells(path)
     problems = []
     for row in filing.rows:
         where = f"schedule {row.schedule} line {row.line}"
